@@ -54,7 +54,8 @@
     "lint": "eslint src && tsc --noEmit",
     "build": "remotion bundle",
     "upgrade": "remotion upgrade",
-    "catalog": "tsx pipeline/catalog.ts"
+    "catalog": "tsx pipeline/catalog.ts",
+    "test": "tsx --test tests/*.test.ts"
   },
   "allowScripts": {
     "esbuild": false

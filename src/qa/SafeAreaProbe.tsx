@@ -78,7 +78,6 @@ export const SafeAreaProbe: React.FC<{sceneId: string; checkAtFrame: number; con
 					}
 				}
 				const report: QaReport = {sceneId, frame, issues, textBoxes: texts.length, fontOk};
-				// eslint-disable-next-line no-console
 				console.log(`${QA_LOG_PREFIX}${JSON.stringify(report)}`);
 				continueRender(h);
 			}),

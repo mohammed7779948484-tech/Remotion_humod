@@ -32,7 +32,7 @@ A Remotion system that turns one typed script into a finished Arabic vertical Re
 
 - `npm run make -- episodes/<id>/script.ts`: validate → voice → QA → render → QA. Exit 0 = ready to hand off.
 - `npm run make -- <script> --qa-only`: fast layout check while writing.
-- `npm run validate -- <script>` · `npm run studio` · `npm run catalog` · `npm run schema` · `npm run setup:voice` (once per machine).
+- `npm run validate -- <script>` · `npm run studio` · `npm run catalog` · `npm run schema` · `npm test` (contract tests) · `npm run setup:voice` (once per machine).
 
 ## The one rule
 

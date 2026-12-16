@@ -28,6 +28,7 @@
     "src",
     "pipeline",
     "episodes",
-    "examples"
+    "examples",
+    "tests"
   ]
 }
