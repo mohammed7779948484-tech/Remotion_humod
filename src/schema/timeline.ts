@@ -55,10 +55,10 @@ export const VideoPropsSchema = z.object({
 });
 export type VideoProps = z.output<typeof VideoPropsSchema>;
 
-/** Rough Arabic speaking time without audio: ~2.6 words per second. */
+/** Rough Arabic speaking time without audio: ~1.75 words per second (calibrated on the sample voices). */
 export const estimateSpeechSec = (text: string, rate = 1) => {
 	const words = text.trim().split(/\s+/).filter(Boolean).length;
-	return words === 0 ? 0 : (words / 2.6) / rate + 0.2;
+	return words === 0 ? 0 : words / 1.75 / rate + 0.3;
 };
 
 

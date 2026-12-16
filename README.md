@@ -14,7 +14,7 @@ npm run studio                                        # preview the video, every
 ```
 
 - **Layers** (`src/`): brand (tokens + motion language) · schema (the contract) · primitives · character (Hamoudi) · engine · templates · custom shots. Imports cross layers only through barrels (ESLint-enforced).
-- **13 templates, 34 looks**, each one folder that registers itself: hook, request, walkthrough, proof, outro, tool-showcase, before-after, list-ranking, comparison, failure, diary, stat, plus custom shots (`x-…`). Catalog: [agent/03-template-catalog/catalog.md](agent/03-template-catalog/catalog.md).
+- **13 templates (12 + 1 example custom shot), 31 looks**, each one folder that registers itself: hook, request, walkthrough, proof, outro, tool-showcase, before-after, list-ranking, comparison, failure, diary, stat, plus custom shots (`x-…`). Catalog: [agent/03-template-catalog/catalog.md](agent/03-template-catalog/catalog.md).
 - **Motion language**: easing/spring presets, 8 kinetic Arabic text styles (word by word, RTL), scene cameras with parallax depth, light sweeps and glow, 9 transitions incl. match cut, whip and zoom-through, drifting background.
 - **Sound**: music bed with automatic ducking under the voice; SFX auto-synced to transitions, taps, pops and dings.
 - **Voice**: `auto` (edge-tts if reachable, else Piper), ElevenLabs for the clone, or recordings; word timings aligned with Whisper; lip sync from the audio.

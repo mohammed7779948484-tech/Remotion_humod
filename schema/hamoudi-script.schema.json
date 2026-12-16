@@ -72,11 +72,12 @@
       "type": "object",
       "properties": {
         "provider": {
-          "default": "piper",
+          "default": "auto",
           "type": "string",
           "enum": [
-            "piper",
+            "auto",
             "edge",
+            "piper",
             "elevenlabs",
             "file"
           ]
@@ -151,6 +152,44 @@
         "count"
       ]
     },
+    "sound": {
+      "default": {},
+      "type": "object",
+      "properties": {
+        "music": {
+          "default": "soft-pad",
+          "description": "soft-pad: generated placeholder bed (replace with a licensed track in public/audio/music/); none: no music",
+          "type": "string",
+          "enum": [
+            "soft-pad",
+            "none"
+          ]
+        },
+        "musicVolume": {
+          "default": 0.16,
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "duckTo": {
+          "default": 0.05,
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "sfx": {
+          "default": true,
+          "description": "whoosh on transitions, tap on UI taps, pop on reveals, ding on success",
+          "type": "boolean"
+        },
+        "sfxVolume": {
+          "default": 0.5,
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
     "captions": {
       "default": {},
       "type": "object",
@@ -195,6 +234,12 @@
                 "description": "What Hamoudi says in this scene (dialect). Empty = silent scene.",
                 "type": "string"
               },
+              "voiceRate": {
+                "description": "Speaking-rate override for this scene (e.g. 1.3 for a snappy hook)",
+                "type": "number",
+                "minimum": 0.7,
+                "maximum": 1.6
+              },
               "screen": {
                 "type": "object",
                 "properties": {
@@ -216,6 +261,20 @@
                     "description": "Small line below: a number, tool name or detail.",
                     "type": "string",
                     "maxLength": 70
+                  },
+                  "motion": {
+                    "description": "Override the template variant's text animation",
+                    "type": "string",
+                    "enum": [
+                      "rise",
+                      "pop",
+                      "slam",
+                      "mask",
+                      "blur",
+                      "marker",
+                      "typewriter",
+                      "split"
+                    ]
                   }
                 },
                 "required": [
@@ -285,15 +344,992 @@
                 "description": "Hamoudi's cue for one scene"
               },
               "transition": {
-                "default": "fade",
-                "description": "How this scene enters from the previous one",
+                "default": "auto",
+                "description": "How this scene enters: auto (match cut between same-template scenes, push otherwise), cut/none (hard cut), fade, slide, wipe, push, zoom (zoom-through), whip (fast blur), match (match cut: layout stays, content swaps), flash (light flash)",
                 "type": "string",
                 "enum": [
+                  "auto",
+                  "cut",
                   "none",
                   "fade",
                   "slide",
-                  "wipe"
+                  "wipe",
+                  "push",
+                  "zoom",
+                  "whip",
+                  "match",
+                  "flash"
                 ]
+              },
+              "camera": {
+                "default": "auto",
+                "description": "Scene camera: auto (template default), still, push (slow push-in), pull, drift, rise, shake-in (impact)",
+                "type": "string",
+                "enum": [
+                  "auto",
+                  "still",
+                  "push",
+                  "pull",
+                  "drift",
+                  "rise",
+                  "shake-in"
+                ]
+              },
+              "sfx": {
+                "default": true,
+                "type": "boolean"
+              },
+              "template": {
+                "type": "string",
+                "const": "before-after"
+              },
+              "props": {
+                "type": "object",
+                "properties": {
+                  "look": {
+                    "default": "slider",
+                    "description": "slider: a teal divider wipes from before to after · side: two tilted cards side by side · flip: the card flips from before to after",
+                    "type": "string",
+                    "enum": [
+                      "slider",
+                      "side",
+                      "flip"
+                    ]
+                  },
+                  "before": {
+                    "type": "object",
+                    "properties": {
+                      "image": {
+                        "description": "Screenshot of this state (real)",
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "text": {
+                        "description": "Or a short text sample of this state",
+                        "type": "string",
+                        "maxLength": 160
+                      },
+                      "label": {
+                        "type": "string",
+                        "maxLength": 24,
+                        "description": "«قبل» / «بعد» or «أمس» / «اليوم»"
+                      }
+                    },
+                    "required": [
+                      "label"
+                    ]
+                  },
+                  "after": {
+                    "type": "object",
+                    "properties": {
+                      "image": {
+                        "description": "Screenshot of this state (real)",
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "text": {
+                        "description": "Or a short text sample of this state",
+                        "type": "string",
+                        "maxLength": 160
+                      },
+                      "label": {
+                        "type": "string",
+                        "maxLength": 24,
+                        "description": "«قبل» / «بعد» or «أمس» / «اليوم»"
+                      }
+                    },
+                    "required": [
+                      "label"
+                    ]
+                  },
+                  "revealAtSec": {
+                    "default": 1,
+                    "description": "When the after state is revealed",
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "placeholder": {
+                    "default": false,
+                    "description": "Stand-in images: shows «صورة تجريبية», QA warns",
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "before",
+                  "after"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "screen",
+              "template",
+              "props"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]*$",
+                "description": "Unique slug for the scene, used for audio file names"
+              },
+              "durationSec": {
+                "description": "Fixed duration in seconds. Omit = voice-over length + padding.",
+                "type": "number",
+                "minimum": 0.5,
+                "maximum": 15
+              },
+              "voiceover": {
+                "default": "",
+                "description": "What Hamoudi says in this scene (dialect). Empty = silent scene.",
+                "type": "string"
+              },
+              "voiceRate": {
+                "description": "Speaking-rate override for this scene (e.g. 1.3 for a snappy hook)",
+                "type": "number",
+                "minimum": 0.7,
+                "maximum": 1.6
+              },
+              "screen": {
+                "type": "object",
+                "properties": {
+                  "kicker": {
+                    "description": "Small connector line above: «أول خطوة»، «بعدين»، «وكمان…»",
+                    "type": "string",
+                    "maxLength": 48
+                  },
+                  "headline": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "The big sentence: 2–4 words (max 6). Arabic dialect, no فصحى."
+                  },
+                  "accent": {
+                    "description": "ONE word of the headline shown in teal: the word that carries the meaning.",
+                    "type": "string"
+                  },
+                  "sub": {
+                    "description": "Small line below: a number, tool name or detail.",
+                    "type": "string",
+                    "maxLength": 70
+                  },
+                  "motion": {
+                    "description": "Override the template variant's text animation",
+                    "type": "string",
+                    "enum": [
+                      "rise",
+                      "pop",
+                      "slam",
+                      "mask",
+                      "blur",
+                      "marker",
+                      "typewriter",
+                      "split"
+                    ]
+                  }
+                },
+                "required": [
+                  "headline"
+                ]
+              },
+              "hamoudi": {
+                "default": {},
+                "type": "object",
+                "properties": {
+                  "expression": {
+                    "default": "neutral",
+                    "type": "string",
+                    "enum": [
+                      "neutral",
+                      "cocky",
+                      "think",
+                      "oops",
+                      "happy",
+                      "smug"
+                    ],
+                    "description": "neutral=عادي, cocky=واثق «أبشر», think=يفكر, oops=أوبس (عيون X), happy=فرحان ^^, smug=فخور/يمزح"
+                  },
+                  "action": {
+                    "default": "idle",
+                    "type": "string",
+                    "enum": [
+                      "idle",
+                      "enter",
+                      "abshir",
+                      "think",
+                      "oops",
+                      "celebrate",
+                      "point",
+                      "levelUp"
+                    ],
+                    "description": "enter=drops in, abshir=«أبشر» pop, think=struggling, oops=fail flinch, celebrate=happy hops, point=hand tap (stage 2+), levelUp=4s stage reveal"
+                  },
+                  "stage": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 5,
+                    "description": "Growth stage: 0 تجريبية (pixel screen, no mouth), 1 أول كلمة, 2 يدين, 3 حقيبة الأدوات, 4 يشتغل لحاله, 5 الكامل"
+                  },
+                  "placement": {
+                    "default": "left",
+                    "type": "string",
+                    "enum": [
+                      "left",
+                      "center",
+                      "hidden"
+                    ]
+                  },
+                  "size": {
+                    "default": "badge",
+                    "type": "string",
+                    "enum": [
+                      "badge",
+                      "hero"
+                    ]
+                  },
+                  "talk": {
+                    "default": true,
+                    "type": "boolean"
+                  }
+                },
+                "description": "Hamoudi's cue for one scene"
+              },
+              "transition": {
+                "default": "auto",
+                "description": "How this scene enters: auto (match cut between same-template scenes, push otherwise), cut/none (hard cut), fade, slide, wipe, push, zoom (zoom-through), whip (fast blur), match (match cut: layout stays, content swaps), flash (light flash)",
+                "type": "string",
+                "enum": [
+                  "auto",
+                  "cut",
+                  "none",
+                  "fade",
+                  "slide",
+                  "wipe",
+                  "push",
+                  "zoom",
+                  "whip",
+                  "match",
+                  "flash"
+                ]
+              },
+              "camera": {
+                "default": "auto",
+                "description": "Scene camera: auto (template default), still, push (slow push-in), pull, drift, rise, shake-in (impact)",
+                "type": "string",
+                "enum": [
+                  "auto",
+                  "still",
+                  "push",
+                  "pull",
+                  "drift",
+                  "rise",
+                  "shake-in"
+                ]
+              },
+              "sfx": {
+                "default": true,
+                "type": "boolean"
+              },
+              "template": {
+                "type": "string",
+                "const": "comparison"
+              },
+              "props": {
+                "type": "object",
+                "properties": {
+                  "look": {
+                    "default": "table",
+                    "description": "table: rows of criteria with marks · versus: VS split with big names, then the verdict",
+                    "type": "string",
+                    "enum": [
+                      "table",
+                      "versus"
+                    ]
+                  },
+                  "a": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "maxLength": 18
+                      },
+                      "note": {
+                        "type": "string",
+                        "maxLength": 24
+                      }
+                    },
+                    "required": [
+                      "name"
+                    ]
+                  },
+                  "b": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "maxLength": 18
+                      },
+                      "note": {
+                        "type": "string",
+                        "maxLength": 24
+                      }
+                    },
+                    "required": [
+                      "name"
+                    ]
+                  },
+                  "rows": {
+                    "minItems": 1,
+                    "maxItems": 5,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "label": {
+                          "type": "string",
+                          "maxLength": 22
+                        },
+                        "a": {
+                          "anyOf": [
+                            {
+                              "type": "boolean"
+                            },
+                            {
+                              "type": "string",
+                              "maxLength": 16
+                            }
+                          ],
+                          "description": "true = ✓, false = ✗, or a short value («22$»، «ضعيف»)"
+                        },
+                        "b": {
+                          "anyOf": [
+                            {
+                              "type": "boolean"
+                            },
+                            {
+                              "type": "string",
+                              "maxLength": 16
+                            }
+                          ],
+                          "description": "true = ✓, false = ✗, or a short value («22$»، «ضعيف»)"
+                        }
+                      },
+                      "required": [
+                        "label",
+                        "a",
+                        "b"
+                      ]
+                    }
+                  },
+                  "winner": {
+                    "default": "none",
+                    "type": "string",
+                    "enum": [
+                      "a",
+                      "b",
+                      "none"
+                    ]
+                  }
+                },
+                "required": [
+                  "a",
+                  "b",
+                  "rows"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "screen",
+              "template",
+              "props"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]*$",
+                "description": "Unique slug for the scene, used for audio file names"
+              },
+              "durationSec": {
+                "description": "Fixed duration in seconds. Omit = voice-over length + padding.",
+                "type": "number",
+                "minimum": 0.5,
+                "maximum": 15
+              },
+              "voiceover": {
+                "default": "",
+                "description": "What Hamoudi says in this scene (dialect). Empty = silent scene.",
+                "type": "string"
+              },
+              "voiceRate": {
+                "description": "Speaking-rate override for this scene (e.g. 1.3 for a snappy hook)",
+                "type": "number",
+                "minimum": 0.7,
+                "maximum": 1.6
+              },
+              "screen": {
+                "type": "object",
+                "properties": {
+                  "kicker": {
+                    "description": "Small connector line above: «أول خطوة»، «بعدين»، «وكمان…»",
+                    "type": "string",
+                    "maxLength": 48
+                  },
+                  "headline": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "The big sentence: 2–4 words (max 6). Arabic dialect, no فصحى."
+                  },
+                  "accent": {
+                    "description": "ONE word of the headline shown in teal: the word that carries the meaning.",
+                    "type": "string"
+                  },
+                  "sub": {
+                    "description": "Small line below: a number, tool name or detail.",
+                    "type": "string",
+                    "maxLength": 70
+                  },
+                  "motion": {
+                    "description": "Override the template variant's text animation",
+                    "type": "string",
+                    "enum": [
+                      "rise",
+                      "pop",
+                      "slam",
+                      "mask",
+                      "blur",
+                      "marker",
+                      "typewriter",
+                      "split"
+                    ]
+                  }
+                },
+                "required": [
+                  "headline"
+                ]
+              },
+              "hamoudi": {
+                "default": {},
+                "type": "object",
+                "properties": {
+                  "expression": {
+                    "default": "neutral",
+                    "type": "string",
+                    "enum": [
+                      "neutral",
+                      "cocky",
+                      "think",
+                      "oops",
+                      "happy",
+                      "smug"
+                    ],
+                    "description": "neutral=عادي, cocky=واثق «أبشر», think=يفكر, oops=أوبس (عيون X), happy=فرحان ^^, smug=فخور/يمزح"
+                  },
+                  "action": {
+                    "default": "idle",
+                    "type": "string",
+                    "enum": [
+                      "idle",
+                      "enter",
+                      "abshir",
+                      "think",
+                      "oops",
+                      "celebrate",
+                      "point",
+                      "levelUp"
+                    ],
+                    "description": "enter=drops in, abshir=«أبشر» pop, think=struggling, oops=fail flinch, celebrate=happy hops, point=hand tap (stage 2+), levelUp=4s stage reveal"
+                  },
+                  "stage": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 5,
+                    "description": "Growth stage: 0 تجريبية (pixel screen, no mouth), 1 أول كلمة, 2 يدين, 3 حقيبة الأدوات, 4 يشتغل لحاله, 5 الكامل"
+                  },
+                  "placement": {
+                    "default": "left",
+                    "type": "string",
+                    "enum": [
+                      "left",
+                      "center",
+                      "hidden"
+                    ]
+                  },
+                  "size": {
+                    "default": "badge",
+                    "type": "string",
+                    "enum": [
+                      "badge",
+                      "hero"
+                    ]
+                  },
+                  "talk": {
+                    "default": true,
+                    "type": "boolean"
+                  }
+                },
+                "description": "Hamoudi's cue for one scene"
+              },
+              "transition": {
+                "default": "auto",
+                "description": "How this scene enters: auto (match cut between same-template scenes, push otherwise), cut/none (hard cut), fade, slide, wipe, push, zoom (zoom-through), whip (fast blur), match (match cut: layout stays, content swaps), flash (light flash)",
+                "type": "string",
+                "enum": [
+                  "auto",
+                  "cut",
+                  "none",
+                  "fade",
+                  "slide",
+                  "wipe",
+                  "push",
+                  "zoom",
+                  "whip",
+                  "match",
+                  "flash"
+                ]
+              },
+              "camera": {
+                "default": "auto",
+                "description": "Scene camera: auto (template default), still, push (slow push-in), pull, drift, rise, shake-in (impact)",
+                "type": "string",
+                "enum": [
+                  "auto",
+                  "still",
+                  "push",
+                  "pull",
+                  "drift",
+                  "rise",
+                  "shake-in"
+                ]
+              },
+              "sfx": {
+                "default": true,
+                "type": "boolean"
+              },
+              "template": {
+                "type": "string",
+                "const": "diary"
+              },
+              "props": {
+                "type": "object",
+                "properties": {
+                  "look": {
+                    "default": "log",
+                    "description": "log: a dated log card, lines typed one by one · levelup: Hamoudi plays the 4 s level-up and the new stage is revealed",
+                    "type": "string",
+                    "enum": [
+                      "log",
+                      "levelup"
+                    ]
+                  },
+                  "entry": {
+                    "type": "string",
+                    "maxLength": 30,
+                    "description": "Entry title / date, e.g. «يومية · مهمة 10» or «16 ديسمبر»"
+                  },
+                  "lines": {
+                    "default": [],
+                    "description": "Log lines (look log)",
+                    "maxItems": 4,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "maxLength": 60
+                    }
+                  },
+                  "stageLabel": {
+                    "description": "Look levelup: «المستوى 2 · يدين»",
+                    "type": "string",
+                    "maxLength": 30
+                  }
+                },
+                "required": [
+                  "entry"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "screen",
+              "template",
+              "props"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]*$",
+                "description": "Unique slug for the scene, used for audio file names"
+              },
+              "durationSec": {
+                "description": "Fixed duration in seconds. Omit = voice-over length + padding.",
+                "type": "number",
+                "minimum": 0.5,
+                "maximum": 15
+              },
+              "voiceover": {
+                "default": "",
+                "description": "What Hamoudi says in this scene (dialect). Empty = silent scene.",
+                "type": "string"
+              },
+              "voiceRate": {
+                "description": "Speaking-rate override for this scene (e.g. 1.3 for a snappy hook)",
+                "type": "number",
+                "minimum": 0.7,
+                "maximum": 1.6
+              },
+              "screen": {
+                "type": "object",
+                "properties": {
+                  "kicker": {
+                    "description": "Small connector line above: «أول خطوة»، «بعدين»، «وكمان…»",
+                    "type": "string",
+                    "maxLength": 48
+                  },
+                  "headline": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "The big sentence: 2–4 words (max 6). Arabic dialect, no فصحى."
+                  },
+                  "accent": {
+                    "description": "ONE word of the headline shown in teal: the word that carries the meaning.",
+                    "type": "string"
+                  },
+                  "sub": {
+                    "description": "Small line below: a number, tool name or detail.",
+                    "type": "string",
+                    "maxLength": 70
+                  },
+                  "motion": {
+                    "description": "Override the template variant's text animation",
+                    "type": "string",
+                    "enum": [
+                      "rise",
+                      "pop",
+                      "slam",
+                      "mask",
+                      "blur",
+                      "marker",
+                      "typewriter",
+                      "split"
+                    ]
+                  }
+                },
+                "required": [
+                  "headline"
+                ]
+              },
+              "hamoudi": {
+                "default": {},
+                "type": "object",
+                "properties": {
+                  "expression": {
+                    "default": "neutral",
+                    "type": "string",
+                    "enum": [
+                      "neutral",
+                      "cocky",
+                      "think",
+                      "oops",
+                      "happy",
+                      "smug"
+                    ],
+                    "description": "neutral=عادي, cocky=واثق «أبشر», think=يفكر, oops=أوبس (عيون X), happy=فرحان ^^, smug=فخور/يمزح"
+                  },
+                  "action": {
+                    "default": "idle",
+                    "type": "string",
+                    "enum": [
+                      "idle",
+                      "enter",
+                      "abshir",
+                      "think",
+                      "oops",
+                      "celebrate",
+                      "point",
+                      "levelUp"
+                    ],
+                    "description": "enter=drops in, abshir=«أبشر» pop, think=struggling, oops=fail flinch, celebrate=happy hops, point=hand tap (stage 2+), levelUp=4s stage reveal"
+                  },
+                  "stage": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 5,
+                    "description": "Growth stage: 0 تجريبية (pixel screen, no mouth), 1 أول كلمة, 2 يدين, 3 حقيبة الأدوات, 4 يشتغل لحاله, 5 الكامل"
+                  },
+                  "placement": {
+                    "default": "left",
+                    "type": "string",
+                    "enum": [
+                      "left",
+                      "center",
+                      "hidden"
+                    ]
+                  },
+                  "size": {
+                    "default": "badge",
+                    "type": "string",
+                    "enum": [
+                      "badge",
+                      "hero"
+                    ]
+                  },
+                  "talk": {
+                    "default": true,
+                    "type": "boolean"
+                  }
+                },
+                "description": "Hamoudi's cue for one scene"
+              },
+              "transition": {
+                "default": "auto",
+                "description": "How this scene enters: auto (match cut between same-template scenes, push otherwise), cut/none (hard cut), fade, slide, wipe, push, zoom (zoom-through), whip (fast blur), match (match cut: layout stays, content swaps), flash (light flash)",
+                "type": "string",
+                "enum": [
+                  "auto",
+                  "cut",
+                  "none",
+                  "fade",
+                  "slide",
+                  "wipe",
+                  "push",
+                  "zoom",
+                  "whip",
+                  "match",
+                  "flash"
+                ]
+              },
+              "camera": {
+                "default": "auto",
+                "description": "Scene camera: auto (template default), still, push (slow push-in), pull, drift, rise, shake-in (impact)",
+                "type": "string",
+                "enum": [
+                  "auto",
+                  "still",
+                  "push",
+                  "pull",
+                  "drift",
+                  "rise",
+                  "shake-in"
+                ]
+              },
+              "sfx": {
+                "default": true,
+                "type": "boolean"
+              },
+              "template": {
+                "type": "string",
+                "const": "failure"
+              },
+              "props": {
+                "type": "object",
+                "properties": {
+                  "look": {
+                    "default": "glitch",
+                    "description": "glitch: a short screen glitch and shake, then the reason · calm: a quiet coral card, no glitch",
+                    "type": "string",
+                    "enum": [
+                      "glitch",
+                      "calm"
+                    ]
+                  },
+                  "reason": {
+                    "type": "string",
+                    "maxLength": 80,
+                    "description": "Why it failed, honestly («الأداة ما تدعم العربي»)"
+                  },
+                  "lesson": {
+                    "description": "What it teaches / what comes next («الحل في الحلقة الجاية»)",
+                    "type": "string",
+                    "maxLength": 80
+                  },
+                  "tag": {
+                    "default": "المهمة فشلت",
+                    "type": "string",
+                    "maxLength": 24
+                  }
+                },
+                "required": [
+                  "reason"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "screen",
+              "template",
+              "props"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]*$",
+                "description": "Unique slug for the scene, used for audio file names"
+              },
+              "durationSec": {
+                "description": "Fixed duration in seconds. Omit = voice-over length + padding.",
+                "type": "number",
+                "minimum": 0.5,
+                "maximum": 15
+              },
+              "voiceover": {
+                "default": "",
+                "description": "What Hamoudi says in this scene (dialect). Empty = silent scene.",
+                "type": "string"
+              },
+              "voiceRate": {
+                "description": "Speaking-rate override for this scene (e.g. 1.3 for a snappy hook)",
+                "type": "number",
+                "minimum": 0.7,
+                "maximum": 1.6
+              },
+              "screen": {
+                "type": "object",
+                "properties": {
+                  "kicker": {
+                    "description": "Small connector line above: «أول خطوة»، «بعدين»، «وكمان…»",
+                    "type": "string",
+                    "maxLength": 48
+                  },
+                  "headline": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "The big sentence: 2–4 words (max 6). Arabic dialect, no فصحى."
+                  },
+                  "accent": {
+                    "description": "ONE word of the headline shown in teal: the word that carries the meaning.",
+                    "type": "string"
+                  },
+                  "sub": {
+                    "description": "Small line below: a number, tool name or detail.",
+                    "type": "string",
+                    "maxLength": 70
+                  },
+                  "motion": {
+                    "description": "Override the template variant's text animation",
+                    "type": "string",
+                    "enum": [
+                      "rise",
+                      "pop",
+                      "slam",
+                      "mask",
+                      "blur",
+                      "marker",
+                      "typewriter",
+                      "split"
+                    ]
+                  }
+                },
+                "required": [
+                  "headline"
+                ]
+              },
+              "hamoudi": {
+                "default": {},
+                "type": "object",
+                "properties": {
+                  "expression": {
+                    "default": "neutral",
+                    "type": "string",
+                    "enum": [
+                      "neutral",
+                      "cocky",
+                      "think",
+                      "oops",
+                      "happy",
+                      "smug"
+                    ],
+                    "description": "neutral=عادي, cocky=واثق «أبشر», think=يفكر, oops=أوبس (عيون X), happy=فرحان ^^, smug=فخور/يمزح"
+                  },
+                  "action": {
+                    "default": "idle",
+                    "type": "string",
+                    "enum": [
+                      "idle",
+                      "enter",
+                      "abshir",
+                      "think",
+                      "oops",
+                      "celebrate",
+                      "point",
+                      "levelUp"
+                    ],
+                    "description": "enter=drops in, abshir=«أبشر» pop, think=struggling, oops=fail flinch, celebrate=happy hops, point=hand tap (stage 2+), levelUp=4s stage reveal"
+                  },
+                  "stage": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 5,
+                    "description": "Growth stage: 0 تجريبية (pixel screen, no mouth), 1 أول كلمة, 2 يدين, 3 حقيبة الأدوات, 4 يشتغل لحاله, 5 الكامل"
+                  },
+                  "placement": {
+                    "default": "left",
+                    "type": "string",
+                    "enum": [
+                      "left",
+                      "center",
+                      "hidden"
+                    ]
+                  },
+                  "size": {
+                    "default": "badge",
+                    "type": "string",
+                    "enum": [
+                      "badge",
+                      "hero"
+                    ]
+                  },
+                  "talk": {
+                    "default": true,
+                    "type": "boolean"
+                  }
+                },
+                "description": "Hamoudi's cue for one scene"
+              },
+              "transition": {
+                "default": "auto",
+                "description": "How this scene enters: auto (match cut between same-template scenes, push otherwise), cut/none (hard cut), fade, slide, wipe, push, zoom (zoom-through), whip (fast blur), match (match cut: layout stays, content swaps), flash (light flash)",
+                "type": "string",
+                "enum": [
+                  "auto",
+                  "cut",
+                  "none",
+                  "fade",
+                  "slide",
+                  "wipe",
+                  "push",
+                  "zoom",
+                  "whip",
+                  "match",
+                  "flash"
+                ]
+              },
+              "camera": {
+                "default": "auto",
+                "description": "Scene camera: auto (template default), still, push (slow push-in), pull, drift, rise, shake-in (impact)",
+                "type": "string",
+                "enum": [
+                  "auto",
+                  "still",
+                  "push",
+                  "pull",
+                  "drift",
+                  "rise",
+                  "shake-in"
+                ]
+              },
+              "sfx": {
+                "default": true,
+                "type": "boolean"
               },
               "template": {
                 "type": "string",
@@ -303,8 +1339,19 @@
                 "default": {},
                 "type": "object",
                 "properties": {
+                  "look": {
+                    "default": "card",
+                    "description": "card: headline card in the top third · slam: huge bare headline slams in with a camera hit · split: image/result on the left half, words on the right",
+                    "type": "string",
+                    "enum": [
+                      "card",
+                      "slam",
+                      "split"
+                    ]
+                  },
                   "variant": {
                     "default": "pain",
+                    "description": "pain: speak to one person's pain · result: show the result first (image) · flip: kicker, beat, opposite headline · mistake: «لا تسوي كذا…» with the mistake (image) · comment: a real comment on screen",
                     "type": "string",
                     "enum": [
                       "pain",
@@ -315,7 +1362,7 @@
                     ]
                   },
                   "image": {
-                    "description": "Result or mistake image (variants result / mistake)",
+                    "description": "Result or mistake image (variants result / mistake, look split)",
                     "type": "string",
                     "minLength": 1
                   },
@@ -357,6 +1404,7 @@
                   },
                   "showSkillCounter": {
                     "default": true,
+                    "description": "Small «Skills N/100» counter in the corner",
                     "type": "boolean"
                   }
                 }
@@ -387,6 +1435,12 @@
                 "description": "What Hamoudi says in this scene (dialect). Empty = silent scene.",
                 "type": "string"
               },
+              "voiceRate": {
+                "description": "Speaking-rate override for this scene (e.g. 1.3 for a snappy hook)",
+                "type": "number",
+                "minimum": 0.7,
+                "maximum": 1.6
+              },
               "screen": {
                 "type": "object",
                 "properties": {
@@ -408,6 +1462,20 @@
                     "description": "Small line below: a number, tool name or detail.",
                     "type": "string",
                     "maxLength": 70
+                  },
+                  "motion": {
+                    "description": "Override the template variant's text animation",
+                    "type": "string",
+                    "enum": [
+                      "rise",
+                      "pop",
+                      "slam",
+                      "mask",
+                      "blur",
+                      "marker",
+                      "typewriter",
+                      "split"
+                    ]
                   }
                 },
                 "required": [
@@ -477,15 +1545,762 @@
                 "description": "Hamoudi's cue for one scene"
               },
               "transition": {
-                "default": "fade",
-                "description": "How this scene enters from the previous one",
+                "default": "auto",
+                "description": "How this scene enters: auto (match cut between same-template scenes, push otherwise), cut/none (hard cut), fade, slide, wipe, push, zoom (zoom-through), whip (fast blur), match (match cut: layout stays, content swaps), flash (light flash)",
                 "type": "string",
                 "enum": [
+                  "auto",
+                  "cut",
                   "none",
                   "fade",
                   "slide",
-                  "wipe"
+                  "wipe",
+                  "push",
+                  "zoom",
+                  "whip",
+                  "match",
+                  "flash"
                 ]
+              },
+              "camera": {
+                "default": "auto",
+                "description": "Scene camera: auto (template default), still, push (slow push-in), pull, drift, rise, shake-in (impact)",
+                "type": "string",
+                "enum": [
+                  "auto",
+                  "still",
+                  "push",
+                  "pull",
+                  "drift",
+                  "rise",
+                  "shake-in"
+                ]
+              },
+              "sfx": {
+                "default": true,
+                "type": "boolean"
+              },
+              "template": {
+                "type": "string",
+                "const": "list-ranking"
+              },
+              "props": {
+                "type": "object",
+                "properties": {
+                  "look": {
+                    "default": "stack",
+                    "description": "stack: rows stack from the top · countdown: one big number at a time, last one is #1",
+                    "type": "string",
+                    "enum": [
+                      "stack",
+                      "countdown"
+                    ]
+                  },
+                  "items": {
+                    "minItems": 2,
+                    "maxItems": 5,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "text": {
+                          "type": "string",
+                          "maxLength": 40
+                        },
+                        "note": {
+                          "type": "string",
+                          "maxLength": 40
+                        }
+                      },
+                      "required": [
+                        "text"
+                      ]
+                    }
+                  },
+                  "highlight": {
+                    "description": "Index (0-based) of the item shown in teal (the best one)",
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": [
+                  "items"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "screen",
+              "template",
+              "props"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]*$",
+                "description": "Unique slug for the scene, used for audio file names"
+              },
+              "durationSec": {
+                "description": "Fixed duration in seconds. Omit = voice-over length + padding.",
+                "type": "number",
+                "minimum": 0.5,
+                "maximum": 15
+              },
+              "voiceover": {
+                "default": "",
+                "description": "What Hamoudi says in this scene (dialect). Empty = silent scene.",
+                "type": "string"
+              },
+              "voiceRate": {
+                "description": "Speaking-rate override for this scene (e.g. 1.3 for a snappy hook)",
+                "type": "number",
+                "minimum": 0.7,
+                "maximum": 1.6
+              },
+              "screen": {
+                "type": "object",
+                "properties": {
+                  "kicker": {
+                    "description": "Small connector line above: «أول خطوة»، «بعدين»، «وكمان…»",
+                    "type": "string",
+                    "maxLength": 48
+                  },
+                  "headline": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "The big sentence: 2–4 words (max 6). Arabic dialect, no فصحى."
+                  },
+                  "accent": {
+                    "description": "ONE word of the headline shown in teal: the word that carries the meaning.",
+                    "type": "string"
+                  },
+                  "sub": {
+                    "description": "Small line below: a number, tool name or detail.",
+                    "type": "string",
+                    "maxLength": 70
+                  },
+                  "motion": {
+                    "description": "Override the template variant's text animation",
+                    "type": "string",
+                    "enum": [
+                      "rise",
+                      "pop",
+                      "slam",
+                      "mask",
+                      "blur",
+                      "marker",
+                      "typewriter",
+                      "split"
+                    ]
+                  }
+                },
+                "required": [
+                  "headline"
+                ]
+              },
+              "hamoudi": {
+                "default": {},
+                "type": "object",
+                "properties": {
+                  "expression": {
+                    "default": "neutral",
+                    "type": "string",
+                    "enum": [
+                      "neutral",
+                      "cocky",
+                      "think",
+                      "oops",
+                      "happy",
+                      "smug"
+                    ],
+                    "description": "neutral=عادي, cocky=واثق «أبشر», think=يفكر, oops=أوبس (عيون X), happy=فرحان ^^, smug=فخور/يمزح"
+                  },
+                  "action": {
+                    "default": "idle",
+                    "type": "string",
+                    "enum": [
+                      "idle",
+                      "enter",
+                      "abshir",
+                      "think",
+                      "oops",
+                      "celebrate",
+                      "point",
+                      "levelUp"
+                    ],
+                    "description": "enter=drops in, abshir=«أبشر» pop, think=struggling, oops=fail flinch, celebrate=happy hops, point=hand tap (stage 2+), levelUp=4s stage reveal"
+                  },
+                  "stage": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 5,
+                    "description": "Growth stage: 0 تجريبية (pixel screen, no mouth), 1 أول كلمة, 2 يدين, 3 حقيبة الأدوات, 4 يشتغل لحاله, 5 الكامل"
+                  },
+                  "placement": {
+                    "default": "left",
+                    "type": "string",
+                    "enum": [
+                      "left",
+                      "center",
+                      "hidden"
+                    ]
+                  },
+                  "size": {
+                    "default": "badge",
+                    "type": "string",
+                    "enum": [
+                      "badge",
+                      "hero"
+                    ]
+                  },
+                  "talk": {
+                    "default": true,
+                    "type": "boolean"
+                  }
+                },
+                "description": "Hamoudi's cue for one scene"
+              },
+              "transition": {
+                "default": "auto",
+                "description": "How this scene enters: auto (match cut between same-template scenes, push otherwise), cut/none (hard cut), fade, slide, wipe, push, zoom (zoom-through), whip (fast blur), match (match cut: layout stays, content swaps), flash (light flash)",
+                "type": "string",
+                "enum": [
+                  "auto",
+                  "cut",
+                  "none",
+                  "fade",
+                  "slide",
+                  "wipe",
+                  "push",
+                  "zoom",
+                  "whip",
+                  "match",
+                  "flash"
+                ]
+              },
+              "camera": {
+                "default": "auto",
+                "description": "Scene camera: auto (template default), still, push (slow push-in), pull, drift, rise, shake-in (impact)",
+                "type": "string",
+                "enum": [
+                  "auto",
+                  "still",
+                  "push",
+                  "pull",
+                  "drift",
+                  "rise",
+                  "shake-in"
+                ]
+              },
+              "sfx": {
+                "default": true,
+                "type": "boolean"
+              },
+              "template": {
+                "type": "string",
+                "const": "outro"
+              },
+              "props": {
+                "default": {},
+                "type": "object",
+                "properties": {
+                  "look": {
+                    "default": "celebrate",
+                    "description": "celebrate: skill badge + CTA card + happy Hamoudi · minimal: one big CTA, nothing else · keyword: the comment keyword as a big marked chip",
+                    "type": "string",
+                    "enum": [
+                      "celebrate",
+                      "minimal",
+                      "keyword"
+                    ]
+                  },
+                  "variant": {
+                    "default": "next-mission",
+                    "type": "string",
+                    "enum": [
+                      "next-mission",
+                      "keyword",
+                      "send-friend",
+                      "promise-next",
+                      "challenge"
+                    ]
+                  },
+                  "keyword": {
+                    "description": "The word viewers type in the comments (variant keyword)",
+                    "type": "string",
+                    "maxLength": 20
+                  },
+                  "skill": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "maxLength": 40,
+                        "description": "e.g. «السيرة الذاتية»"
+                      },
+                      "category": {
+                        "type": "string",
+                        "enum": [
+                          "study",
+                          "work",
+                          "design",
+                          "media",
+                          "business",
+                          "code"
+                        ],
+                        "description": "Skill category (colour on Hamoudi)"
+                      },
+                      "count": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 9007199254740991
+                      },
+                      "total": {
+                        "default": 100,
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 9007199254740991
+                      },
+                      "requester": {
+                        "description": "«بطلب من أبو فهد»",
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string",
+                            "minLength": 1,
+                            "description": "Display name or nickname, e.g. «أبو فهد». Only with consent."
+                          },
+                          "handle": {
+                            "type": "string"
+                          },
+                          "consentGiven": {
+                            "type": "boolean",
+                            "const": true,
+                            "description": "Must be true. Never show a person without consent. Never show women's names or photos."
+                          }
+                        },
+                        "required": [
+                          "name",
+                          "consentGiven"
+                        ]
+                      },
+                      "stars": {
+                        "default": 0,
+                        "description": "Times this method was reused (skill level)",
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 5
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "category",
+                      "count"
+                    ]
+                  },
+                  "gift": {
+                    "default": "none",
+                    "description": "Where «الطريقة» (prompt + steps) is sent",
+                    "type": "string",
+                    "enum": [
+                      "whatsapp",
+                      "email",
+                      "none"
+                    ]
+                  }
+                }
+              }
+            },
+            "required": [
+              "id",
+              "screen",
+              "template"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]*$",
+                "description": "Unique slug for the scene, used for audio file names"
+              },
+              "durationSec": {
+                "description": "Fixed duration in seconds. Omit = voice-over length + padding.",
+                "type": "number",
+                "minimum": 0.5,
+                "maximum": 15
+              },
+              "voiceover": {
+                "default": "",
+                "description": "What Hamoudi says in this scene (dialect). Empty = silent scene.",
+                "type": "string"
+              },
+              "voiceRate": {
+                "description": "Speaking-rate override for this scene (e.g. 1.3 for a snappy hook)",
+                "type": "number",
+                "minimum": 0.7,
+                "maximum": 1.6
+              },
+              "screen": {
+                "type": "object",
+                "properties": {
+                  "kicker": {
+                    "description": "Small connector line above: «أول خطوة»، «بعدين»، «وكمان…»",
+                    "type": "string",
+                    "maxLength": 48
+                  },
+                  "headline": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "The big sentence: 2–4 words (max 6). Arabic dialect, no فصحى."
+                  },
+                  "accent": {
+                    "description": "ONE word of the headline shown in teal: the word that carries the meaning.",
+                    "type": "string"
+                  },
+                  "sub": {
+                    "description": "Small line below: a number, tool name or detail.",
+                    "type": "string",
+                    "maxLength": 70
+                  },
+                  "motion": {
+                    "description": "Override the template variant's text animation",
+                    "type": "string",
+                    "enum": [
+                      "rise",
+                      "pop",
+                      "slam",
+                      "mask",
+                      "blur",
+                      "marker",
+                      "typewriter",
+                      "split"
+                    ]
+                  }
+                },
+                "required": [
+                  "headline"
+                ]
+              },
+              "hamoudi": {
+                "default": {},
+                "type": "object",
+                "properties": {
+                  "expression": {
+                    "default": "neutral",
+                    "type": "string",
+                    "enum": [
+                      "neutral",
+                      "cocky",
+                      "think",
+                      "oops",
+                      "happy",
+                      "smug"
+                    ],
+                    "description": "neutral=عادي, cocky=واثق «أبشر», think=يفكر, oops=أوبس (عيون X), happy=فرحان ^^, smug=فخور/يمزح"
+                  },
+                  "action": {
+                    "default": "idle",
+                    "type": "string",
+                    "enum": [
+                      "idle",
+                      "enter",
+                      "abshir",
+                      "think",
+                      "oops",
+                      "celebrate",
+                      "point",
+                      "levelUp"
+                    ],
+                    "description": "enter=drops in, abshir=«أبشر» pop, think=struggling, oops=fail flinch, celebrate=happy hops, point=hand tap (stage 2+), levelUp=4s stage reveal"
+                  },
+                  "stage": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 5,
+                    "description": "Growth stage: 0 تجريبية (pixel screen, no mouth), 1 أول كلمة, 2 يدين, 3 حقيبة الأدوات, 4 يشتغل لحاله, 5 الكامل"
+                  },
+                  "placement": {
+                    "default": "left",
+                    "type": "string",
+                    "enum": [
+                      "left",
+                      "center",
+                      "hidden"
+                    ]
+                  },
+                  "size": {
+                    "default": "badge",
+                    "type": "string",
+                    "enum": [
+                      "badge",
+                      "hero"
+                    ]
+                  },
+                  "talk": {
+                    "default": true,
+                    "type": "boolean"
+                  }
+                },
+                "description": "Hamoudi's cue for one scene"
+              },
+              "transition": {
+                "default": "auto",
+                "description": "How this scene enters: auto (match cut between same-template scenes, push otherwise), cut/none (hard cut), fade, slide, wipe, push, zoom (zoom-through), whip (fast blur), match (match cut: layout stays, content swaps), flash (light flash)",
+                "type": "string",
+                "enum": [
+                  "auto",
+                  "cut",
+                  "none",
+                  "fade",
+                  "slide",
+                  "wipe",
+                  "push",
+                  "zoom",
+                  "whip",
+                  "match",
+                  "flash"
+                ]
+              },
+              "camera": {
+                "default": "auto",
+                "description": "Scene camera: auto (template default), still, push (slow push-in), pull, drift, rise, shake-in (impact)",
+                "type": "string",
+                "enum": [
+                  "auto",
+                  "still",
+                  "push",
+                  "pull",
+                  "drift",
+                  "rise",
+                  "shake-in"
+                ]
+              },
+              "sfx": {
+                "default": true,
+                "type": "boolean"
+              },
+              "template": {
+                "type": "string",
+                "const": "proof"
+              },
+              "props": {
+                "type": "object",
+                "properties": {
+                  "look": {
+                    "default": "phone",
+                    "description": "phone: slides into an animated phone · face: appears inside Hamoudi's screen face · stamp: a tilted card with a «دليل ✓» stamp slamming on it",
+                    "type": "string",
+                    "enum": [
+                      "phone",
+                      "face",
+                      "stamp"
+                    ]
+                  },
+                  "image": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Real screenshot of the final result (portrait PNG/JPG)"
+                  },
+                  "label": {
+                    "type": "string",
+                    "maxLength": 60,
+                    "description": "Small line under the proof, e.g. «الصفحة الأولى · PDF»"
+                  },
+                  "holdSec": {
+                    "default": 1,
+                    "description": "Extra seconds the proof stays after the voice",
+                    "type": "number",
+                    "minimum": 0.6,
+                    "maximum": 2.5
+                  },
+                  "placeholder": {
+                    "default": false,
+                    "description": "Marks a stand-in image: renders «صورة تجريبية» on screen and QA warns. Never publish with true.",
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "image",
+                  "label"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "screen",
+              "template",
+              "props"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]*$",
+                "description": "Unique slug for the scene, used for audio file names"
+              },
+              "durationSec": {
+                "description": "Fixed duration in seconds. Omit = voice-over length + padding.",
+                "type": "number",
+                "minimum": 0.5,
+                "maximum": 15
+              },
+              "voiceover": {
+                "default": "",
+                "description": "What Hamoudi says in this scene (dialect). Empty = silent scene.",
+                "type": "string"
+              },
+              "voiceRate": {
+                "description": "Speaking-rate override for this scene (e.g. 1.3 for a snappy hook)",
+                "type": "number",
+                "minimum": 0.7,
+                "maximum": 1.6
+              },
+              "screen": {
+                "type": "object",
+                "properties": {
+                  "kicker": {
+                    "description": "Small connector line above: «أول خطوة»، «بعدين»، «وكمان…»",
+                    "type": "string",
+                    "maxLength": 48
+                  },
+                  "headline": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "The big sentence: 2–4 words (max 6). Arabic dialect, no فصحى."
+                  },
+                  "accent": {
+                    "description": "ONE word of the headline shown in teal: the word that carries the meaning.",
+                    "type": "string"
+                  },
+                  "sub": {
+                    "description": "Small line below: a number, tool name or detail.",
+                    "type": "string",
+                    "maxLength": 70
+                  },
+                  "motion": {
+                    "description": "Override the template variant's text animation",
+                    "type": "string",
+                    "enum": [
+                      "rise",
+                      "pop",
+                      "slam",
+                      "mask",
+                      "blur",
+                      "marker",
+                      "typewriter",
+                      "split"
+                    ]
+                  }
+                },
+                "required": [
+                  "headline"
+                ]
+              },
+              "hamoudi": {
+                "default": {},
+                "type": "object",
+                "properties": {
+                  "expression": {
+                    "default": "neutral",
+                    "type": "string",
+                    "enum": [
+                      "neutral",
+                      "cocky",
+                      "think",
+                      "oops",
+                      "happy",
+                      "smug"
+                    ],
+                    "description": "neutral=عادي, cocky=واثق «أبشر», think=يفكر, oops=أوبس (عيون X), happy=فرحان ^^, smug=فخور/يمزح"
+                  },
+                  "action": {
+                    "default": "idle",
+                    "type": "string",
+                    "enum": [
+                      "idle",
+                      "enter",
+                      "abshir",
+                      "think",
+                      "oops",
+                      "celebrate",
+                      "point",
+                      "levelUp"
+                    ],
+                    "description": "enter=drops in, abshir=«أبشر» pop, think=struggling, oops=fail flinch, celebrate=happy hops, point=hand tap (stage 2+), levelUp=4s stage reveal"
+                  },
+                  "stage": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 5,
+                    "description": "Growth stage: 0 تجريبية (pixel screen, no mouth), 1 أول كلمة, 2 يدين, 3 حقيبة الأدوات, 4 يشتغل لحاله, 5 الكامل"
+                  },
+                  "placement": {
+                    "default": "left",
+                    "type": "string",
+                    "enum": [
+                      "left",
+                      "center",
+                      "hidden"
+                    ]
+                  },
+                  "size": {
+                    "default": "badge",
+                    "type": "string",
+                    "enum": [
+                      "badge",
+                      "hero"
+                    ]
+                  },
+                  "talk": {
+                    "default": true,
+                    "type": "boolean"
+                  }
+                },
+                "description": "Hamoudi's cue for one scene"
+              },
+              "transition": {
+                "default": "auto",
+                "description": "How this scene enters: auto (match cut between same-template scenes, push otherwise), cut/none (hard cut), fade, slide, wipe, push, zoom (zoom-through), whip (fast blur), match (match cut: layout stays, content swaps), flash (light flash)",
+                "type": "string",
+                "enum": [
+                  "auto",
+                  "cut",
+                  "none",
+                  "fade",
+                  "slide",
+                  "wipe",
+                  "push",
+                  "zoom",
+                  "whip",
+                  "match",
+                  "flash"
+                ]
+              },
+              "camera": {
+                "default": "auto",
+                "description": "Scene camera: auto (template default), still, push (slow push-in), pull, drift, rise, shake-in (impact)",
+                "type": "string",
+                "enum": [
+                  "auto",
+                  "still",
+                  "push",
+                  "pull",
+                  "drift",
+                  "rise",
+                  "shake-in"
+                ]
+              },
+              "sfx": {
+                "default": true,
+                "type": "boolean"
               },
               "template": {
                 "type": "string",
@@ -494,6 +2309,16 @@
               "props": {
                 "type": "object",
                 "properties": {
+                  "look": {
+                    "default": "card",
+                    "description": "card: problem card + comment card · thread: a DM thread (their message, then Hamoudi's reply bubble) · spotlight: the comment big in the centre, key words marked",
+                    "type": "string",
+                    "enum": [
+                      "card",
+                      "thread",
+                      "spotlight"
+                    ]
+                  },
                   "request": {
                     "type": "object",
                     "properties": {
@@ -549,6 +2374,7 @@
                   },
                   "replyAtSec": {
                     "default": 1.2,
+                    "description": "When the reply pops (s from scene start); align it with «أبشر» in the voice",
                     "type": "number",
                     "minimum": 0
                   },
@@ -590,6 +2416,12 @@
                 "description": "What Hamoudi says in this scene (dialect). Empty = silent scene.",
                 "type": "string"
               },
+              "voiceRate": {
+                "description": "Speaking-rate override for this scene (e.g. 1.3 for a snappy hook)",
+                "type": "number",
+                "minimum": 0.7,
+                "maximum": 1.6
+              },
               "screen": {
                 "type": "object",
                 "properties": {
@@ -611,6 +2443,20 @@
                     "description": "Small line below: a number, tool name or detail.",
                     "type": "string",
                     "maxLength": 70
+                  },
+                  "motion": {
+                    "description": "Override the template variant's text animation",
+                    "type": "string",
+                    "enum": [
+                      "rise",
+                      "pop",
+                      "slam",
+                      "mask",
+                      "blur",
+                      "marker",
+                      "typewriter",
+                      "split"
+                    ]
                   }
                 },
                 "required": [
@@ -680,15 +2526,523 @@
                 "description": "Hamoudi's cue for one scene"
               },
               "transition": {
-                "default": "fade",
-                "description": "How this scene enters from the previous one",
+                "default": "auto",
+                "description": "How this scene enters: auto (match cut between same-template scenes, push otherwise), cut/none (hard cut), fade, slide, wipe, push, zoom (zoom-through), whip (fast blur), match (match cut: layout stays, content swaps), flash (light flash)",
                 "type": "string",
                 "enum": [
+                  "auto",
+                  "cut",
                   "none",
                   "fade",
                   "slide",
-                  "wipe"
+                  "wipe",
+                  "push",
+                  "zoom",
+                  "whip",
+                  "match",
+                  "flash"
                 ]
+              },
+              "camera": {
+                "default": "auto",
+                "description": "Scene camera: auto (template default), still, push (slow push-in), pull, drift, rise, shake-in (impact)",
+                "type": "string",
+                "enum": [
+                  "auto",
+                  "still",
+                  "push",
+                  "pull",
+                  "drift",
+                  "rise",
+                  "shake-in"
+                ]
+              },
+              "sfx": {
+                "default": true,
+                "type": "boolean"
+              },
+              "template": {
+                "type": "string",
+                "const": "stat"
+              },
+              "props": {
+                "type": "object",
+                "properties": {
+                  "look": {
+                    "default": "counter",
+                    "description": "counter: the big number · bar: two bars, before vs after · ring: a progress ring (percent)",
+                    "type": "string",
+                    "enum": [
+                      "counter",
+                      "bar",
+                      "ring"
+                    ]
+                  },
+                  "value": {
+                    "type": "number",
+                    "description": "The number shown at the end"
+                  },
+                  "from": {
+                    "default": 0,
+                    "description": "Count starts here",
+                    "type": "number"
+                  },
+                  "unit": {
+                    "default": "",
+                    "type": "string",
+                    "maxLength": 20
+                  },
+                  "label": {
+                    "type": "string",
+                    "maxLength": 50
+                  },
+                  "compare": {
+                    "description": "look bar: the \"before\" value (e.g. 180 minutes)",
+                    "type": "object",
+                    "properties": {
+                      "label": {
+                        "type": "string",
+                        "maxLength": 24
+                      },
+                      "value": {
+                        "type": "number"
+                      },
+                      "unitLabel": {
+                        "type": "string",
+                        "maxLength": 20
+                      }
+                    },
+                    "required": [
+                      "label",
+                      "value"
+                    ]
+                  },
+                  "decimals": {
+                    "default": 0,
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 2
+                  }
+                },
+                "required": [
+                  "value"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "screen",
+              "template",
+              "props"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]*$",
+                "description": "Unique slug for the scene, used for audio file names"
+              },
+              "durationSec": {
+                "description": "Fixed duration in seconds. Omit = voice-over length + padding.",
+                "type": "number",
+                "minimum": 0.5,
+                "maximum": 15
+              },
+              "voiceover": {
+                "default": "",
+                "description": "What Hamoudi says in this scene (dialect). Empty = silent scene.",
+                "type": "string"
+              },
+              "voiceRate": {
+                "description": "Speaking-rate override for this scene (e.g. 1.3 for a snappy hook)",
+                "type": "number",
+                "minimum": 0.7,
+                "maximum": 1.6
+              },
+              "screen": {
+                "type": "object",
+                "properties": {
+                  "kicker": {
+                    "description": "Small connector line above: «أول خطوة»، «بعدين»، «وكمان…»",
+                    "type": "string",
+                    "maxLength": 48
+                  },
+                  "headline": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "The big sentence: 2–4 words (max 6). Arabic dialect, no فصحى."
+                  },
+                  "accent": {
+                    "description": "ONE word of the headline shown in teal: the word that carries the meaning.",
+                    "type": "string"
+                  },
+                  "sub": {
+                    "description": "Small line below: a number, tool name or detail.",
+                    "type": "string",
+                    "maxLength": 70
+                  },
+                  "motion": {
+                    "description": "Override the template variant's text animation",
+                    "type": "string",
+                    "enum": [
+                      "rise",
+                      "pop",
+                      "slam",
+                      "mask",
+                      "blur",
+                      "marker",
+                      "typewriter",
+                      "split"
+                    ]
+                  }
+                },
+                "required": [
+                  "headline"
+                ]
+              },
+              "hamoudi": {
+                "default": {},
+                "type": "object",
+                "properties": {
+                  "expression": {
+                    "default": "neutral",
+                    "type": "string",
+                    "enum": [
+                      "neutral",
+                      "cocky",
+                      "think",
+                      "oops",
+                      "happy",
+                      "smug"
+                    ],
+                    "description": "neutral=عادي, cocky=واثق «أبشر», think=يفكر, oops=أوبس (عيون X), happy=فرحان ^^, smug=فخور/يمزح"
+                  },
+                  "action": {
+                    "default": "idle",
+                    "type": "string",
+                    "enum": [
+                      "idle",
+                      "enter",
+                      "abshir",
+                      "think",
+                      "oops",
+                      "celebrate",
+                      "point",
+                      "levelUp"
+                    ],
+                    "description": "enter=drops in, abshir=«أبشر» pop, think=struggling, oops=fail flinch, celebrate=happy hops, point=hand tap (stage 2+), levelUp=4s stage reveal"
+                  },
+                  "stage": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 5,
+                    "description": "Growth stage: 0 تجريبية (pixel screen, no mouth), 1 أول كلمة, 2 يدين, 3 حقيبة الأدوات, 4 يشتغل لحاله, 5 الكامل"
+                  },
+                  "placement": {
+                    "default": "left",
+                    "type": "string",
+                    "enum": [
+                      "left",
+                      "center",
+                      "hidden"
+                    ]
+                  },
+                  "size": {
+                    "default": "badge",
+                    "type": "string",
+                    "enum": [
+                      "badge",
+                      "hero"
+                    ]
+                  },
+                  "talk": {
+                    "default": true,
+                    "type": "boolean"
+                  }
+                },
+                "description": "Hamoudi's cue for one scene"
+              },
+              "transition": {
+                "default": "auto",
+                "description": "How this scene enters: auto (match cut between same-template scenes, push otherwise), cut/none (hard cut), fade, slide, wipe, push, zoom (zoom-through), whip (fast blur), match (match cut: layout stays, content swaps), flash (light flash)",
+                "type": "string",
+                "enum": [
+                  "auto",
+                  "cut",
+                  "none",
+                  "fade",
+                  "slide",
+                  "wipe",
+                  "push",
+                  "zoom",
+                  "whip",
+                  "match",
+                  "flash"
+                ]
+              },
+              "camera": {
+                "default": "auto",
+                "description": "Scene camera: auto (template default), still, push (slow push-in), pull, drift, rise, shake-in (impact)",
+                "type": "string",
+                "enum": [
+                  "auto",
+                  "still",
+                  "push",
+                  "pull",
+                  "drift",
+                  "rise",
+                  "shake-in"
+                ]
+              },
+              "sfx": {
+                "default": true,
+                "type": "boolean"
+              },
+              "template": {
+                "type": "string",
+                "const": "tool-showcase"
+              },
+              "props": {
+                "type": "object",
+                "properties": {
+                  "look": {
+                    "default": "card",
+                    "description": "card: icon + name card with fact chips below · spotlight: huge icon centre stage, facts orbit in",
+                    "type": "string",
+                    "enum": [
+                      "card",
+                      "spotlight"
+                    ]
+                  },
+                  "name": {
+                    "type": "string",
+                    "maxLength": 24,
+                    "description": "Tool name as written by its makers (Latin ok)"
+                  },
+                  "tagline": {
+                    "type": "string",
+                    "maxLength": 60,
+                    "description": "What it does, in dialect"
+                  },
+                  "icon": {
+                    "type": "string",
+                    "maxLength": 3,
+                    "description": "1–3 characters for the icon tile (no real logos)"
+                  },
+                  "color": {
+                    "default": "#0F766E",
+                    "description": "Icon tile colour",
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
+                  "facts": {
+                    "minItems": 1,
+                    "maxItems": 4,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "label": {
+                          "type": "string",
+                          "maxLength": 28
+                        },
+                        "ok": {
+                          "default": true,
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "label"
+                      ]
+                    },
+                    "description": "«مجاني» ✓, «يحتاج بطاقة» ✗ …"
+                  },
+                  "price": {
+                    "description": "e.g. «مجاني» or «20 دولار بالشهر»",
+                    "type": "string",
+                    "maxLength": 24
+                  }
+                },
+                "required": [
+                  "name",
+                  "tagline",
+                  "icon",
+                  "facts"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "screen",
+              "template",
+              "props"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]*$",
+                "description": "Unique slug for the scene, used for audio file names"
+              },
+              "durationSec": {
+                "description": "Fixed duration in seconds. Omit = voice-over length + padding.",
+                "type": "number",
+                "minimum": 0.5,
+                "maximum": 15
+              },
+              "voiceover": {
+                "default": "",
+                "description": "What Hamoudi says in this scene (dialect). Empty = silent scene.",
+                "type": "string"
+              },
+              "voiceRate": {
+                "description": "Speaking-rate override for this scene (e.g. 1.3 for a snappy hook)",
+                "type": "number",
+                "minimum": 0.7,
+                "maximum": 1.6
+              },
+              "screen": {
+                "type": "object",
+                "properties": {
+                  "kicker": {
+                    "description": "Small connector line above: «أول خطوة»، «بعدين»، «وكمان…»",
+                    "type": "string",
+                    "maxLength": 48
+                  },
+                  "headline": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "The big sentence: 2–4 words (max 6). Arabic dialect, no فصحى."
+                  },
+                  "accent": {
+                    "description": "ONE word of the headline shown in teal: the word that carries the meaning.",
+                    "type": "string"
+                  },
+                  "sub": {
+                    "description": "Small line below: a number, tool name or detail.",
+                    "type": "string",
+                    "maxLength": 70
+                  },
+                  "motion": {
+                    "description": "Override the template variant's text animation",
+                    "type": "string",
+                    "enum": [
+                      "rise",
+                      "pop",
+                      "slam",
+                      "mask",
+                      "blur",
+                      "marker",
+                      "typewriter",
+                      "split"
+                    ]
+                  }
+                },
+                "required": [
+                  "headline"
+                ]
+              },
+              "hamoudi": {
+                "default": {},
+                "type": "object",
+                "properties": {
+                  "expression": {
+                    "default": "neutral",
+                    "type": "string",
+                    "enum": [
+                      "neutral",
+                      "cocky",
+                      "think",
+                      "oops",
+                      "happy",
+                      "smug"
+                    ],
+                    "description": "neutral=عادي, cocky=واثق «أبشر», think=يفكر, oops=أوبس (عيون X), happy=فرحان ^^, smug=فخور/يمزح"
+                  },
+                  "action": {
+                    "default": "idle",
+                    "type": "string",
+                    "enum": [
+                      "idle",
+                      "enter",
+                      "abshir",
+                      "think",
+                      "oops",
+                      "celebrate",
+                      "point",
+                      "levelUp"
+                    ],
+                    "description": "enter=drops in, abshir=«أبشر» pop, think=struggling, oops=fail flinch, celebrate=happy hops, point=hand tap (stage 2+), levelUp=4s stage reveal"
+                  },
+                  "stage": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 5,
+                    "description": "Growth stage: 0 تجريبية (pixel screen, no mouth), 1 أول كلمة, 2 يدين, 3 حقيبة الأدوات, 4 يشتغل لحاله, 5 الكامل"
+                  },
+                  "placement": {
+                    "default": "left",
+                    "type": "string",
+                    "enum": [
+                      "left",
+                      "center",
+                      "hidden"
+                    ]
+                  },
+                  "size": {
+                    "default": "badge",
+                    "type": "string",
+                    "enum": [
+                      "badge",
+                      "hero"
+                    ]
+                  },
+                  "talk": {
+                    "default": true,
+                    "type": "boolean"
+                  }
+                },
+                "description": "Hamoudi's cue for one scene"
+              },
+              "transition": {
+                "default": "auto",
+                "description": "How this scene enters: auto (match cut between same-template scenes, push otherwise), cut/none (hard cut), fade, slide, wipe, push, zoom (zoom-through), whip (fast blur), match (match cut: layout stays, content swaps), flash (light flash)",
+                "type": "string",
+                "enum": [
+                  "auto",
+                  "cut",
+                  "none",
+                  "fade",
+                  "slide",
+                  "wipe",
+                  "push",
+                  "zoom",
+                  "whip",
+                  "match",
+                  "flash"
+                ]
+              },
+              "camera": {
+                "default": "auto",
+                "description": "Scene camera: auto (template default), still, push (slow push-in), pull, drift, rise, shake-in (impact)",
+                "type": "string",
+                "enum": [
+                  "auto",
+                  "still",
+                  "push",
+                  "pull",
+                  "drift",
+                  "rise",
+                  "shake-in"
+                ]
+              },
+              "sfx": {
+                "default": true,
+                "type": "boolean"
               },
               "template": {
                 "type": "string",
@@ -697,8 +3051,18 @@
               "props": {
                 "type": "object",
                 "properties": {
+                  "look": {
+                    "default": "phone",
+                    "description": "phone: upright phone right of Hamoudi · focus: the camera zooms into the tapped block · tilt: 3D-tilted phone with depth",
+                    "type": "string",
+                    "enum": [
+                      "phone",
+                      "focus",
+                      "tilt"
+                    ]
+                  },
                   "step": {
-                    "description": "Shows the step counter «1/3» (use when there are more than 2 steps)",
+                    "description": "Step counter «1/3» (shown when total > 2)",
                     "type": "object",
                     "properties": {
                       "n": {
@@ -722,14 +3086,14 @@
                     "properties": {
                       "name": {
                         "type": "string",
-                        "description": "Tool name, shown in the lower third, e.g. «ChatGPT»"
+                        "description": "Tool name for the lower third, e.g. «ChatGPT»"
                       },
                       "note": {
                         "description": "e.g. «مجاني · بدون بطاقة»",
                         "type": "string"
                       },
                       "color": {
-                        "description": "App brand colour for the app bar only",
+                        "description": "App colour (app bar and buttons only)",
                         "type": "string",
                         "pattern": "^#[0-9a-fA-F]{6}$"
                       }
@@ -935,9 +3299,11 @@
                           ]
                         }
                       ]
-                    }
+                    },
+                    "description": "The screen, top to bottom. Text must be the REAL text Hamoudi produced."
                   },
                   "tap": {
+                    "description": "Finger taps block #target (0-based) at atSec",
                     "type": "object",
                     "properties": {
                       "target": {
@@ -957,6 +3323,7 @@
                   },
                   "scroll": {
                     "default": 0,
+                    "description": "Scroll the screen up by N px (long results)",
                     "type": "number",
                     "minimum": 0,
                     "maximum": 1200
@@ -994,191 +3361,11 @@
                 "description": "What Hamoudi says in this scene (dialect). Empty = silent scene.",
                 "type": "string"
               },
-              "screen": {
-                "type": "object",
-                "properties": {
-                  "kicker": {
-                    "description": "Small connector line above: «أول خطوة»، «بعدين»، «وكمان…»",
-                    "type": "string",
-                    "maxLength": 48
-                  },
-                  "headline": {
-                    "type": "string",
-                    "minLength": 1,
-                    "description": "The big sentence: 2–4 words (max 6). Arabic dialect, no فصحى."
-                  },
-                  "accent": {
-                    "description": "ONE word of the headline shown in teal: the word that carries the meaning.",
-                    "type": "string"
-                  },
-                  "sub": {
-                    "description": "Small line below: a number, tool name or detail.",
-                    "type": "string",
-                    "maxLength": 70
-                  }
-                },
-                "required": [
-                  "headline"
-                ]
-              },
-              "hamoudi": {
-                "default": {},
-                "type": "object",
-                "properties": {
-                  "expression": {
-                    "default": "neutral",
-                    "type": "string",
-                    "enum": [
-                      "neutral",
-                      "cocky",
-                      "think",
-                      "oops",
-                      "happy",
-                      "smug"
-                    ],
-                    "description": "neutral=عادي, cocky=واثق «أبشر», think=يفكر, oops=أوبس (عيون X), happy=فرحان ^^, smug=فخور/يمزح"
-                  },
-                  "action": {
-                    "default": "idle",
-                    "type": "string",
-                    "enum": [
-                      "idle",
-                      "enter",
-                      "abshir",
-                      "think",
-                      "oops",
-                      "celebrate",
-                      "point",
-                      "levelUp"
-                    ],
-                    "description": "enter=drops in, abshir=«أبشر» pop, think=struggling, oops=fail flinch, celebrate=happy hops, point=hand tap (stage 2+), levelUp=4s stage reveal"
-                  },
-                  "stage": {
-                    "type": "integer",
-                    "minimum": 0,
-                    "maximum": 5,
-                    "description": "Growth stage: 0 تجريبية (pixel screen, no mouth), 1 أول كلمة, 2 يدين, 3 حقيبة الأدوات, 4 يشتغل لحاله, 5 الكامل"
-                  },
-                  "placement": {
-                    "default": "left",
-                    "type": "string",
-                    "enum": [
-                      "left",
-                      "center",
-                      "hidden"
-                    ]
-                  },
-                  "size": {
-                    "default": "badge",
-                    "type": "string",
-                    "enum": [
-                      "badge",
-                      "hero"
-                    ]
-                  },
-                  "talk": {
-                    "default": true,
-                    "type": "boolean"
-                  }
-                },
-                "description": "Hamoudi's cue for one scene"
-              },
-              "transition": {
-                "default": "fade",
-                "description": "How this scene enters from the previous one",
-                "type": "string",
-                "enum": [
-                  "none",
-                  "fade",
-                  "slide",
-                  "wipe"
-                ]
-              },
-              "template": {
-                "type": "string",
-                "const": "proof"
-              },
-              "props": {
-                "type": "object",
-                "properties": {
-                  "image": {
-                    "type": "string",
-                    "minLength": 1,
-                    "description": "Real screenshot of the final result (portrait PNG/JPG)"
-                  },
-                  "frame": {
-                    "default": "phone",
-                    "type": "string",
-                    "enum": [
-                      "phone",
-                      "hamoudi-screen"
-                    ]
-                  },
-                  "label": {
-                    "type": "string",
-                    "maxLength": 60,
-                    "description": "Small line under the proof, e.g. «النتيجة النهائية · من جوالي»"
-                  },
-                  "holdSec": {
-                    "default": 1,
-                    "type": "number",
-                    "minimum": 0.6,
-                    "maximum": 2.5
-                  },
-                  "before": {
-                    "type": "object",
-                    "properties": {
-                      "image": {
-                        "type": "string",
-                        "minLength": 1,
-                        "description": "A path inside public/ (no leading slash), e.g. \"episodes/0001-cv/proof.png\", or an https:// URL"
-                      },
-                      "label": {
-                        "type": "string",
-                        "maxLength": 40
-                      }
-                    },
-                    "required": [
-                      "image",
-                      "label"
-                    ]
-                  },
-                  "placeholder": {
-                    "default": false,
-                    "type": "boolean"
-                  }
-                },
-                "required": [
-                  "image",
-                  "label"
-                ]
-              }
-            },
-            "required": [
-              "id",
-              "screen",
-              "template",
-              "props"
-            ]
-          },
-          {
-            "type": "object",
-            "properties": {
-              "id": {
-                "type": "string",
-                "pattern": "^[a-z0-9][a-z0-9-]*$",
-                "description": "Unique slug for the scene, used for audio file names"
-              },
-              "durationSec": {
-                "description": "Fixed duration in seconds. Omit = voice-over length + padding.",
+              "voiceRate": {
+                "description": "Speaking-rate override for this scene (e.g. 1.3 for a snappy hook)",
                 "type": "number",
-                "minimum": 0.5,
-                "maximum": 15
-              },
-              "voiceover": {
-                "default": "",
-                "description": "What Hamoudi says in this scene (dialect). Empty = silent scene.",
-                "type": "string"
+                "minimum": 0.7,
+                "maximum": 1.6
               },
               "screen": {
                 "type": "object",
@@ -1201,6 +3388,20 @@
                     "description": "Small line below: a number, tool name or detail.",
                     "type": "string",
                     "maxLength": 70
+                  },
+                  "motion": {
+                    "description": "Override the template variant's text animation",
+                    "type": "string",
+                    "enum": [
+                      "rise",
+                      "pop",
+                      "slam",
+                      "mask",
+                      "blur",
+                      "marker",
+                      "typewriter",
+                      "split"
+                    ]
                   }
                 },
                 "required": [
@@ -1270,268 +3471,67 @@
                 "description": "Hamoudi's cue for one scene"
               },
               "transition": {
-                "default": "fade",
-                "description": "How this scene enters from the previous one",
+                "default": "auto",
+                "description": "How this scene enters: auto (match cut between same-template scenes, push otherwise), cut/none (hard cut), fade, slide, wipe, push, zoom (zoom-through), whip (fast blur), match (match cut: layout stays, content swaps), flash (light flash)",
                 "type": "string",
                 "enum": [
+                  "auto",
+                  "cut",
                   "none",
                   "fade",
                   "slide",
-                  "wipe"
+                  "wipe",
+                  "push",
+                  "zoom",
+                  "whip",
+                  "match",
+                  "flash"
                 ]
+              },
+              "camera": {
+                "default": "auto",
+                "description": "Scene camera: auto (template default), still, push (slow push-in), pull, drift, rise, shake-in (impact)",
+                "type": "string",
+                "enum": [
+                  "auto",
+                  "still",
+                  "push",
+                  "pull",
+                  "drift",
+                  "rise",
+                  "shake-in"
+                ]
+              },
+              "sfx": {
+                "default": true,
+                "type": "boolean"
               },
               "template": {
                 "type": "string",
-                "const": "outro"
+                "const": "x-price-counter"
               },
               "props": {
-                "default": {},
                 "type": "object",
                 "properties": {
-                  "variant": {
-                    "default": "next-mission",
-                    "type": "string",
-                    "enum": [
-                      "next-mission",
-                      "keyword",
-                      "send-friend",
-                      "promise-next",
-                      "challenge"
-                    ]
+                  "from": {
+                    "default": 0,
+                    "type": "number"
                   },
-                  "keyword": {
-                    "type": "string",
-                    "maxLength": 20
+                  "to": {
+                    "type": "number"
                   },
-                  "skill": {
-                    "type": "object",
-                    "properties": {
-                      "name": {
-                        "type": "string",
-                        "maxLength": 40,
-                        "description": "e.g. «السيرة الذاتية»"
-                      },
-                      "category": {
-                        "type": "string",
-                        "enum": [
-                          "study",
-                          "work",
-                          "design",
-                          "media",
-                          "business",
-                          "code"
-                        ],
-                        "description": "Skill category (colour on Hamoudi)"
-                      },
-                      "count": {
-                        "type": "integer",
-                        "minimum": 1,
-                        "maximum": 9007199254740991
-                      },
-                      "total": {
-                        "default": 100,
-                        "type": "integer",
-                        "minimum": 1,
-                        "maximum": 9007199254740991
-                      },
-                      "requester": {
-                        "description": "«بطلب من أبو فهد»",
-                        "type": "object",
-                        "properties": {
-                          "name": {
-                            "type": "string",
-                            "minLength": 1,
-                            "description": "Display name or nickname, e.g. «أبو فهد». Only with consent."
-                          },
-                          "handle": {
-                            "type": "string"
-                          },
-                          "consentGiven": {
-                            "type": "boolean",
-                            "const": true,
-                            "description": "Must be true. Never show a person without consent. Never show women's names or photos."
-                          }
-                        },
-                        "required": [
-                          "name",
-                          "consentGiven"
-                        ]
-                      },
-                      "stars": {
-                        "default": 0,
-                        "description": "Times this method was reused (skill level)",
-                        "type": "integer",
-                        "minimum": 0,
-                        "maximum": 5
-                      }
-                    },
-                    "required": [
-                      "name",
-                      "category",
-                      "count"
-                    ]
-                  },
-                  "gift": {
-                    "default": "none",
-                    "type": "string",
-                    "enum": [
-                      "whatsapp",
-                      "email",
-                      "none"
-                    ]
-                  }
-                }
-              }
-            },
-            "required": [
-              "id",
-              "screen",
-              "template"
-            ]
-          },
-          {
-            "type": "object",
-            "properties": {
-              "id": {
-                "type": "string",
-                "pattern": "^[a-z0-9][a-z0-9-]*$",
-                "description": "Unique slug for the scene, used for audio file names"
-              },
-              "durationSec": {
-                "description": "Fixed duration in seconds. Omit = voice-over length + padding.",
-                "type": "number",
-                "minimum": 0.5,
-                "maximum": 15
-              },
-              "voiceover": {
-                "default": "",
-                "description": "What Hamoudi says in this scene (dialect). Empty = silent scene.",
-                "type": "string"
-              },
-              "screen": {
-                "type": "object",
-                "properties": {
-                  "kicker": {
-                    "description": "Small connector line above: «أول خطوة»، «بعدين»، «وكمان…»",
-                    "type": "string",
-                    "maxLength": 48
-                  },
-                  "headline": {
-                    "type": "string",
-                    "minLength": 1,
-                    "description": "The big sentence: 2–4 words (max 6). Arabic dialect, no فصحى."
-                  },
-                  "accent": {
-                    "description": "ONE word of the headline shown in teal: the word that carries the meaning.",
+                  "unit": {
+                    "default": "",
+                    "description": "e.g. «دولار بالشهر»",
                     "type": "string"
                   },
-                  "sub": {
-                    "description": "Small line below: a number, tool name or detail.",
+                  "caption": {
                     "type": "string",
-                    "maxLength": 70
+                    "maxLength": 60
                   }
                 },
                 "required": [
-                  "headline"
-                ]
-              },
-              "hamoudi": {
-                "default": {},
-                "type": "object",
-                "properties": {
-                  "expression": {
-                    "default": "neutral",
-                    "type": "string",
-                    "enum": [
-                      "neutral",
-                      "cocky",
-                      "think",
-                      "oops",
-                      "happy",
-                      "smug"
-                    ],
-                    "description": "neutral=عادي, cocky=واثق «أبشر», think=يفكر, oops=أوبس (عيون X), happy=فرحان ^^, smug=فخور/يمزح"
-                  },
-                  "action": {
-                    "default": "idle",
-                    "type": "string",
-                    "enum": [
-                      "idle",
-                      "enter",
-                      "abshir",
-                      "think",
-                      "oops",
-                      "celebrate",
-                      "point",
-                      "levelUp"
-                    ],
-                    "description": "enter=drops in, abshir=«أبشر» pop, think=struggling, oops=fail flinch, celebrate=happy hops, point=hand tap (stage 2+), levelUp=4s stage reveal"
-                  },
-                  "stage": {
-                    "type": "integer",
-                    "minimum": 0,
-                    "maximum": 5,
-                    "description": "Growth stage: 0 تجريبية (pixel screen, no mouth), 1 أول كلمة, 2 يدين, 3 حقيبة الأدوات, 4 يشتغل لحاله, 5 الكامل"
-                  },
-                  "placement": {
-                    "default": "left",
-                    "type": "string",
-                    "enum": [
-                      "left",
-                      "center",
-                      "hidden"
-                    ]
-                  },
-                  "size": {
-                    "default": "badge",
-                    "type": "string",
-                    "enum": [
-                      "badge",
-                      "hero"
-                    ]
-                  },
-                  "talk": {
-                    "default": true,
-                    "type": "boolean"
-                  }
-                },
-                "description": "Hamoudi's cue for one scene"
-              },
-              "transition": {
-                "default": "fade",
-                "description": "How this scene enters from the previous one",
-                "type": "string",
-                "enum": [
-                  "none",
-                  "fade",
-                  "slide",
-                  "wipe"
-                ]
-              },
-              "template": {
-                "type": "string",
-                "const": "custom"
-              },
-              "props": {
-                "type": "object",
-                "properties": {
-                  "shotId": {
-                    "type": "string",
-                    "pattern": "^[a-z0-9][a-z0-9-]*$",
-                    "description": "Folder name in src/custom-shots/"
-                  },
-                  "props": {
-                    "default": {},
-                    "description": "Validated by the shot's own schema",
-                    "type": "object",
-                    "propertyNames": {
-                      "type": "string"
-                    },
-                    "additionalProperties": {}
-                  }
-                },
-                "required": [
-                  "shotId"
+                  "to"
                 ]
               }
             },

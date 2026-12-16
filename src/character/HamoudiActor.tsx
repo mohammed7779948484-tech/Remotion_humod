@@ -20,6 +20,7 @@ import {
 } from '../hamoudi';
 import type {Expression, Pose, SkillId, Stage} from '../hamoudi';
 import {SAFE, VIDEO} from '../brand';
+import {FrameSync} from '../hamoudi/FrameSync';
 import {useImageTexture} from './useImageTexture';
 
 export type HamoudiAction = 'idle' | 'enter' | 'abshir' | 'think' | 'oops' | 'celebrate' | 'point' | 'levelUp';
@@ -162,7 +163,25 @@ export const HamoudiActor: React.FC<HamoudiActorProps> = ({
 		>
 			<ThreeCanvas width={box} height={box} camera={{fov: 30, position: [0, 0.75, camZ]}} gl={{alpha: true, antialias: true}}>
 				<CameraRig position={[0, 0.75, camZ]} target={[0, 0.3, 0]} />
-				<Studio bloom={!fast}>
+				{fast ? (
+					// draft: same key/rim lights as Studio, no environment map and no post-processing composer
+					<>
+						<ambientLight intensity={0.55} color="#FFF6EA" />
+						<directionalLight position={[-3, 5, 5]} intensity={2.3} color="#FFF4E8" />
+						<directionalLight position={[4, 2, -4]} intensity={2.2} color="#2DD4BF" />
+						<directionalLight position={[3, -1, 4]} intensity={0.5} color="#9FB0C6" />
+						<Hamoudi
+							stage={shownStage}
+							skills={skills}
+							signatureItem={signatureItem}
+							time={frame / fps}
+							pose={pose}
+							screenSlot={screenImage ? <ScreenImage src={screenImage} mix={screenImageMix} /> : undefined}
+						/>
+						<FrameSync />
+					</>
+				) : (
+				<Studio>
 					<Hamoudi
 						stage={shownStage}
 						skills={skills}
@@ -172,6 +191,7 @@ export const HamoudiActor: React.FC<HamoudiActorProps> = ({
 						screenSlot={screenImage ? <ScreenImage src={screenImage} mix={screenImageMix} /> : undefined}
 					/>
 				</Studio>
+				)}
 			</ThreeCanvas>
 		</div>
 	);
