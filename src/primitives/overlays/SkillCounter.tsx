@@ -1,6 +1,6 @@
 import React from 'react';
 import {Easing, interpolate, useCurrentFrame} from 'remotion';
-import {COLORS, FONT_FAMILY, RADIUS, SAFE} from '../../tokens';
+import {COLORS, FONT_FAMILY, RADIUS, SAFE} from '../../brand';
 
 /**
  * The small corner counter «Skills 13/100» (philosophy: small, in the corner, during the hook).

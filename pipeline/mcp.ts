@@ -1,0 +1,46 @@
+/**
+ * Local MCP server (stdio) exposing the motion agent's tools, so an agent can call them as tools
+ * instead of shell commands. Registered in .mcp.json as "hamoudi". Logs go to stderr only (stdout is the protocol).
+ */
+import {McpServer} from '@modelcontextprotocol/sdk/server/mcp.js';
+import {StdioServerTransport} from '@modelcontextprotocol/sdk/server/stdio.js';
+import {z} from 'zod';
+import {describeTemplate, listTemplates, newEpisode, newShot, previewScene, render, report, validate} from './tools';
+
+const text = (x: unknown) => ({content: [{type: 'text' as const, text: typeof x === 'string' ? x : JSON.stringify(x, null, 2)}]});
+const guard = async (fn: () => unknown) => {
+	try {
+		return text(await fn());
+	} catch (e) {
+		return {...text(`error: ${(e as Error).message}`), isError: true};
+	}
+};
+const log = (s: string) => process.stderr.write(`${s}\n`);
+
+const server = new McpServer({name: 'hamoudi', version: '2.0.0'});
+
+server.registerTool('list_templates', {description: 'List every registered template and custom shot with summary, when to use it, and its looks (visual variants).', inputSchema: {}}, () => guard(() => listTemplates()));
+server.registerTool('describe_template', {description: 'Full contract of one template: props JSON Schema, looks, min/max seconds, a complete example scene and the catalog still path.', inputSchema: {id: z.string().describe('template id, e.g. walkthrough')}}, ({id}) => guard(() => describeTemplate(id)));
+server.registerTool(
+	'new_episode',
+	{description: 'Create episodes/<slug>/script.ts from the starter template and its public/episodes/<slug>/ asset folder.', inputSchema: {slug: z.string().describe('NNNN-short-name'), kind: z.enum(['mission', 'discovery', 'diary']).default('mission'), title: z.string().optional()}},
+	({slug, kind, title}) => guard(() => newEpisode(slug, {kind, title})),
+);
+server.registerTool('new_shot', {description: 'Create a one-off custom shot folder src/custom-shots/<x-name>/ (schema.ts + index.tsx) that registers itself.', inputSchema: {id: z.string().describe('x-short-name')}}, ({id}) => guard(() => newShot(id)));
+server.registerTool('validate', {description: 'Validate a script file and estimate scene durations. No audio, no render.', inputSchema: {script: z.string().describe('path, e.g. episodes/0002-x/script.ts')}}, ({script}) => guard(() => validate(script)));
+server.registerTool(
+	'preview_scene',
+	{description: 'Render one scene as a still (default) or a short draft clip, into out/<episode>/preview/. Returns the file path.', inputSchema: {script: z.string(), sceneId: z.string(), clip: z.boolean().default(false)}},
+	({script, sceneId, clip}) => guard(() => previewScene(script, sceneId, {clip})),
+);
+for (const [name, mode, description] of [
+	['qa', 'qa', 'Voice + every QA step + contact sheet + philosophy review, without rendering. Returns the report.'],
+	['draft', 'draft', 'Fast half-resolution render with cached chunks, then QA. Returns the report (status DRAFT).'],
+	['final', 'final', 'Full-quality render + QA. status READY / READY (with warnings) = hand off; BLOCKED = fix the errors.'],
+] as const) {
+	server.registerTool(name, {description, inputSchema: {script: z.string(), noVoice: z.boolean().default(false), review: z.boolean().default(true)}}, ({script, noVoice, review}) => guard(() => render(script, mode, {noVoice, review, log})));
+}
+server.registerTool('report', {description: 'The last report.json of an episode (status, durations, errors, warnings, review).', inputSchema: {episode: z.string()}}, ({episode}) => guard(() => report(episode)));
+
+await server.connect(new StdioServerTransport());
+log('hamoudi MCP server ready (stdio)');

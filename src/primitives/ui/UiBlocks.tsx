@@ -1,7 +1,7 @@
 import React from 'react';
 import {Img, interpolate, staticFile, useCurrentFrame} from 'remotion';
-import type {UiBlock} from '../../templates/walkthrough/schema';
-import {COLORS, FONT_FAMILY, RADIUS, TYPE} from '../../tokens';
+import type {UiBlock} from '../../schema/ui';
+import {COLORS, FONT_FAMILY, RADIUS, TYPE} from '../../brand';
 import {TapFinger} from './Finger';
 
 export const resolveAsset = (src: string) => (/^https?:\/\//.test(src) ? src : staticFile(src));

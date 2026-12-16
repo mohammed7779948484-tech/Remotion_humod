@@ -1,10 +1,23 @@
 import {z} from 'zod';
+import {CAMERA_MOVES, KINETIC_STYLES} from '../brand/motion';
 import {bareWord, splitWords} from './text';
 
 /**
  * Shared building blocks of the script contract. Pure Zod, no React: the pipeline (Node) and the
  * video (browser) both import this.
  */
+
+export const TRANSITIONS = ['auto', 'cut', 'none', 'fade', 'slide', 'wipe', 'push', 'zoom', 'whip', 'match', 'flash'] as const;
+export const TransitionSchema = z
+	.enum(TRANSITIONS)
+	.default('auto')
+	.describe('How this scene enters: auto (match cut between same-template scenes, push otherwise), cut/none (hard cut), fade, slide, wipe, push, zoom (zoom-through), whip (fast blur), match (match cut: layout stays, content swaps), flash (light flash)');
+
+export const KineticStyleSchema = z
+	.enum(KINETIC_STYLES)
+	.describe('Kinetic typography: rise (words rise in), pop (bouncy scale), slam (big → in place, punchy), mask (words slide up from a mask), blur (focus in), marker (teal marker sweeps the accent word), typewriter (word by word, caret), split (words come from both sides)');
+
+export const CameraSchema = z.enum(['auto', ...CAMERA_MOVES]).default('auto').describe('Scene camera: auto (template default), still, push (slow push-in), pull, drift, rise, shake-in (impact)');
 
 /** Hamoudi's six expressions, using the 3D source's ids. Arabic meaning in the comment. */
 export const ExpressionSchema = z
@@ -50,6 +63,7 @@ export const ScreenTextSchema = z
 		headline: z.string().min(1).describe('The big sentence: 2–4 words (max 6). Arabic dialect, no فصحى.'),
 		accent: z.string().optional().describe('ONE word of the headline shown in teal: the word that carries the meaning.'),
 		sub: z.string().max(70).optional().describe('Small line below: a number, tool name or detail.'),
+		motion: KineticStyleSchema.optional().describe('Override the template variant\'s text animation'),
 	})
 	.superRefine((v, ctx) => {
 		const words = wordsOf(v.headline);
@@ -71,8 +85,6 @@ export const AssetSchema = z
 	.min(1)
 	.describe('A path inside public/ (no leading slash), e.g. "episodes/0001-cv/proof.png", or an https:// URL');
 
-export const TransitionSchema = z.enum(['none', 'fade', 'slide', 'wipe']).default('fade').describe('How this scene enters from the previous one');
-
 export const PersonSchema = z.object({
 	name: z.string().min(1).describe('Display name or nickname, e.g. «أبو فهد». Only with consent.'),
 	handle: z.string().optional(),
@@ -88,7 +100,11 @@ export const sceneBase = {
 	/** Fixed length. Omit to size the scene to its voice-over (+ padding). */
 	durationSec: z.number().min(0.5).max(15).optional().describe('Fixed duration in seconds. Omit = voice-over length + padding.'),
 	voiceover: z.string().default('').describe('What Hamoudi says in this scene (dialect). Empty = silent scene.'),
+	voiceRate: z.number().min(0.7).max(1.6).optional().describe('Speaking-rate override for this scene (e.g. 1.3 for a snappy hook)'),
 	screen: ScreenTextSchema,
 	hamoudi: HamoudiCueSchema.prefault({}),
 	transition: TransitionSchema,
+	camera: CameraSchema,
+	/** Auto sound effects for this scene (whoosh on transition, taps, pops, ding). */
+	sfx: z.boolean().default(true),
 };

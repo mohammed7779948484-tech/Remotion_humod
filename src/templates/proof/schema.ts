@@ -1,23 +1,27 @@
 import {z} from 'zod';
-import {AssetSchema, sceneBase} from '../../schema/common';
+import {AssetSchema, defineTemplateSchema} from '../../schema/define';
 
-/**
- * Proof frame (35 → 45 s): the REAL screenshot from Mohammed's phone, held ~1 s inside a motion frame.
- * - phone:          the screenshot slides into an animated phone
- * - hamoudi-screen: the screenshot appears inside Hamoudi's screen face
- * Optional `before` image makes it a before/after.
- */
-export const ProofSceneSchema = z.object({
-	...sceneBase,
-	template: z.literal('proof'),
+export default defineTemplateSchema({
+	id: 'proof',
+	title: 'Proof frame',
+	summary: 'The REAL screenshot of the final result from Mohammed\'s phone, held ~1 s inside a motion frame.',
+	when: 'After the steps (35 → 45 s). Required in missions (or before-after). Never a fake; a stand-in must set placeholder: true.',
+	looks: ['phone', 'face', 'stamp'],
+	minSec: 1.6,
 	props: z.object({
+		look: z.enum(['phone', 'face', 'stamp']).default('phone').describe('phone: slides into an animated phone · face: appears inside Hamoudi\'s screen face · stamp: a tilted card with a «دليل ✓» stamp slamming on it'),
 		image: AssetSchema.describe('Real screenshot of the final result (portrait PNG/JPG)'),
-		frame: z.enum(['phone', 'hamoudi-screen']).default('phone'),
-		label: z.string().max(60).describe('Small line under the proof, e.g. «النتيجة النهائية · من جوالي»'),
-		holdSec: z.number().min(0.6).max(2.5).default(1),
-		before: z.object({image: AssetSchema, label: z.string().max(40)}).optional(),
-		/** Marks a stand-in image. Renders a visible «صورة تجريبية» tag; QA warns. Never publish with this true. */
-		placeholder: z.boolean().default(false),
+		label: z.string().max(60).describe('Small line under the proof, e.g. «الصفحة الأولى · PDF»'),
+		holdSec: z.number().min(0.6).max(2.5).default(1).describe('Extra seconds the proof stays after the voice'),
+		placeholder: z.boolean().default(false).describe('Marks a stand-in image: renders «صورة تجريبية» on screen and QA warns. Never publish with true.'),
 	}),
+	extraSec: (p) => p.holdSec,
+	sfx: (p) => [{at: 0.15, sfx: 'swish', volume: 0.6}, ...(p.look === 'stamp' ? [{at: 0.7, sfx: 'pop' as const}] : [])],
+	example: {
+		id: 'proof',
+		voiceover: 'وهذي النتيجة من جوالي.',
+		screen: {headline: 'النتيجة الحقيقية', accent: 'الحقيقية'},
+		hamoudi: {expression: 'smug'},
+		props: {look: 'stamp', image: 'episodes/0001-arabic-cv/proof.png', label: 'الصفحة الأولى · PDF', holdSec: 1, placeholder: true},
+	},
 });
-export type ProofScene = z.infer<typeof ProofSceneSchema>;

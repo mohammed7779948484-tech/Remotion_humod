@@ -1,6 +1,6 @@
 import React from 'react';
 import {Easing, interpolate, useCurrentFrame, useVideoConfig} from 'remotion';
-import {COLORS, FONT_FAMILY, RADIUS} from '../../tokens';
+import {COLORS, FONT_FAMILY, RADIUS} from '../../brand';
 
 /**
  * Lower third: tool name + note («ChatGPT» · «مجاني · بدون بطاقة») or requester name.

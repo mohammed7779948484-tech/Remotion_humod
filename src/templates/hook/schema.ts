@@ -1,26 +1,29 @@
 import {z} from 'zod';
-import {AssetSchema, PersonSchema, sceneBase} from '../../schema/common';
+import {AssetSchema, defineTemplateSchema, PersonSchema} from '../../schema/define';
 
-/**
- * Hook (0 → 1.5 s). The headline lands in the top third within the first ~0.3 s.
- * Variants (from the philosophy's approved hooks):
- * - pain:    speaks to one person's pain («تخرجت وما أحد رد على سيرتك؟»)
- * - result:  shows the final result first (`image`), then «تبغى تعرف كيف؟»
- * - flip:    a line, a pause, its opposite («أبشر، سهلة!… خربتها.»): kicker then headline
- * - mistake: «لا تسوي كذا…» with the mistake on screen (`image` optional)
- * - comment: a real comment on screen (`comment`), Hamoudi answers «أبشر»
- */
-export const HookSceneSchema = z.object({
-	...sceneBase,
-	template: z.literal('hook'),
+export default defineTemplateSchema({
+	id: 'hook',
+	title: 'Hook',
+	summary: 'The first 1.5 s: a person\'s pain, the result first, a flip, the famous mistake, or a real comment. 2–4 words, readable instantly.',
+	when: 'Always scene 1. Hard cap 1.5 s (QA fails above). Voice-over ≤ 4 short words.',
+	looks: ['card', 'slam', 'split'],
+	maxSec: 1.5,
+	minSec: 1.1,
 	props: z
 		.object({
-			variant: z.enum(['pain', 'result', 'flip', 'mistake', 'comment']).default('pain'),
-			image: AssetSchema.optional().describe('Result or mistake image (variants result / mistake)'),
+			look: z.enum(['card', 'slam', 'split']).default('card').describe('card: headline card in the top third · slam: huge bare headline slams in with a camera hit · split: image/result on the left half, words on the right'),
+			variant: z.enum(['pain', 'result', 'flip', 'mistake', 'comment']).default('pain').describe('pain: speak to one person\'s pain · result: show the result first (image) · flip: kicker, beat, opposite headline · mistake: «لا تسوي كذا…» with the mistake (image) · comment: a real comment on screen'),
+			image: AssetSchema.optional().describe('Result or mistake image (variants result / mistake, look split)'),
 			comment: z.object({author: PersonSchema, text: z.string().min(1)}).optional().describe('Variant comment only'),
-			/** Show the small skill counter in the corner (philosophy: «عدّاد المهارات صغير في الزاوية»). */
-			showSkillCounter: z.boolean().default(true),
+			showSkillCounter: z.boolean().default(true).describe('Small «Skills N/100» counter in the corner'),
 		})
 		.prefault({}),
+	sfx: (p) => [{at: 0, sfx: p.look === 'slam' ? 'whip' : 'pop', volume: 0.8}],
+	example: {
+		id: 'hook',
+		voiceover: 'تخرجت وما أحد رد؟',
+		screen: {headline: 'تخرجت وما أحد رد؟', accent: 'رد'},
+		hamoudi: {expression: 'think', action: 'enter'},
+		props: {look: 'slam', variant: 'pain'},
+	},
 });
-export type HookScene = z.infer<typeof HookSceneSchema>;

@@ -1,20 +1,17 @@
 import React from 'react';
 import {Composition, Folder, Still} from 'remotion';
 import sampleScript from '../episodes/0001-arabic-cv/script';
-import './primitives/text/font';
-import {buildTimeline, propsFromScript, VideoPropsSchema, type VideoProps} from './schema/timeline';
-import {ScriptSchema} from './schema/script';
-import {TEMPLATE_EXAMPLES} from './templates/examples';
-import {VIDEO} from './tokens';
-import {HamoudiVideo} from './video/HamoudiVideo';
-import {ProofPlaceholder} from './video/ProofPlaceholder';
-import {previewDuration, TemplatePreview, TemplatePreviewSchema} from './video/TemplatePreview';
+import {VIDEO} from './brand';
+import './brand/fonts';
+import {HamoudiVideo, previewDuration, ProofPlaceholder, TemplatePreview, TemplatePreviewSchema} from './engine';
+import {buildTimeline, propsFromScript, ScriptSchema, TEMPLATE_SCHEMAS, VideoPropsSchema, type VideoProps} from './schema';
 
 /**
  * HamoudiVideo: the only composition episodes render through (the pipeline passes real props).
- * In Studio it shows the sample episode with estimated timing; edit the props on the right to try scripts.
- * Templates/*: one preview per template, from its catalog example.
+ * Templates/*: one preview per registered template (its example); Looks/*: every look of every template.
  */
+const looksOf = (t: (typeof TEMPLATE_SCHEMAS)[number]) => (t.looks ?? []).map((look) => ({look, scene: {...t.example, id: `${t.example.id}-${look}`, template: t.id, props: {...(t.example.props as object), look}}}));
+
 export const RemotionRoot: React.FC = () => (
 	<>
 		<Composition
@@ -35,19 +32,17 @@ export const RemotionRoot: React.FC = () => (
 			}}
 		/>
 		<Folder name="Templates">
-			{Object.entries(TEMPLATE_EXAMPLES).map(([id, scene]) => (
-				<Composition
-					key={id}
-					id={`Template-${id}`}
-					component={TemplatePreview}
-					schema={TemplatePreviewSchema}
-					width={VIDEO.width}
-					height={VIDEO.height}
-					fps={VIDEO.fps}
-					durationInFrames={previewDuration(scene)}
-					defaultProps={{scene: scene as never}}
-				/>
-			))}
+			{TEMPLATE_SCHEMAS.map((t) => {
+				const scene = {...t.example, template: t.id};
+				return <Composition key={t.id} id={`Template-${t.id}`} component={TemplatePreview} schema={TemplatePreviewSchema} width={VIDEO.width} height={VIDEO.height} fps={VIDEO.fps} durationInFrames={previewDuration(scene)} defaultProps={{scene}} />;
+			})}
+		</Folder>
+		<Folder name="Looks">
+			{TEMPLATE_SCHEMAS.flatMap((t) =>
+				looksOf(t).map(({look, scene}) => (
+					<Composition key={`${t.id}-${look}`} id={`Look-${t.id}-${look}`} component={TemplatePreview} schema={TemplatePreviewSchema} width={VIDEO.width} height={VIDEO.height} fps={VIDEO.fps} durationInFrames={previewDuration(scene)} defaultProps={{scene}} />
+				)),
+			)}
 		</Folder>
 		<Folder name="Assets">
 			<Still id="ProofPlaceholder" component={ProofPlaceholder} width={1080} height={2340} />

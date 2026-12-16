@@ -1,6 +1,6 @@
 import React from 'react';
 import {Easing, interpolate, spring, useCurrentFrame, useVideoConfig} from 'remotion';
-import {COLORS, FONT_FAMILY, RADIUS, SKILL_COLORS, SKILL_LABELS_AR, type SkillId} from '../../tokens';
+import {COLORS, FONT_FAMILY, RADIUS, SKILL_COLORS, SKILL_LABELS_AR, type SkillId} from '../../brand';
 
 /**
  * «Skill جديد انفتح ✓ 14/100» — the mark of Hamoudi's own growth (16 Dec decision).

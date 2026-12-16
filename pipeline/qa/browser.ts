@@ -1,7 +1,6 @@
 import path from 'node:path';
-import {QA_LOG_PREFIX, type QaReport} from '../../src/qa/SafeAreaProbe';
-import type {VideoProps} from '../../src/schema/timeline';
-import {MOTION} from '../../src/tokens';
+import {QA_LOG_PREFIX, type QaReport} from '../../src/engine/SafeAreaProbe';
+import type {VideoProps} from '../../src/schema';
 import type {Issue} from '../lib/load-script';
 import {ensureDir} from '../lib/paths';
 import {openChrome, still} from '../render';
@@ -13,14 +12,14 @@ import {openChrome, still} from '../render';
  */
 export const browserQa = async (serveUrl: string, props: VideoProps, outDir: string, log: (s: string) => void): Promise<{issues: Issue[]; stills: string[]; reports: QaReport[]}> => {
 	const dir = ensureDir(path.join(outDir, 'qa'));
-	const qaProps: VideoProps = {...props, qa: true};
+	const qaProps: VideoProps = {...props, qa: true, quality: 'final'};
 	const issues: Issue[] = [];
 	const stills: string[] = [];
 	const reports: QaReport[] = [];
 	const browser = await openChrome();
 	try {
 		for (const [i, t] of props.timeline.scenes.entries()) {
-			const local = Math.max(0, t.durationInFrames - MOTION.transitionFrames - 2);
+			const local = Math.max(0, t.durationInFrames - 12);
 			const frame = t.from + local;
 			const out = path.join(dir, `${String(i + 1).padStart(2, '0')}-${t.id}.jpg`);
 			let got: QaReport | null = null;

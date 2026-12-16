@@ -1,5 +1,5 @@
 import fs from 'node:fs';
-import type {WordTiming} from '../../src/schema/timeline';
+import type {WordTiming} from '../../src/schema';
 import type {VoiceProvider} from './types';
 
 /**

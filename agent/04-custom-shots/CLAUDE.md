@@ -1,31 +1,31 @@
 # 04-custom-shots — a one-off, fully coded shot (extension point)
 
-One job: add ONE new shot that no template covers, without touching anything else in the pipeline. The script references it by id; schema validation, voice, timing, transitions, QA and render stay the same.
+One job: add ONE shot no template covers, without touching anything else. A custom shot is a folder that registers itself; the script uses its id as the template (`template: 'x-…'`). Validation, voice, timing, transitions, sound, QA and render stay the same.
 
 ## Inputs
 - Working: the scene from Hamoudi's script that needs it.
-- Reference: `src/custom-shots/_template/` (starter), `src/custom-shots/example-counter/` (a working shot), [../01-philosophy/philosophy.md](../01-philosophy/philosophy.md), [../05-reuse-first/CLAUDE.md](../05-reuse-first/CLAUDE.md).
+- Reference: `src/custom-shots/x-price-counter/` (a working shot), `agent/_templates/x-shot/` (starter), [../01-philosophy/philosophy.md](../01-philosophy/philosophy.md), [../05-reuse-first/CLAUDE.md](../05-reuse-first/CLAUDE.md).
 
-Do NOT edit: `src/templates/`, `src/hamoudi/`, `src/video/`, `pipeline/`. A shot that needs one of them is a new template (a separate, reviewed change), not a custom shot.
+Do NOT edit: `src/templates/`, `src/hamoudi/`, `src/engine/`, `src/brand/`, `pipeline/`. A shot that needs them is a new template (a reviewed change).
 
 ## Process
-1. **Reuse first.** Can an existing template do it with different props? Can a primitive (`src/primitives/`: ScreenText, ArabicWordReveal, PhoneFrame + UiBlocks, CommentCard, LowerThird, SkillCounter, SkillUnlockedBadge, Tag, SpeechBubble) or an official Remotion Element (`npx remotion elements use <url> --dry-run`, list at https://www.remotion.dev/elements) do most of it? Use those inside your shot.
-2. Copy `src/custom-shots/_template/` to `src/custom-shots/<shot-id>/` (lowercase slug).
-3. `schema.ts`: a Zod schema for the shot's props. `index.tsx`: the component, `React.FC<CustomShotProps>`; parse props with your schema at the top.
-4. Register: one line in `src/custom-shots/schemas.ts` (schema) and one in `src/custom-shots/registry.ts` (component).
-5. In the script: `{id: '…', template: 'custom', voiceover, screen, hamoudi, props: {shotId: '<shot-id>', props: {…}}}`.
-6. Run `npm run make -- <script> --qa-only`, look at the contact sheet, then the full `npm run make`.
+1. **Reuse first.** Can a template + look do it? Can primitives (`src/primitives`: ScreenText, KineticText, PhoneFrame, UiBlocks, CommentCard, LowerThird, SkillCounter, SkillUnlockedBadge, Tag, SpeechBubble, Camera/Depth, LightSweep, Glow) or an official Remotion Element (`npx remotion elements use <url> --dry-run`, https://www.remotion.dev/elements) do most of it?
+2. `npx hamoudi new-shot x-<name>` (copies the starter to `src/custom-shots/x-<name>/`).
+3. `schema.ts`: `defineTemplateSchema({id: 'x-<name>', kind: 'custom', title, summary, when, props: z.object({...}), example, sfx?})` — import from `../../schema/define`.
+4. `index.tsx`: `export default defineTemplate(schema, Component, {camera})` — import from `../../brand`, `../../primitives`, `../../engine/kit` only.
+5. In the script: `{id: '…', template: 'x-<name>', voiceover, screen, hamoudi, props: {...}}`. The registry regenerates automatically (`npm run gen`, run before studio/make/test).
+6. `npx hamoudi preview-scene <script> <sceneId> --clip`, then `npx hamoudi qa <script>`.
 
 ## Rules for the component
-- Animate ONLY from `useCurrentFrame()` with `interpolate()` / `spring()`. No CSS animations or transitions, no `useFrame()` in 3D, no `Math.random()` (use `random('seed')` from remotion).
-- Timing: `useScene()` gives `durationInFrames`, `voice` (words with ms timings) and `voiceStartFrame`, so you can sync to speech.
-- Colours, type, spacing, motion: import from `src/tokens`. Teal stays rare; coral only for failure.
-- Text: through `ScreenText` / `ArabicWordReveal` (word by word, RTL, Cairo). Put `data-qa-text="<name>"` on every text container and `data-qa-box="<name>"` on large visuals so QA checks safe areas and overlaps. Keep text inside `SAFE.text` and out of the bottom 360 px.
-- Hamoudi: only through `HamoudiActor` (badge size, left or centre).
-- Assets: files under `public/episodes/<id>/`, loaded with `staticFile()` / `resolveAsset()`.
+- Animate ONLY from `useCurrentFrame()` (helpers in brand: `ease`, `springAt`, `mix`, `EASE`, `SPRING`, `BEAT`). No CSS animations/transitions, no `useFrame()` in 3D, no `Math.random()` (use `random('seed')`).
+- Timing: `useScene()` gives `durationInFrames`, `voice` (word timings in ms) and `voiceStartFrame` to sync to speech.
+- Colours, type, spacing from brand tokens. Teal rare; coral only for failure.
+- Text through `ScreenText` / `KineticText` (word by word, RTL, Cairo). `data-qa-text="<name>"` on text containers, `data-qa-box="<name>"` on big visuals. Text inside `SAFE.text`, out of the bottom 360 px and the right icon rail.
+- Hamoudi only through `CuedHamoudi` (it lip-syncs to the scene voice).
+- Sound cues via `sfx: (props) => [{at: seconds, sfx: 'pop' | 'tap' | 'ding' | 'whoosh' | 'whip' | 'swish' | 'fail'}]` in schema.ts.
 
 ## Outputs
-- `src/custom-shots/<shot-id>/{schema.ts,index.tsx}` + the two registry lines.
+`src/custom-shots/x-<name>/{schema.ts,index.tsx}`.
 
 ## Check
-`npm run typecheck` passes, `npm run make` passes QA, and the shot reads clearly in the contact sheet. If a shot gets reused in 3+ videos, propose promoting it to a template.
+`npm run typecheck` and `npm test` pass (the registry test validates the example), QA passes, the shot reads clearly in the contact sheet. Reused in 3+ videos → propose promoting it to a template.

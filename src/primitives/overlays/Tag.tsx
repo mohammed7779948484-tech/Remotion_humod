@@ -1,5 +1,5 @@
 import React from 'react';
-import {COLORS, FONT_FAMILY, RADIUS} from '../../tokens';
+import {COLORS, FONT_FAMILY, RADIUS} from '../../brand';
 
 /** Small pill: step counter «2/3», «مهمة رقم 14», «صورة تجريبية», «دليل». */
 export const Tag: React.FC<{children: React.ReactNode; tone?: 'accent' | 'muted' | 'fail'; style?: React.CSSProperties}> = ({children, tone = 'muted', style}) => (

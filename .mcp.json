@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "hamoudi": {
+      "command": "npx",
+      "args": [
+        "tsx",
+        "pipeline/mcp.ts"
+      ]
+    }
+  }
+}

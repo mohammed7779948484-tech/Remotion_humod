@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {z} from 'zod';
-import {ScriptSchema} from '../src/schema/script';
+import {ScriptSchema} from '../src/schema';
 import {ensureDir, ROOT} from './lib/paths';
 
 const json = z.toJSONSchema(ScriptSchema, {io: 'input', unrepresentable: 'any', target: 'draft-2020-12'});

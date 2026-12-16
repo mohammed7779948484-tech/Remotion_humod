@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {run} from '../lib/exec';
 import {ROOT} from '../lib/paths';
-import type {WordTiming} from '../../src/schema/timeline';
+import type {WordTiming} from '../../src/schema';
 import {applyLexicon} from './lexicon';
 import type {VoiceProvider} from './types';
 

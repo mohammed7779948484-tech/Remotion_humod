@@ -26,4 +26,19 @@
 | QA | `ffprobe`/`ffmpeg ebur128`, Remotion `onBrowserLog` | used | LGPL/GPL (ffmpeg binaries) | in-page layout probe is new code |
 | Agent layer | ICM (Interpretable Context Methodology, MIT) | used | MIT | folder contracts named CLAUDE.md |
 
+| **v2 additions** | | | | |
+| Layered architecture + registry | — | codegen (`pipeline/gen.ts`) writes `src/templates/_registry/*` from the folders | — | new code: Remotion has no plug-in registry; codegen keeps types and works in Node and the bundler |
+| Custom transitions | `@remotion/transitions` presentations API (custom presentations) | push, zoom-through, whip, match cut, flash as custom presentations | Remotion¹ | built on the official API, not a fork |
+| Light sweep / glow | `@remotion/effects` (`shine`, `glow`, `lightLeak`) and the Elements "Shine" | CSS versions (`primitives/fx`) | — | WebGL effects need canvas sources (`<Solid>`/`<CanvasImage>`); our cards are DOM, so a CSS band + box-shadow; same look, much cheaper in software WebGL |
+| Kinetic typography | Elements: Text Marker, Popping Word Captions, Cylinder Text | ideas reused (marker sweep, pop) in `KineticText` | Remotion¹ | new code: no RTL Arabic word-by-word kinetic library exists |
+| Camera / parallax | none for DOM scenes | new `Camera` + `Depth` (frame-driven) | — | small, pure function of the frame |
+| SFX | `@remotion/sfx` set (remotion.media) | whoosh, whip, page-turn (swish), switch (pop), mouse-click (tap) downloaded to `public/audio/sfx/` | CC0 (freesound / kenney.nl, per the Remotion SFX pages) | `ding` and `fail` are NOT CC0 there, so they are synthesized with ffmpeg (ours) |
+| Music bed | none licensed yet | `public/audio/music/soft-pad.mp3`, synthesized with ffmpeg (ours) | ours | placeholder: replace with a licensed calm track (same file name or a new `sound.music` id) |
+| Ducking | Remotion `<Audio volume={(f)=>…}>` | per-frame gain from the voice timeline | Remotion¹ | — |
+| Word alignment | `@remotion/install-whisper-cpp` (whisper.cpp 1.5.5, model `base`) | used; script words mapped to Whisper's timed characters with an Arabic-normalised DP | Remotion¹ / MIT (whisper.cpp) | alignment code is new |
+| Agent CLI | `commander` | used | MIT | — |
+| MCP server | `@modelcontextprotocol/sdk` | stdio server, same tools as the CLI | MIT | — |
+| Model review | `@anthropic-ai/sdk` (structured output, server-side refusal fallback) | `pipeline/qa/review.ts` | MIT | pixel checks are new code |
+| Chunk cache / draft | Remotion `renderMedia({frameRange, muted})`, audio-only `codec: 'aac'` | used + ffmpeg concat | Remotion¹ / ffmpeg | keying + joining is new code |
+
 ¹ Remotion is free for individuals and companies of up to 3 people; larger companies need a company licence (automated rendering = "Automators" tier). https://www.remotion.dev/license

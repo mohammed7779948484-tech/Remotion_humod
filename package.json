@@ -9,6 +9,8 @@
   },
   "private": true,
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.21.0",
+    "@modelcontextprotocol/sdk": "^1.32.2",
     "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",
     "@react-three/postprocessing": "^3.2.2",
@@ -25,6 +27,7 @@
     "@remotion/three": "^4.0.550",
     "@remotion/transitions": "^4.0.550",
     "@remotion/zod-types": "^4.0.550",
+    "commander": "^15.1.0",
     "postprocessing": "^6.39.6",
     "react": "19.3.1",
     "react-dom": "19.3.1",
@@ -55,10 +58,24 @@
     "build": "remotion bundle",
     "upgrade": "remotion upgrade",
     "catalog": "tsx pipeline/catalog.ts",
-    "test": "tsx --test tests/*.test.ts"
+    "test": "tsx --test tests/*.test.ts",
+    "setup:align": "tsx pipeline/setup-align.ts",
+    "hamoudi": "tsx pipeline/cli.ts",
+    "mcp": "tsx pipeline/mcp.ts",
+    "gen": "tsx pipeline/gen.ts",
+    "predev": "npm run -s gen",
+    "prestudio": "npm run -s gen",
+    "premake": "npm run -s gen",
+    "pretypecheck": "npm run -s gen",
+    "pretest": "npm run -s gen",
+    "precatalog": "npm run -s gen",
+    "preschema": "npm run -s gen"
   },
   "allowScripts": {
     "esbuild": false
   },
-  "type": "module"
+  "type": "module",
+  "bin": {
+    "hamoudi": "pipeline/cli.ts"
+  }
 }

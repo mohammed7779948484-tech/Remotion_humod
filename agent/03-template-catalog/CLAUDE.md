@@ -1,16 +1,16 @@
-# 03-template-catalog — every template, its props and a still (generated shelf)
+# 03-template-catalog — every template, look and prop (generated shelf)
 
-One job: answer "which template, which props?" without reading code.
+One job: answer "which template, which look, which props?" without reading code.
 
 ## Inputs
-- Reference: [catalog.md](catalog.md) (generated) and `stills/*.jpg`.
-- Live preview: `npm run studio` → folder **Templates** (each example, editable props on the right).
+- Reference: [catalog.md](catalog.md) (generated) and `stills/<template>-<look>.jpg`.
+- Same data live: `npx hamoudi describe-template <id>` (or MCP `describe_template`); `npm run studio` → folders **Templates** and **Looks**.
 
 ## Process
-Read the section for the template you need; copy its example into your scene and change the content.
+Read the section of the template you need; copy its example into your scene, set `props.look`, change the content.
 
 ## Outputs / regeneration
-`catalog.md` and `stills/` are built by `npm run catalog` from `src/templates/*/schema.ts` and `src/templates/*/example.ts`. Never edit them by hand; after changing a schema or example, run `npm run catalog` (and `npm run schema` for the JSON Schema).
+`npm run catalog` rebuilds `catalog.md` and the stills from the registry (each template folder's `schema.ts`). Never edit by hand.
 
 ## Check
-`npm run catalog` runs clean and every still shows the template on brand.
+`npm run catalog` runs clean; every still shows its template on brand.

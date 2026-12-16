@@ -1,8 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import type {Script} from '../../src/schema/script';
-import type {VideoProps} from '../../src/schema/timeline';
-import {MOTION, VIDEO} from '../../src/tokens';
+import {templateMeta, type Script} from '../../src/schema';
+import type {VideoProps} from '../../src/schema';
+import {MOTION, VIDEO} from '../../src/brand/tokens';
 import {revealFramesPure} from '../lib/text';
 import type {Issue} from '../lib/load-script';
 import {PUBLIC} from '../lib/paths';
@@ -34,18 +34,23 @@ export const staticQa = (script: Script, timeline: VideoProps['timeline']): Issu
 		if (s.template === 'hook' && i === 0) {
 			const landed = 1 + (s.screen.kicker ? 4 : 0) + revealFramesPure(s.screen.headline);
 			if (landed > VIDEO.hookSeconds * fps) issues.push({severity: 'error', where, message: `hook headline lands at ${(landed / fps).toFixed(2)} s (> ${VIDEO.hookSeconds} s); use fewer words`});
-			if (sec > 2.5) issues.push({severity: 'error', where, message: `hook lasts ${sec.toFixed(2)} s; keep it ≤ 2.5 s (target 1.5 s): shorten the hook voice-over`});
-			else if (sec > 2) issues.push({severity: 'warning', where, message: `hook lasts ${sec.toFixed(2)} s (target 1.5 s)`});
 		}
 		if (s.template === 'walkthrough' && sec > 6.5) issues.push({severity: 'warning', where, message: `step lasts ${sec.toFixed(1)} s; one idea per screen is 2–3 s, consider splitting`});
 		const assets: string[] = [];
 		if (s.template === 'hook' && s.props.image) assets.push(s.props.image);
 		if (s.template === 'proof') {
 			assets.push(s.props.image);
-			if (s.props.before) assets.push(s.props.before.image);
 			if (s.props.placeholder) issues.push({severity: 'warning', where, message: 'proof image is a PLACEHOLDER («صورة تجريبية» is on screen); replace it with the real screenshot before publishing'});
 		}
 		if (s.template === 'walkthrough') s.props.ui.forEach((b) => b.type === 'image' && assets.push(b.src));
+		if (s.template === 'before-after') {
+			for (const side of [s.props.before, s.props.after]) if (side.image) assets.push(side.image);
+			if (s.props.placeholder) issues.push({severity: 'warning', where, message: 'before/after uses PLACEHOLDER images («صورة تجريبية» is on screen); replace them before publishing'});
+			if (!s.props.before.image && !s.props.before.text) issues.push({severity: 'error', where, message: 'before needs an image or a text'});
+			if (!s.props.after.image && !s.props.after.text) issues.push({severity: 'error', where, message: 'after needs an image or a text'});
+		}
+		const meta = templateMeta(s.template);
+		if (meta?.maxSec && sec > meta.maxSec + 0.001) issues.push({severity: 'error', where, message: `${s.template} lasts ${sec.toFixed(2)} s; the hard cap is ${meta.maxSec} s${s.template === 'hook' ? ' (shorten the hook voice-over to ~3 words)' : ''}`});
 		for (const a of assets) if (!assetExists(a)) issues.push({severity: 'error', where, message: `missing asset public/${a}`});
 		if (s.template === 'walkthrough' && s.props.tap && s.props.tap.target >= s.props.ui.length) issues.push({severity: 'error', where, message: `tap.target ${s.props.tap.target} but the screen has ${s.props.ui.length} blocks`});
 		if (t.voice && t.voice.durationSec > 0 && !fs.existsSync(path.join(PUBLIC, t.voice.src))) issues.push({severity: 'error', where, message: `missing audio public/${t.voice.src}`});

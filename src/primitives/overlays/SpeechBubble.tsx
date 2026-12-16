@@ -1,6 +1,6 @@
 import React from 'react';
 import {interpolate, spring, useCurrentFrame, useVideoConfig} from 'remotion';
-import {COLORS, FONT_FAMILY, RADIUS} from '../../tokens';
+import {COLORS, FONT_FAMILY, RADIUS} from '../../brand';
 
 /** Hamoudi's reply bubble («أبشر»). Teal border = Hamoudi speaking. Tail points toward Hamoudi. */
 export const SpeechBubble: React.FC<{text: string; startFrame?: number; tail?: 'left' | 'right' | 'down'; fontSize?: number; style?: React.CSSProperties}> = ({text, startFrame = 0, tail = 'left', fontSize = 72, style}) => {

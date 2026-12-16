@@ -1,7 +1,6 @@
 import {ThreeCanvas} from '@remotion/three';
 import React from 'react';
 import {interpolate, useCurrentFrame, useVideoConfig} from 'remotion';
-import {useMouthOpen} from '../audio/useMouth';
 import {
 	abshirPop,
 	CameraRig,
@@ -20,7 +19,7 @@ import {
 	struggling,
 } from '../hamoudi';
 import type {Expression, Pose, SkillId, Stage} from '../hamoudi';
-import {SAFE, VIDEO} from '../tokens';
+import {SAFE, VIDEO} from '../brand';
 import {useImageTexture} from './useImageTexture';
 
 export type HamoudiAction = 'idle' | 'enter' | 'abshir' | 'think' | 'oops' | 'celebrate' | 'point' | 'levelUp';
@@ -38,8 +37,8 @@ export type HamoudiActorProps = {
 	stage?: Stage;
 	skills?: SkillId[];
 	signatureItem?: 'headphones' | 'none';
-	/** Drive the mouth from the scene voice (default) or keep it closed. */
-	talk?: boolean;
+	/** Mouth openness 0..1 for this frame (the engine passes the voice envelope). */
+	mouthOpen?: number;
 	size?: keyof typeof ACTOR_BOX;
 	/** Horizontal placement. The philosophy allows centre or left only. */
 	placement?: 'left' | 'center';
@@ -52,6 +51,10 @@ export type HamoudiActorProps = {
 	/** 0..1 how much the screen image covers the face. */
 	screenImageMix?: number;
 	seed?: number;
+	/** Draft renders: no bloom (much faster software WebGL). */
+	fast?: boolean;
+	/** Explicit left position in px (overrides placement). */
+	left?: number;
 	style?: React.CSSProperties;
 };
 
@@ -114,7 +117,7 @@ export const HamoudiActor: React.FC<HamoudiActorProps> = ({
 	stage = 1,
 	skills = [],
 	signatureItem = 'headphones',
-	talk = true,
+	mouthOpen = 0,
 	size = 'badge',
 	placement = 'left',
 	top,
@@ -122,13 +125,14 @@ export const HamoudiActor: React.FC<HamoudiActorProps> = ({
 	screenImage = null,
 	screenImageMix = 1,
 	seed = 1,
+	fast = false,
+	left: leftPx,
 	style,
 }) => {
 	const frame = useCurrentFrame();
 	const {fps} = useVideoConfig();
-	const mouth = useMouthOpen();
 	const box = ACTOR_BOX[size];
-	const left = placement === 'center' ? (VIDEO.width - box) / 2 : 40;
+	const left = leftPx ?? (placement === 'center' ? (VIDEO.width - box) / 2 : 40);
 	const boxTop = top ?? SAFE.hamoudiMaxBottom - box;
 	const a = actionPose(action, frame - actionFrame, fps, expression, stage);
 	const shownStage = action === 'levelUp' && !a.swapped ? (Math.max(0, stage - 1) as Stage) : stage;
@@ -137,7 +141,7 @@ export const HamoudiActor: React.FC<HamoudiActorProps> = ({
 		{exprFrom: expression, exprTo: expression, exprMix: 1},
 		a,
 		look ? lookAt(look[0], look[1]) : {},
-		talk && stage >= 1 ? {mouthOpen: mouth} : {},
+		stage >= 1 && mouthOpen > 0 ? {mouthOpen} : {},
 	);
 	const camZ = size === 'hero' ? 8.6 : 9.6;
 	return (
@@ -158,7 +162,7 @@ export const HamoudiActor: React.FC<HamoudiActorProps> = ({
 		>
 			<ThreeCanvas width={box} height={box} camera={{fov: 30, position: [0, 0.75, camZ]}} gl={{alpha: true, antialias: true}}>
 				<CameraRig position={[0, 0.75, camZ]} target={[0, 0.3, 0]} />
-				<Studio>
+				<Studio bloom={!fast}>
 					<Hamoudi
 						stage={shownStage}
 						skills={skills}

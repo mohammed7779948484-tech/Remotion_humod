@@ -1,7 +1,7 @@
 import React from 'react';
 import {Easing, interpolate, useCurrentFrame} from 'remotion';
-import {COLORS, FONT_FAMILY, RADIUS} from '../../tokens';
-import {ArabicWordReveal} from '../text/ArabicWordReveal';
+import {COLORS, FONT_FAMILY, RADIUS} from '../../brand';
+import {KineticText} from '../text/KineticText';
 
 const PLATFORM_LABEL = {tiktok: 'تيك توك', instagram: 'انستقرام', youtube: 'يوتيوب', whatsapp: 'واتساب', x: 'X', web: 'من الإنترنت'} as const;
 
@@ -50,7 +50,7 @@ export const CommentCard: React.FC<{
 						{author || platform !== 'web' ? <span style={{color: COLORS.textMuted, fontSize: 24, fontWeight: 600}}>{PLATFORM_LABEL[platform]}</span> : null}
 					</div>
 					<div style={{marginTop: 8, color: COLORS.textMuted}}>
-						<ArabicWordReveal text={text} startFrame={startFrame + 10} stagger={2} fontSize={42} fontWeight={700} lineHeight={1.4} color="#E6EDF5" />
+						<KineticText text={text} startFrame={startFrame + 10} stagger={2} fontSize={42} fontWeight={700} lineHeight={1.4} color="#E6EDF5" />
 					</div>
 				</div>
 			</div>

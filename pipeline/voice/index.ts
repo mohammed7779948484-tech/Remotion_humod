@@ -1,19 +1,35 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import type {Script} from '../../src/schema/script';
-import type {SceneVoice, WordTiming} from '../../src/schema/timeline';
-import {splitWords} from '../../src/schema/text';
-import {VIDEO} from '../../src/tokens';
+import type {Script} from '../../src/schema';
+import type {SceneVoice, WordTiming} from '../../src/schema';
+import {splitWords} from '../../src/schema';
+import {VIDEO} from '../../src/brand/tokens';
 import {run} from '../lib/exec';
 import {buildDir, buildRel, CACHE, ensureDir} from '../lib/paths';
 import {edge} from './edge';
 import {elevenlabs} from './elevenlabs';
 import {file} from './file';
 import {piper} from './piper';
+import {alignWords} from './align';
+import {applyLexicon} from './lexicon';
 import type {VoiceProvider} from './types';
 
-export const PROVIDERS: Record<Script['voice']['provider'], VoiceProvider> = {piper, edge, elevenlabs, file};
+export const PROVIDERS: Record<Exclude<Script['voice']['provider'], 'auto'>, VoiceProvider> = {piper, edge, elevenlabs, file};
+
+/** `auto`: edge-tts (ar-YE-SalehNeural) if it can synthesize here (needs internet + WebSockets), else Piper offline. */
+const resolveProvider = async (script: Script, log: (s: string) => void): Promise<{provider: VoiceProvider; note: string}> => {
+	if (script.voice.provider !== 'auto') return {provider: PROVIDERS[script.voice.provider], note: ''};
+	try {
+		edge.check();
+		const probe = path.join(ensureDir(path.join(CACHE, 'voice')), 'probe');
+		await edge.synthesize({text: 'أبشر', rate: 1, episodeId: 'probe', sceneId: 'probe'}, probe);
+		return {provider: edge, note: 'auto → edge'};
+	} catch (e) {
+		log(`  auto: edge-tts unavailable here (${(e as Error).message.split('\n')[0].slice(0, 120)}) → falling back to piper`);
+		return {provider: piper, note: 'auto → piper (edge-tts unreachable)'};
+	}
+};
 
 const SAMPLE_RATE = 16000;
 
@@ -59,7 +75,7 @@ const estimateWords = (text: string, mouth: number[], fps: number): WordTiming[]
 	});
 };
 
-export type VoiceBuildResult = {voices: Record<string, SceneVoice | null>; provider: string; cached: number; generated: number};
+export type VoiceBuildResult = {voices: Record<string, SceneVoice | null>; provider: string; cached: number; generated: number; timing: string};
 
 /**
  * Generate (or reuse from cache) the voice for every scene that has a voice-over, then normalise
@@ -67,8 +83,9 @@ export type VoiceBuildResult = {voices: Record<string, SceneVoice | null>; provi
  * Output: public/build/<episode>/vo/<sceneId>.wav (+ .json).
  */
 export const buildVoices = async (script: Script, log: (s: string) => void): Promise<VoiceBuildResult> => {
-	const provider = PROVIDERS[script.voice.provider];
+	const {provider, note} = await resolveProvider(script, log);
 	provider.check();
+	const timingSources = new Set<string>();
 	const fps = VIDEO.fps;
 	const voDir = ensureDir(path.join(buildDir(script.meta.id), 'vo'));
 	const cacheDir = ensureDir(path.join(CACHE, 'voice'));
@@ -83,18 +100,21 @@ export const buildVoices = async (script: Script, log: (s: string) => void): Pro
 		}
 		const key = crypto
 			.createHash('sha1')
-			.update(JSON.stringify([provider.id, script.voice.voiceId ?? '', script.voice.rate, text, provider.id === 'file' ? `${script.meta.id}/${scene.id}` : '']))
+			.update(JSON.stringify([provider.id, script.voice.voiceId ?? '', scene.voiceRate ?? script.voice.rate, text, provider.id === 'file' ? `${script.meta.id}/${scene.id}` : '']))
 			.digest('hex')
 			.slice(0, 16);
 		const cachedWav = path.join(cacheDir, `${key}.wav`);
 		const cachedMeta = path.join(cacheDir, `${key}.json`);
 		let words: WordTiming[] | undefined;
+		let timing = 'provider';
 		if (fs.existsSync(cachedWav) && fs.existsSync(cachedMeta) && provider.id !== 'file') {
-			words = (JSON.parse(fs.readFileSync(cachedMeta, 'utf8')) as {words?: WordTiming[]}).words;
+			const meta = JSON.parse(fs.readFileSync(cachedMeta, 'utf8')) as {words?: WordTiming[]; timing?: string};
+			words = meta.words ?? undefined;
+			timing = meta.timing ?? 'provider';
 			cached++;
 		} else {
 			log(`  voice · ${scene.id}: ${provider.id} …`);
-			const raw = await provider.synthesize({text, voiceId: script.voice.voiceId, rate: script.voice.rate, episodeId: script.meta.id, sceneId: scene.id}, path.join(cacheDir, `${key}.raw`));
+			const raw = await provider.synthesize({text, voiceId: script.voice.voiceId, rate: scene.voiceRate ?? script.voice.rate, episodeId: script.meta.id, sceneId: scene.id}, path.join(cacheDir, `${key}.raw`));
 			// trim leading/trailing silence, normalise loudness, 48 kHz mono wav
 			run('ffmpeg', [
 				'-v', 'error', '-y', '-i', raw.file,
@@ -102,15 +122,27 @@ export const buildVoices = async (script: Script, log: (s: string) => void): Pro
 				'-ar', '48000', '-ac', '1', cachedWav,
 			]);
 			words = raw.words;
-			fs.writeFileSync(cachedMeta, JSON.stringify({words: raw.words ?? null, text}));
+			if (!words) {
+				// align the script's words to the real audio with whisper.cpp (npm run setup:align)
+				const aligned = await alignWords(cachedWav, text, cacheDir, provider.id === 'elevenlabs' || provider.id === 'file' ? (w) => w : applyLexicon).catch((e: Error) => {
+					log(`  align · ${scene.id}: ${e.message.slice(0, 120)}`);
+					return null;
+				});
+				if (aligned) {
+					words = aligned;
+					timing = 'whisper';
+				} else timing = 'estimated';
+			}
+			fs.writeFileSync(cachedMeta, JSON.stringify({words: words ?? null, text, timing}));
 			generated++;
 		}
 		const dest = path.join(voDir, `${scene.id}.wav`);
 		fs.copyFileSync(cachedWav, dest);
 		const durationSec = probeDuration(dest);
 		const mouth = mouthEnvelope(dest, fps);
+		timingSources.add(timing);
 		voices[scene.id] = {src: buildRel(script.meta.id, 'vo', `${scene.id}.wav`), durationSec, words: words ?? estimateWords(text, mouth, fps), mouth};
 		fs.writeFileSync(path.join(voDir, `${scene.id}.json`), JSON.stringify({text, durationSec, words: voices[scene.id]!.words}, null, 1));
 	}
-	return {voices, provider: provider.describe(script.voice.voiceId), cached, generated};
+	return {voices, provider: `${provider.describe(script.voice.voiceId)}${note ? ` [${note}]` : ''}`, cached, generated, timing: [...timingSources].join(', ') || 'none'};
 };

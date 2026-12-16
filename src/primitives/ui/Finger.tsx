@@ -1,6 +1,6 @@
 import React from 'react';
 import {Easing, interpolate, useCurrentFrame} from 'remotion';
-import {COLORS} from '../../tokens';
+import {COLORS} from '../../brand';
 
 /**
  * Tap animation: a soft fingertip slides in, presses (scale down), a teal ripple expands.

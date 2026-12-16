@@ -1,4 +1,4 @@
-import type {WordTiming} from '../../src/schema/timeline';
+import type {WordTiming} from '../../src/schema';
 
 /**
  * A voice provider turns text into an audio file. That is the whole contract: swapping the

@@ -1,5 +1,5 @@
 import path from 'node:path';
-import {VIDEO} from '../../src/tokens';
+import {VIDEO} from '../../src/brand/tokens';
 import {run} from '../lib/exec';
 import type {Issue} from '../lib/load-script';
 import {PUBLIC} from '../lib/paths';
@@ -7,7 +7,7 @@ import {PUBLIC} from '../lib/paths';
 type Probe = {streams: {codec_type: string; width?: number; height?: number; r_frame_rate?: string; codec_name?: string}[]; format: {duration: string}};
 
 /** Checks on the rendered MP4: it plays, has the right size/fps/length, has audio at a sane loudness. */
-export const postQa = (mp4: string, expectedFrames: number): {issues: Issue[]; facts: Record<string, string>} => {
+export const postQa = (mp4: string, expectedFrames: number, scale = 1): {issues: Issue[]; facts: Record<string, string>} => {
 	const issues: Issue[] = [];
 	const p = JSON.parse(run('ffprobe', ['-v', 'error', '-show_streams', '-show_format', '-of', 'json', mp4]).toString()) as Probe;
 	const v = p.streams.find((s) => s.codec_type === 'video');
@@ -16,7 +16,7 @@ export const postQa = (mp4: string, expectedFrames: number): {issues: Issue[]; f
 	const [n, d] = (v?.r_frame_rate ?? '0/1').split('/').map(Number);
 	const fps = n / d;
 	if (!v) issues.push({severity: 'error', where: 'mp4', message: 'no video stream'});
-	if (v && (v.width !== VIDEO.width || v.height !== VIDEO.height)) issues.push({severity: 'error', where: 'mp4', message: `size ${v.width}×${v.height}, expected ${VIDEO.width}×${VIDEO.height}`});
+	if (v && (v.width !== VIDEO.width * scale || v.height !== VIDEO.height * scale)) issues.push({severity: 'error', where: 'mp4', message: `size ${v.width}×${v.height}, expected ${VIDEO.width * scale}×${VIDEO.height * scale}`});
 	if (Math.abs(fps - VIDEO.fps) > 0.01) issues.push({severity: 'error', where: 'mp4', message: `fps ${fps}, expected ${VIDEO.fps}`});
 	if (dur > VIDEO.maxSeconds + 0.05) issues.push({severity: 'error', where: 'mp4', message: `duration ${dur.toFixed(2)} s > ${VIDEO.maxSeconds} s`});
 	if (Math.abs(dur - expectedFrames / VIDEO.fps) > 0.2) issues.push({severity: 'warning', where: 'mp4', message: `duration ${dur.toFixed(2)} s differs from the timeline ${(expectedFrames / VIDEO.fps).toFixed(2)} s`});

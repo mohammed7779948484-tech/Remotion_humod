@@ -3,7 +3,7 @@ import {createTikTokStyleCaptions} from '@remotion/captions';
 import {fitText} from '@remotion/layout-utils';
 import React, {useMemo} from 'react';
 import {useCurrentFrame, useVideoConfig} from 'remotion';
-import {CAPTION_Y, COLORS, FONT_FAMILY, TYPE} from '../../tokens';
+import {CAPTION_Y, COLORS, FONT_FAMILY, TYPE} from '../../brand';
 
 /**
  * Burned-in captions (off by default: the text cards already carry the words).

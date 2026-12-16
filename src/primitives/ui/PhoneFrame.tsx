@@ -1,5 +1,5 @@
 import React from 'react';
-import {COLORS, FONT_FAMILY} from '../../tokens';
+import {COLORS, FONT_FAMILY} from '../../brand';
 
 export const PHONE = {width: 600, height: 1130, bezel: 18, radius: 76} as const;
 
