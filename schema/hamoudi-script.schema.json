@@ -1,0 +1,1553 @@
+{
+  "$id": "https://hamoudi.local/hamoudi-script.schema.json",
+  "title": "Hamoudi video script",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "version": {
+      "default": 1,
+      "type": "number",
+      "const": 1
+    },
+    "meta": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$",
+          "description": "Episode slug, e.g. \"0001-arabic-cv\". Output: out/<id>.mp4"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Internal title (Arabic ok). Not rendered."
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "mission",
+            "discovery",
+            "diary"
+          ]
+        },
+        "missionNo": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        "requester": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Display name or nickname, e.g. «أبو فهد». Only with consent."
+            },
+            "handle": {
+              "type": "string"
+            },
+            "consentGiven": {
+              "type": "boolean",
+              "const": true,
+              "description": "Must be true. Never show a person without consent. Never show women's names or photos."
+            }
+          },
+          "required": [
+            "name",
+            "consentGiven"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "kind"
+      ]
+    },
+    "voice": {
+      "default": {},
+      "type": "object",
+      "properties": {
+        "provider": {
+          "default": "piper",
+          "type": "string",
+          "enum": [
+            "piper",
+            "edge",
+            "elevenlabs",
+            "file"
+          ]
+        },
+        "voiceId": {
+          "description": "Provider voice id. Defaults: piper ar_JO-kareem-medium, edge ar-YE-SalehNeural",
+          "type": "string"
+        },
+        "rate": {
+          "default": 1.05,
+          "type": "number",
+          "minimum": 0.7,
+          "maximum": 1.4
+        }
+      }
+    },
+    "hamoudi": {
+      "default": {},
+      "type": "object",
+      "properties": {
+        "stage": {
+          "default": 1,
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5,
+          "description": "Growth stage: 0 تجريبية (pixel screen, no mouth), 1 أول كلمة, 2 يدين, 3 حقيبة الأدوات, 4 يشتغل لحاله, 5 الكامل"
+        },
+        "skills": {
+          "default": [],
+          "description": "Lit backpack slots (stage 3+)",
+          "maxItems": 6,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "study",
+              "work",
+              "design",
+              "media",
+              "business",
+              "code"
+            ],
+            "description": "Skill category (colour on Hamoudi)"
+          }
+        },
+        "signatureItem": {
+          "default": "headphones",
+          "type": "string",
+          "enum": [
+            "headphones",
+            "none"
+          ]
+        }
+      }
+    },
+    "skillCounter": {
+      "type": "object",
+      "properties": {
+        "count": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "total": {
+          "default": 100,
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "count"
+      ]
+    },
+    "captions": {
+      "default": {},
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "default": false,
+          "type": "boolean"
+        },
+        "platform": {
+          "default": "reels",
+          "type": "string",
+          "enum": [
+            "reels",
+            "tiktok",
+            "shorts"
+          ]
+        }
+      }
+    },
+    "scenes": {
+      "minItems": 3,
+      "maxItems": 24,
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]*$",
+                "description": "Unique slug for the scene, used for audio file names"
+              },
+              "durationSec": {
+                "description": "Fixed duration in seconds. Omit = voice-over length + padding.",
+                "type": "number",
+                "minimum": 0.5,
+                "maximum": 15
+              },
+              "voiceover": {
+                "default": "",
+                "description": "What Hamoudi says in this scene (dialect). Empty = silent scene.",
+                "type": "string"
+              },
+              "screen": {
+                "type": "object",
+                "properties": {
+                  "kicker": {
+                    "description": "Small connector line above: «أول خطوة»، «بعدين»، «وكمان…»",
+                    "type": "string",
+                    "maxLength": 48
+                  },
+                  "headline": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "The big sentence: 2–4 words (max 6). Arabic dialect, no فصحى."
+                  },
+                  "accent": {
+                    "description": "ONE word of the headline shown in teal: the word that carries the meaning.",
+                    "type": "string"
+                  },
+                  "sub": {
+                    "description": "Small line below: a number, tool name or detail.",
+                    "type": "string",
+                    "maxLength": 70
+                  }
+                },
+                "required": [
+                  "headline"
+                ]
+              },
+              "hamoudi": {
+                "default": {},
+                "type": "object",
+                "properties": {
+                  "expression": {
+                    "default": "neutral",
+                    "type": "string",
+                    "enum": [
+                      "neutral",
+                      "cocky",
+                      "think",
+                      "oops",
+                      "happy",
+                      "smug"
+                    ],
+                    "description": "neutral=عادي, cocky=واثق «أبشر», think=يفكر, oops=أوبس (عيون X), happy=فرحان ^^, smug=فخور/يمزح"
+                  },
+                  "action": {
+                    "default": "idle",
+                    "type": "string",
+                    "enum": [
+                      "idle",
+                      "enter",
+                      "abshir",
+                      "think",
+                      "oops",
+                      "celebrate",
+                      "point",
+                      "levelUp"
+                    ],
+                    "description": "enter=drops in, abshir=«أبشر» pop, think=struggling, oops=fail flinch, celebrate=happy hops, point=hand tap (stage 2+), levelUp=4s stage reveal"
+                  },
+                  "stage": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 5,
+                    "description": "Growth stage: 0 تجريبية (pixel screen, no mouth), 1 أول كلمة, 2 يدين, 3 حقيبة الأدوات, 4 يشتغل لحاله, 5 الكامل"
+                  },
+                  "placement": {
+                    "default": "left",
+                    "type": "string",
+                    "enum": [
+                      "left",
+                      "center",
+                      "hidden"
+                    ]
+                  },
+                  "size": {
+                    "default": "badge",
+                    "type": "string",
+                    "enum": [
+                      "badge",
+                      "hero"
+                    ]
+                  },
+                  "talk": {
+                    "default": true,
+                    "type": "boolean"
+                  }
+                },
+                "description": "Hamoudi's cue for one scene"
+              },
+              "transition": {
+                "default": "fade",
+                "description": "How this scene enters from the previous one",
+                "type": "string",
+                "enum": [
+                  "none",
+                  "fade",
+                  "slide",
+                  "wipe"
+                ]
+              },
+              "template": {
+                "type": "string",
+                "const": "hook"
+              },
+              "props": {
+                "default": {},
+                "type": "object",
+                "properties": {
+                  "variant": {
+                    "default": "pain",
+                    "type": "string",
+                    "enum": [
+                      "pain",
+                      "result",
+                      "flip",
+                      "mistake",
+                      "comment"
+                    ]
+                  },
+                  "image": {
+                    "description": "Result or mistake image (variants result / mistake)",
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "comment": {
+                    "description": "Variant comment only",
+                    "type": "object",
+                    "properties": {
+                      "author": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string",
+                            "minLength": 1,
+                            "description": "Display name or nickname, e.g. «أبو فهد». Only with consent."
+                          },
+                          "handle": {
+                            "type": "string"
+                          },
+                          "consentGiven": {
+                            "type": "boolean",
+                            "const": true,
+                            "description": "Must be true. Never show a person without consent. Never show women's names or photos."
+                          }
+                        },
+                        "required": [
+                          "name",
+                          "consentGiven"
+                        ]
+                      },
+                      "text": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "required": [
+                      "author",
+                      "text"
+                    ]
+                  },
+                  "showSkillCounter": {
+                    "default": true,
+                    "type": "boolean"
+                  }
+                }
+              }
+            },
+            "required": [
+              "id",
+              "screen",
+              "template"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]*$",
+                "description": "Unique slug for the scene, used for audio file names"
+              },
+              "durationSec": {
+                "description": "Fixed duration in seconds. Omit = voice-over length + padding.",
+                "type": "number",
+                "minimum": 0.5,
+                "maximum": 15
+              },
+              "voiceover": {
+                "default": "",
+                "description": "What Hamoudi says in this scene (dialect). Empty = silent scene.",
+                "type": "string"
+              },
+              "screen": {
+                "type": "object",
+                "properties": {
+                  "kicker": {
+                    "description": "Small connector line above: «أول خطوة»، «بعدين»، «وكمان…»",
+                    "type": "string",
+                    "maxLength": 48
+                  },
+                  "headline": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "The big sentence: 2–4 words (max 6). Arabic dialect, no فصحى."
+                  },
+                  "accent": {
+                    "description": "ONE word of the headline shown in teal: the word that carries the meaning.",
+                    "type": "string"
+                  },
+                  "sub": {
+                    "description": "Small line below: a number, tool name or detail.",
+                    "type": "string",
+                    "maxLength": 70
+                  }
+                },
+                "required": [
+                  "headline"
+                ]
+              },
+              "hamoudi": {
+                "default": {},
+                "type": "object",
+                "properties": {
+                  "expression": {
+                    "default": "neutral",
+                    "type": "string",
+                    "enum": [
+                      "neutral",
+                      "cocky",
+                      "think",
+                      "oops",
+                      "happy",
+                      "smug"
+                    ],
+                    "description": "neutral=عادي, cocky=واثق «أبشر», think=يفكر, oops=أوبس (عيون X), happy=فرحان ^^, smug=فخور/يمزح"
+                  },
+                  "action": {
+                    "default": "idle",
+                    "type": "string",
+                    "enum": [
+                      "idle",
+                      "enter",
+                      "abshir",
+                      "think",
+                      "oops",
+                      "celebrate",
+                      "point",
+                      "levelUp"
+                    ],
+                    "description": "enter=drops in, abshir=«أبشر» pop, think=struggling, oops=fail flinch, celebrate=happy hops, point=hand tap (stage 2+), levelUp=4s stage reveal"
+                  },
+                  "stage": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 5,
+                    "description": "Growth stage: 0 تجريبية (pixel screen, no mouth), 1 أول كلمة, 2 يدين, 3 حقيبة الأدوات, 4 يشتغل لحاله, 5 الكامل"
+                  },
+                  "placement": {
+                    "default": "left",
+                    "type": "string",
+                    "enum": [
+                      "left",
+                      "center",
+                      "hidden"
+                    ]
+                  },
+                  "size": {
+                    "default": "badge",
+                    "type": "string",
+                    "enum": [
+                      "badge",
+                      "hero"
+                    ]
+                  },
+                  "talk": {
+                    "default": true,
+                    "type": "boolean"
+                  }
+                },
+                "description": "Hamoudi's cue for one scene"
+              },
+              "transition": {
+                "default": "fade",
+                "description": "How this scene enters from the previous one",
+                "type": "string",
+                "enum": [
+                  "none",
+                  "fade",
+                  "slide",
+                  "wipe"
+                ]
+              },
+              "template": {
+                "type": "string",
+                "const": "request"
+              },
+              "props": {
+                "type": "object",
+                "properties": {
+                  "request": {
+                    "type": "object",
+                    "properties": {
+                      "from": {
+                        "description": "Omit for «مهام من الناس على الإنترنت» (no name shown)",
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string",
+                            "minLength": 1,
+                            "description": "Display name or nickname, e.g. «أبو فهد». Only with consent."
+                          },
+                          "handle": {
+                            "type": "string"
+                          },
+                          "consentGiven": {
+                            "type": "boolean",
+                            "const": true,
+                            "description": "Must be true. Never show a person without consent. Never show women's names or photos."
+                          }
+                        },
+                        "required": [
+                          "name",
+                          "consentGiven"
+                        ]
+                      },
+                      "text": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 140
+                      },
+                      "platform": {
+                        "default": "instagram",
+                        "type": "string",
+                        "enum": [
+                          "tiktok",
+                          "instagram",
+                          "youtube",
+                          "whatsapp",
+                          "x",
+                          "web"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "text"
+                    ]
+                  },
+                  "reply": {
+                    "default": "أبشر",
+                    "description": "Hamoudi's reply bubble",
+                    "type": "string"
+                  },
+                  "replyAtSec": {
+                    "default": 1.2,
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "missionNo": {
+                    "description": "Shown as «مهمة رقم N»",
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": [
+                  "request"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "screen",
+              "template",
+              "props"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]*$",
+                "description": "Unique slug for the scene, used for audio file names"
+              },
+              "durationSec": {
+                "description": "Fixed duration in seconds. Omit = voice-over length + padding.",
+                "type": "number",
+                "minimum": 0.5,
+                "maximum": 15
+              },
+              "voiceover": {
+                "default": "",
+                "description": "What Hamoudi says in this scene (dialect). Empty = silent scene.",
+                "type": "string"
+              },
+              "screen": {
+                "type": "object",
+                "properties": {
+                  "kicker": {
+                    "description": "Small connector line above: «أول خطوة»، «بعدين»، «وكمان…»",
+                    "type": "string",
+                    "maxLength": 48
+                  },
+                  "headline": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "The big sentence: 2–4 words (max 6). Arabic dialect, no فصحى."
+                  },
+                  "accent": {
+                    "description": "ONE word of the headline shown in teal: the word that carries the meaning.",
+                    "type": "string"
+                  },
+                  "sub": {
+                    "description": "Small line below: a number, tool name or detail.",
+                    "type": "string",
+                    "maxLength": 70
+                  }
+                },
+                "required": [
+                  "headline"
+                ]
+              },
+              "hamoudi": {
+                "default": {},
+                "type": "object",
+                "properties": {
+                  "expression": {
+                    "default": "neutral",
+                    "type": "string",
+                    "enum": [
+                      "neutral",
+                      "cocky",
+                      "think",
+                      "oops",
+                      "happy",
+                      "smug"
+                    ],
+                    "description": "neutral=عادي, cocky=واثق «أبشر», think=يفكر, oops=أوبس (عيون X), happy=فرحان ^^, smug=فخور/يمزح"
+                  },
+                  "action": {
+                    "default": "idle",
+                    "type": "string",
+                    "enum": [
+                      "idle",
+                      "enter",
+                      "abshir",
+                      "think",
+                      "oops",
+                      "celebrate",
+                      "point",
+                      "levelUp"
+                    ],
+                    "description": "enter=drops in, abshir=«أبشر» pop, think=struggling, oops=fail flinch, celebrate=happy hops, point=hand tap (stage 2+), levelUp=4s stage reveal"
+                  },
+                  "stage": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 5,
+                    "description": "Growth stage: 0 تجريبية (pixel screen, no mouth), 1 أول كلمة, 2 يدين, 3 حقيبة الأدوات, 4 يشتغل لحاله, 5 الكامل"
+                  },
+                  "placement": {
+                    "default": "left",
+                    "type": "string",
+                    "enum": [
+                      "left",
+                      "center",
+                      "hidden"
+                    ]
+                  },
+                  "size": {
+                    "default": "badge",
+                    "type": "string",
+                    "enum": [
+                      "badge",
+                      "hero"
+                    ]
+                  },
+                  "talk": {
+                    "default": true,
+                    "type": "boolean"
+                  }
+                },
+                "description": "Hamoudi's cue for one scene"
+              },
+              "transition": {
+                "default": "fade",
+                "description": "How this scene enters from the previous one",
+                "type": "string",
+                "enum": [
+                  "none",
+                  "fade",
+                  "slide",
+                  "wipe"
+                ]
+              },
+              "template": {
+                "type": "string",
+                "const": "walkthrough"
+              },
+              "props": {
+                "type": "object",
+                "properties": {
+                  "step": {
+                    "description": "Shows the step counter «1/3» (use when there are more than 2 steps)",
+                    "type": "object",
+                    "properties": {
+                      "n": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 9007199254740991
+                      },
+                      "total": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 9007199254740991
+                      }
+                    },
+                    "required": [
+                      "n",
+                      "total"
+                    ]
+                  },
+                  "app": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "description": "Tool name, shown in the lower third, e.g. «ChatGPT»"
+                      },
+                      "note": {
+                        "description": "e.g. «مجاني · بدون بطاقة»",
+                        "type": "string"
+                      },
+                      "color": {
+                        "description": "App brand colour for the app bar only",
+                        "type": "string",
+                        "pattern": "^#[0-9a-fA-F]{6}$"
+                      }
+                    },
+                    "required": [
+                      "name"
+                    ]
+                  },
+                  "ui": {
+                    "minItems": 1,
+                    "maxItems": 7,
+                    "type": "array",
+                    "items": {
+                      "oneOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "type": "string",
+                              "const": "appBar"
+                            },
+                            "title": {
+                              "type": "string"
+                            },
+                            "subtitle": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "type",
+                            "title"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "type": "string",
+                              "const": "chat"
+                            },
+                            "from": {
+                              "type": "string",
+                              "enum": [
+                                "user",
+                                "ai"
+                              ]
+                            },
+                            "text": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "type",
+                            "from",
+                            "text"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "type": "string",
+                              "const": "input"
+                            },
+                            "placeholder": {
+                              "type": "string"
+                            },
+                            "text": {
+                              "default": "",
+                              "type": "string"
+                            },
+                            "typing": {
+                              "default": false,
+                              "type": "boolean"
+                            },
+                            "dir": {
+                              "default": "rtl",
+                              "type": "string",
+                              "enum": [
+                                "rtl",
+                                "ltr"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "type"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "type": "string",
+                              "const": "button"
+                            },
+                            "label": {
+                              "type": "string"
+                            },
+                            "primary": {
+                              "default": true,
+                              "type": "boolean"
+                            }
+                          },
+                          "required": [
+                            "type",
+                            "label"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "type": "string",
+                              "const": "card"
+                            },
+                            "title": {
+                              "type": "string"
+                            },
+                            "body": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "type",
+                            "body"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "type": "string",
+                              "const": "list"
+                            },
+                            "items": {
+                              "minItems": 1,
+                              "maxItems": 6,
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            },
+                            "checked": {
+                              "default": false,
+                              "type": "boolean"
+                            }
+                          },
+                          "required": [
+                            "type",
+                            "items"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "type": "string",
+                              "const": "file"
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "kind": {
+                              "type": "string",
+                              "enum": [
+                                "pdf",
+                                "docx",
+                                "xlsx",
+                                "pptx",
+                                "image",
+                                "link"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "type",
+                            "name",
+                            "kind"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "type": "string",
+                              "const": "image"
+                            },
+                            "src": {
+                              "type": "string",
+                              "minLength": 1,
+                              "description": "A path inside public/ (no leading slash), e.g. \"episodes/0001-cv/proof.png\", or an https:// URL"
+                            },
+                            "height": {
+                              "default": 360,
+                              "type": "number",
+                              "minimum": 80,
+                              "maximum": 900
+                            }
+                          },
+                          "required": [
+                            "type",
+                            "src"
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  "tap": {
+                    "type": "object",
+                    "properties": {
+                      "target": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "atSec": {
+                        "default": 1,
+                        "type": "number",
+                        "minimum": 0
+                      }
+                    },
+                    "required": [
+                      "target"
+                    ]
+                  },
+                  "scroll": {
+                    "default": 0,
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1200
+                  }
+                },
+                "required": [
+                  "app",
+                  "ui"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "screen",
+              "template",
+              "props"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]*$",
+                "description": "Unique slug for the scene, used for audio file names"
+              },
+              "durationSec": {
+                "description": "Fixed duration in seconds. Omit = voice-over length + padding.",
+                "type": "number",
+                "minimum": 0.5,
+                "maximum": 15
+              },
+              "voiceover": {
+                "default": "",
+                "description": "What Hamoudi says in this scene (dialect). Empty = silent scene.",
+                "type": "string"
+              },
+              "screen": {
+                "type": "object",
+                "properties": {
+                  "kicker": {
+                    "description": "Small connector line above: «أول خطوة»، «بعدين»، «وكمان…»",
+                    "type": "string",
+                    "maxLength": 48
+                  },
+                  "headline": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "The big sentence: 2–4 words (max 6). Arabic dialect, no فصحى."
+                  },
+                  "accent": {
+                    "description": "ONE word of the headline shown in teal: the word that carries the meaning.",
+                    "type": "string"
+                  },
+                  "sub": {
+                    "description": "Small line below: a number, tool name or detail.",
+                    "type": "string",
+                    "maxLength": 70
+                  }
+                },
+                "required": [
+                  "headline"
+                ]
+              },
+              "hamoudi": {
+                "default": {},
+                "type": "object",
+                "properties": {
+                  "expression": {
+                    "default": "neutral",
+                    "type": "string",
+                    "enum": [
+                      "neutral",
+                      "cocky",
+                      "think",
+                      "oops",
+                      "happy",
+                      "smug"
+                    ],
+                    "description": "neutral=عادي, cocky=واثق «أبشر», think=يفكر, oops=أوبس (عيون X), happy=فرحان ^^, smug=فخور/يمزح"
+                  },
+                  "action": {
+                    "default": "idle",
+                    "type": "string",
+                    "enum": [
+                      "idle",
+                      "enter",
+                      "abshir",
+                      "think",
+                      "oops",
+                      "celebrate",
+                      "point",
+                      "levelUp"
+                    ],
+                    "description": "enter=drops in, abshir=«أبشر» pop, think=struggling, oops=fail flinch, celebrate=happy hops, point=hand tap (stage 2+), levelUp=4s stage reveal"
+                  },
+                  "stage": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 5,
+                    "description": "Growth stage: 0 تجريبية (pixel screen, no mouth), 1 أول كلمة, 2 يدين, 3 حقيبة الأدوات, 4 يشتغل لحاله, 5 الكامل"
+                  },
+                  "placement": {
+                    "default": "left",
+                    "type": "string",
+                    "enum": [
+                      "left",
+                      "center",
+                      "hidden"
+                    ]
+                  },
+                  "size": {
+                    "default": "badge",
+                    "type": "string",
+                    "enum": [
+                      "badge",
+                      "hero"
+                    ]
+                  },
+                  "talk": {
+                    "default": true,
+                    "type": "boolean"
+                  }
+                },
+                "description": "Hamoudi's cue for one scene"
+              },
+              "transition": {
+                "default": "fade",
+                "description": "How this scene enters from the previous one",
+                "type": "string",
+                "enum": [
+                  "none",
+                  "fade",
+                  "slide",
+                  "wipe"
+                ]
+              },
+              "template": {
+                "type": "string",
+                "const": "proof"
+              },
+              "props": {
+                "type": "object",
+                "properties": {
+                  "image": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Real screenshot of the final result (portrait PNG/JPG)"
+                  },
+                  "frame": {
+                    "default": "phone",
+                    "type": "string",
+                    "enum": [
+                      "phone",
+                      "hamoudi-screen"
+                    ]
+                  },
+                  "label": {
+                    "type": "string",
+                    "maxLength": 60,
+                    "description": "Small line under the proof, e.g. «النتيجة النهائية · من جوالي»"
+                  },
+                  "holdSec": {
+                    "default": 1,
+                    "type": "number",
+                    "minimum": 0.6,
+                    "maximum": 2.5
+                  },
+                  "before": {
+                    "type": "object",
+                    "properties": {
+                      "image": {
+                        "type": "string",
+                        "minLength": 1,
+                        "description": "A path inside public/ (no leading slash), e.g. \"episodes/0001-cv/proof.png\", or an https:// URL"
+                      },
+                      "label": {
+                        "type": "string",
+                        "maxLength": 40
+                      }
+                    },
+                    "required": [
+                      "image",
+                      "label"
+                    ]
+                  },
+                  "placeholder": {
+                    "default": false,
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "image",
+                  "label"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "screen",
+              "template",
+              "props"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]*$",
+                "description": "Unique slug for the scene, used for audio file names"
+              },
+              "durationSec": {
+                "description": "Fixed duration in seconds. Omit = voice-over length + padding.",
+                "type": "number",
+                "minimum": 0.5,
+                "maximum": 15
+              },
+              "voiceover": {
+                "default": "",
+                "description": "What Hamoudi says in this scene (dialect). Empty = silent scene.",
+                "type": "string"
+              },
+              "screen": {
+                "type": "object",
+                "properties": {
+                  "kicker": {
+                    "description": "Small connector line above: «أول خطوة»، «بعدين»، «وكمان…»",
+                    "type": "string",
+                    "maxLength": 48
+                  },
+                  "headline": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "The big sentence: 2–4 words (max 6). Arabic dialect, no فصحى."
+                  },
+                  "accent": {
+                    "description": "ONE word of the headline shown in teal: the word that carries the meaning.",
+                    "type": "string"
+                  },
+                  "sub": {
+                    "description": "Small line below: a number, tool name or detail.",
+                    "type": "string",
+                    "maxLength": 70
+                  }
+                },
+                "required": [
+                  "headline"
+                ]
+              },
+              "hamoudi": {
+                "default": {},
+                "type": "object",
+                "properties": {
+                  "expression": {
+                    "default": "neutral",
+                    "type": "string",
+                    "enum": [
+                      "neutral",
+                      "cocky",
+                      "think",
+                      "oops",
+                      "happy",
+                      "smug"
+                    ],
+                    "description": "neutral=عادي, cocky=واثق «أبشر», think=يفكر, oops=أوبس (عيون X), happy=فرحان ^^, smug=فخور/يمزح"
+                  },
+                  "action": {
+                    "default": "idle",
+                    "type": "string",
+                    "enum": [
+                      "idle",
+                      "enter",
+                      "abshir",
+                      "think",
+                      "oops",
+                      "celebrate",
+                      "point",
+                      "levelUp"
+                    ],
+                    "description": "enter=drops in, abshir=«أبشر» pop, think=struggling, oops=fail flinch, celebrate=happy hops, point=hand tap (stage 2+), levelUp=4s stage reveal"
+                  },
+                  "stage": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 5,
+                    "description": "Growth stage: 0 تجريبية (pixel screen, no mouth), 1 أول كلمة, 2 يدين, 3 حقيبة الأدوات, 4 يشتغل لحاله, 5 الكامل"
+                  },
+                  "placement": {
+                    "default": "left",
+                    "type": "string",
+                    "enum": [
+                      "left",
+                      "center",
+                      "hidden"
+                    ]
+                  },
+                  "size": {
+                    "default": "badge",
+                    "type": "string",
+                    "enum": [
+                      "badge",
+                      "hero"
+                    ]
+                  },
+                  "talk": {
+                    "default": true,
+                    "type": "boolean"
+                  }
+                },
+                "description": "Hamoudi's cue for one scene"
+              },
+              "transition": {
+                "default": "fade",
+                "description": "How this scene enters from the previous one",
+                "type": "string",
+                "enum": [
+                  "none",
+                  "fade",
+                  "slide",
+                  "wipe"
+                ]
+              },
+              "template": {
+                "type": "string",
+                "const": "outro"
+              },
+              "props": {
+                "default": {},
+                "type": "object",
+                "properties": {
+                  "variant": {
+                    "default": "next-mission",
+                    "type": "string",
+                    "enum": [
+                      "next-mission",
+                      "keyword",
+                      "send-friend",
+                      "promise-next",
+                      "challenge"
+                    ]
+                  },
+                  "keyword": {
+                    "type": "string",
+                    "maxLength": 20
+                  },
+                  "skill": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "maxLength": 40,
+                        "description": "e.g. «السيرة الذاتية»"
+                      },
+                      "category": {
+                        "type": "string",
+                        "enum": [
+                          "study",
+                          "work",
+                          "design",
+                          "media",
+                          "business",
+                          "code"
+                        ],
+                        "description": "Skill category (colour on Hamoudi)"
+                      },
+                      "count": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 9007199254740991
+                      },
+                      "total": {
+                        "default": 100,
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 9007199254740991
+                      },
+                      "requester": {
+                        "description": "«بطلب من أبو فهد»",
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string",
+                            "minLength": 1,
+                            "description": "Display name or nickname, e.g. «أبو فهد». Only with consent."
+                          },
+                          "handle": {
+                            "type": "string"
+                          },
+                          "consentGiven": {
+                            "type": "boolean",
+                            "const": true,
+                            "description": "Must be true. Never show a person without consent. Never show women's names or photos."
+                          }
+                        },
+                        "required": [
+                          "name",
+                          "consentGiven"
+                        ]
+                      },
+                      "stars": {
+                        "default": 0,
+                        "description": "Times this method was reused (skill level)",
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 5
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "category",
+                      "count"
+                    ]
+                  },
+                  "gift": {
+                    "default": "none",
+                    "type": "string",
+                    "enum": [
+                      "whatsapp",
+                      "email",
+                      "none"
+                    ]
+                  }
+                }
+              }
+            },
+            "required": [
+              "id",
+              "screen",
+              "template"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]*$",
+                "description": "Unique slug for the scene, used for audio file names"
+              },
+              "durationSec": {
+                "description": "Fixed duration in seconds. Omit = voice-over length + padding.",
+                "type": "number",
+                "minimum": 0.5,
+                "maximum": 15
+              },
+              "voiceover": {
+                "default": "",
+                "description": "What Hamoudi says in this scene (dialect). Empty = silent scene.",
+                "type": "string"
+              },
+              "screen": {
+                "type": "object",
+                "properties": {
+                  "kicker": {
+                    "description": "Small connector line above: «أول خطوة»، «بعدين»، «وكمان…»",
+                    "type": "string",
+                    "maxLength": 48
+                  },
+                  "headline": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "The big sentence: 2–4 words (max 6). Arabic dialect, no فصحى."
+                  },
+                  "accent": {
+                    "description": "ONE word of the headline shown in teal: the word that carries the meaning.",
+                    "type": "string"
+                  },
+                  "sub": {
+                    "description": "Small line below: a number, tool name or detail.",
+                    "type": "string",
+                    "maxLength": 70
+                  }
+                },
+                "required": [
+                  "headline"
+                ]
+              },
+              "hamoudi": {
+                "default": {},
+                "type": "object",
+                "properties": {
+                  "expression": {
+                    "default": "neutral",
+                    "type": "string",
+                    "enum": [
+                      "neutral",
+                      "cocky",
+                      "think",
+                      "oops",
+                      "happy",
+                      "smug"
+                    ],
+                    "description": "neutral=عادي, cocky=واثق «أبشر», think=يفكر, oops=أوبس (عيون X), happy=فرحان ^^, smug=فخور/يمزح"
+                  },
+                  "action": {
+                    "default": "idle",
+                    "type": "string",
+                    "enum": [
+                      "idle",
+                      "enter",
+                      "abshir",
+                      "think",
+                      "oops",
+                      "celebrate",
+                      "point",
+                      "levelUp"
+                    ],
+                    "description": "enter=drops in, abshir=«أبشر» pop, think=struggling, oops=fail flinch, celebrate=happy hops, point=hand tap (stage 2+), levelUp=4s stage reveal"
+                  },
+                  "stage": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 5,
+                    "description": "Growth stage: 0 تجريبية (pixel screen, no mouth), 1 أول كلمة, 2 يدين, 3 حقيبة الأدوات, 4 يشتغل لحاله, 5 الكامل"
+                  },
+                  "placement": {
+                    "default": "left",
+                    "type": "string",
+                    "enum": [
+                      "left",
+                      "center",
+                      "hidden"
+                    ]
+                  },
+                  "size": {
+                    "default": "badge",
+                    "type": "string",
+                    "enum": [
+                      "badge",
+                      "hero"
+                    ]
+                  },
+                  "talk": {
+                    "default": true,
+                    "type": "boolean"
+                  }
+                },
+                "description": "Hamoudi's cue for one scene"
+              },
+              "transition": {
+                "default": "fade",
+                "description": "How this scene enters from the previous one",
+                "type": "string",
+                "enum": [
+                  "none",
+                  "fade",
+                  "slide",
+                  "wipe"
+                ]
+              },
+              "template": {
+                "type": "string",
+                "const": "custom"
+              },
+              "props": {
+                "type": "object",
+                "properties": {
+                  "shotId": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9][a-z0-9-]*$",
+                    "description": "Folder name in src/custom-shots/"
+                  },
+                  "props": {
+                    "default": {},
+                    "description": "Validated by the shot's own schema",
+                    "type": "object",
+                    "propertyNames": {
+                      "type": "string"
+                    },
+                    "additionalProperties": {}
+                  }
+                },
+                "required": [
+                  "shotId"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "screen",
+              "template",
+              "props"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "required": [
+    "meta",
+    "scenes"
+  ]
+}

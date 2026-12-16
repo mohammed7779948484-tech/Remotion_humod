@@ -1,0 +1,63 @@
+{
+  "name": "hamoudi-video-system",
+  "version": "1.0.0",
+  "description": "Script-driven Remotion template system for the Hamoudi channel",
+  "repository": {},
+  "license": "UNLICENSED",
+  "engines": {
+    "node": "^20.19.0 || ^22.13.0 || >=24"
+  },
+  "private": true,
+  "dependencies": {
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "@react-three/postprocessing": "^3.2.2",
+    "@remotion/bundler": "^4.0.550",
+    "@remotion/captions": "^4.0.550",
+    "@remotion/cli": "4.0.550",
+    "@remotion/fonts": "^4.0.550",
+    "@remotion/install-whisper-cpp": "^4.0.550",
+    "@remotion/layout-utils": "^4.0.550",
+    "@remotion/media": "^4.0.550",
+    "@remotion/media-utils": "^4.0.550",
+    "@remotion/noise": "^4.0.550",
+    "@remotion/renderer": "^4.0.550",
+    "@remotion/three": "^4.0.550",
+    "@remotion/transitions": "^4.0.550",
+    "@remotion/zod-types": "^4.0.550",
+    "postprocessing": "^6.39.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.550",
+    "three": "^0.187.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@remotion/eslint-config-flat": "4.0.550",
+    "@types/node": "^22.20.8",
+    "@types/react": "19.3.0",
+    "@types/three": "^0.187.0",
+    "@types/web": "0.0.166",
+    "eslint": "10.15.0",
+    "prettier": "3.8.1",
+    "tsx": "^4.23.16",
+    "typescript": "5.9.3"
+  },
+  "scripts": {
+    "dev": "remotion studio",
+    "studio": "remotion studio",
+    "make": "tsx pipeline/make.ts",
+    "validate": "tsx pipeline/validate.ts",
+    "schema": "tsx pipeline/schema.ts",
+    "setup:voice": "bash pipeline/setup-voice.sh",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src && tsc --noEmit",
+    "build": "remotion bundle",
+    "upgrade": "remotion upgrade",
+    "catalog": "tsx pipeline/catalog.ts"
+  },
+  "allowScripts": {
+    "esbuild": false
+  },
+  "type": "module"
+}
