@@ -5,7 +5,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {z} from 'zod';
-import {buildTimeline, TEMPLATE_SCHEMAS, templateMeta, type VideoProps} from '../src/schema';
+import {COMPONENT_SCHEMAS} from '../src/library/_registry/schemas';
+import {buildTimeline, componentMeta, SFX_IDS, TEMPLATE_SCHEMAS, templateMeta, type ComponentSchemaDef, type VideoProps} from '../src/schema';
 import {loadScript} from './lib/load-script';
 import {ensureDir, OUT, ROOT} from './lib/paths';
 import {makeBundle, openChrome, renderClip, still} from './render';
@@ -33,6 +34,31 @@ export const describeTemplate = (id: string) => {
 		still: fs.existsSync(path.join(ROOT, 'agent', '03-template-catalog', 'stills', `${t.id}.jpg`)) ? `agent/03-template-catalog/stills/${t.id}.jpg` : null,
 	};
 };
+
+/** Layer 2: the component library (src/library). The agent picks from it per video and anchors each one to a word. */
+export const listComponents = () =>
+	(COMPONENT_SCHEMAS as readonly ComponentSchemaDef[]).map((c) => ({id: c.id, category: c.category, title: c.title, summary: c.summary, when: c.when, license: c.source.license, plane: c.plane}));
+
+export const describeComponent = (id: string) => {
+	const c = componentMeta(id);
+	if (!c) throw new Error(`unknown component «${id}». Known: ${listComponents().map((x) => x.id).join(', ')}`);
+	return {
+		id: c.id,
+		category: c.category,
+		title: c.title,
+		summary: c.summary,
+		when: c.when,
+		plane: c.plane,
+		defaultSec: c.defaultSec,
+		source: c.source,
+		props: z.toJSONSchema(c.props as z.ZodType, {io: 'input', unrepresentable: 'any'}) as J,
+		layer: {use: c.id, at: 'كلمة من التعليق', props: c.example},
+		anchors: 'at / until: seconds from the scene start, or a word of the voice-over («كلمة», «كلمة#2», «كلمة+0.2»), "voice", "voice-end", "end", "end-1"',
+	};
+};
+
+/** Every sound id a template, a layer (`sfx: "<id>"`) or a cue can use. */
+export const listSounds = () => [...SFX_IDS];
 
 export const newEpisode = (slug: string, opts: {kind?: 'mission' | 'discovery' | 'diary'; title?: string} = {}) => {
 	if (!/^\d{4}-[a-z0-9][a-z0-9-]*$/.test(slug)) throw new Error('episode id must look like NNNN-short-slug (e.g. 0002-free-logo)');

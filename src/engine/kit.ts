@@ -7,3 +7,5 @@ export type {TemplateDef} from './template';
 export {useScene, useSceneOptional} from './SceneContext';
 export {CuedHamoudi, useNeighbours} from './CuedHamoudi';
 export {useMouthOpen} from './useMouth';
+export {defineComponent} from './component';
+export type {ComponentDef, ComponentRenderProps} from './component';

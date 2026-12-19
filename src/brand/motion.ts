@@ -51,5 +51,6 @@ export const KINETIC_STYLES = ['rise', 'pop', 'slam', 'mask', 'blur', 'marker', 
 export type KineticStyle = (typeof KINETIC_STYLES)[number];
 
 /** Camera moves for a whole scene (see primitives Camera). */
-export const CAMERA_MOVES = ['still', 'push', 'pull', 'drift', 'rise', 'shake-in'] as const;
+/** director = still base + automatic push-ins on the scene's layers as they appear (engine/director.ts). */
+export const CAMERA_MOVES = ['still', 'push', 'pull', 'drift', 'rise', 'shake-in', 'director'] as const;
 export type CameraMove = (typeof CAMERA_MOVES)[number];

@@ -5,7 +5,7 @@
 import {McpServer} from '@modelcontextprotocol/sdk/server/mcp.js';
 import {StdioServerTransport} from '@modelcontextprotocol/sdk/server/stdio.js';
 import {z} from 'zod';
-import {describeTemplate, listTemplates, newEpisode, newShot, previewScene, render, report, validate} from './tools';
+import {describeTemplate, listTemplates, newEpisode, newShot, previewScene, render, report, validate, describeComponent, listComponents, listSounds} from './tools';
 
 const text = (x: unknown) => ({content: [{type: 'text' as const, text: typeof x === 'string' ? x : JSON.stringify(x, null, 2)}]});
 const guard = async (fn: () => unknown) => {
@@ -21,6 +21,9 @@ const server = new McpServer({name: 'hamoudi', version: '2.0.0'});
 
 server.registerTool('list_templates', {description: 'List every registered template and custom shot with summary, when to use it, and its looks (visual variants).', inputSchema: {}}, () => guard(() => listTemplates()));
 server.registerTool('describe_template', {description: 'Full contract of one template: props JSON Schema, looks, min/max seconds, a complete example scene and the catalog still path.', inputSchema: {id: z.string().describe('template id, e.g. walkthrough')}}, ({id}) => guard(() => describeTemplate(id)));
+server.registerTool('list_components', {description: 'Layer 2: list every library component (text, ui, data, fx, camera, media, overlay) the agent can place on a scene as a layer anchored to a word of the voice-over.', inputSchema: {}}, () => guard(() => listComponents()));
+server.registerTool('describe_component', {description: 'Full contract of one library component: props JSON Schema, anchor syntax, default length, plane, source project and licence, and an example layer.', inputSchema: {id: z.string().describe('component id, e.g. prompt-pill')}}, ({id}) => guard(() => describeComponent(id)));
+server.registerTool('list_sounds', {description: 'Every sound-effect id usable in a layer (`sfx: "<id>"`).', inputSchema: {}}, () => guard(() => listSounds()));
 server.registerTool(
 	'new_episode',
 	{description: 'Create episodes/<slug>/script.ts from the starter template and its public/episodes/<slug>/ asset folder.', inputSchema: {slug: z.string().describe('NNNN-short-name'), kind: z.enum(['mission', 'discovery', 'diary']).default('mission'), title: z.string().optional()}},

@@ -2,14 +2,20 @@
  * Pure rules shared by the timeline (Node) and the engine (browser): how `auto` transitions resolve,
  * how long each transition lasts, and which sound effect goes with it.
  */
-export type TransitionKind = 'cut' | 'fade' | 'slide' | 'wipe' | 'push' | 'zoom' | 'whip' | 'match' | 'flash';
-export const SFX_IDS = ['whoosh', 'whip', 'tap', 'pop', 'ding', 'swish', 'fail'] as const;
+export type TransitionKind = 'cut' | 'fade' | 'slide' | 'wipe' | 'push' | 'zoom' | 'whip' | 'match' | 'flash' | 'iris';
+import {SFX_KIT} from '../templates/_registry/sfx-kit';
+
+/** The original seven (public/audio/sfx/<id>.wav) + the generated kit (public/audio/sfx/kit/<id>.wav, from Earshot and Mixkit; CREDITS.md there). */
+export const CORE_SFX_IDS = ['whoosh', 'whip', 'tap', 'pop', 'ding', 'swish', 'fail'] as const;
+export const SFX_IDS = [...CORE_SFX_IDS, ...SFX_KIT] as const;
 export type SfxId = (typeof SFX_IDS)[number];
+/** File under public/ for a sound id. */
+export const sfxFile = (id: SfxId): string => ((CORE_SFX_IDS as readonly string[]).includes(id) ? `audio/sfx/${id}.wav` : `audio/sfx/kit/${id}.wav`);
 export type SfxCue = {at: number; sfx: SfxId; volume?: number};
 
 /** Overlap in frames per transition (all shorter than the voice tail padding of 12 frames). */
-export const TRANSITION_FRAMES: Record<TransitionKind, number> = {cut: 0, fade: 8, slide: 10, wipe: 10, push: 10, zoom: 10, whip: 8, match: 6, flash: 10};
-export const TRANSITION_SFX: Partial<Record<TransitionKind, SfxId>> = {push: 'whoosh', zoom: 'whoosh', whip: 'whip', slide: 'swish', wipe: 'swish', flash: 'swish'};
+export const TRANSITION_FRAMES: Record<TransitionKind, number> = {cut: 0, fade: 8, slide: 10, wipe: 10, push: 10, zoom: 10, whip: 8, match: 6, flash: 10, iris: 11};
+export const TRANSITION_SFX: Partial<Record<TransitionKind, SfxId>> = {push: 'whoosh', zoom: 'whoosh', whip: 'whip', slide: 'swish', wipe: 'swish', flash: 'swish', iris: 'swoosh-in'};
 
 export const resolveTransition = (requested: string, template: string, prevTemplate: string | null): TransitionKind => {
 	if (prevTemplate === null) return 'cut';

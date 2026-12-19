@@ -1,0 +1,967 @@
+{
+ "theme": null,
+ "format": "wav",
+ "formats": [
+  "wav"
+ ],
+ "sounds": [
+  {
+   "name": "whoosh-fast",
+   "file": "whoosh-fast.wav",
+   "files": [
+    "whoosh-fast.wav"
+   ],
+   "sound": "whoosh/fast",
+   "dur_s": 0.237,
+   "lufs_max": -22.3,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 2,
+    "of": 3,
+    "recording": "recording 2 of 3"
+   }
+  },
+  {
+   "name": "whoosh-soft",
+   "file": "whoosh-soft.wav",
+   "files": [
+    "whoosh-soft.wav"
+   ],
+   "sound": "whoosh/soft",
+   "dur_s": 0.384,
+   "lufs_max": -20.6,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 2,
+    "of": 3,
+    "recording": "recording 2 of 3"
+   }
+  },
+  {
+   "name": "whoosh-airy",
+   "file": "whoosh-airy.wav",
+   "files": [
+    "whoosh-airy.wav"
+   ],
+   "sound": "whoosh/airy",
+   "dur_s": 0.45,
+   "lufs_max": -20.0,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 4,
+    "of": 4,
+    "recording": "recording 4 of 4"
+   }
+  },
+  {
+   "name": "whoosh-heavy",
+   "file": "whoosh-heavy.wav",
+   "files": [
+    "whoosh-heavy.wav"
+   ],
+   "sound": "whoosh/heavy",
+   "dur_s": 0.839,
+   "lufs_max": -19.4,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 1,
+    "of": 1,
+    "recording": "recording 1 of 1"
+   }
+  },
+  {
+   "name": "swoosh-in",
+   "file": "swoosh-in.wav",
+   "files": [
+    "swoosh-in.wav"
+   ],
+   "sound": "swoosh/in",
+   "dur_s": 0.328,
+   "lufs_max": -19.4,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 4,
+    "of": 4,
+    "recording": "recording 4 of 4"
+   }
+  },
+  {
+   "name": "swoosh-out",
+   "file": "swoosh-out.wav",
+   "files": [
+    "swoosh-out.wav"
+   ],
+   "sound": "swoosh/out",
+   "dur_s": 0.655,
+   "lufs_max": -18.8,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 4,
+    "of": 4,
+    "recording": "recording 4 of 4"
+   }
+  },
+  {
+   "name": "swipe",
+   "file": "swipe.wav",
+   "files": [
+    "swipe.wav"
+   ],
+   "sound": "swipe/hand",
+   "dur_s": 0.492,
+   "lufs_max": -21.1,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 1,
+    "of": 1,
+    "recording": "recording 1 of 1"
+   }
+  },
+  {
+   "name": "slide-panel",
+   "file": "slide-panel.wav",
+   "files": [
+    "slide-panel.wav"
+   ],
+   "sound": "slide/panel",
+   "dur_s": 0.559,
+   "lufs_max": -20.5,
+   "loop": false,
+   "ok": true
+  },
+  {
+   "name": "slide-paper",
+   "file": "slide-paper.wav",
+   "files": [
+    "slide-paper.wav"
+   ],
+   "sound": "slide/paper",
+   "dur_s": 0.315,
+   "lufs_max": -16.6,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 1,
+    "of": 1,
+    "recording": "recording 1 of 1"
+   }
+  },
+  {
+   "name": "pop-soft",
+   "file": "pop-soft.wav",
+   "files": [
+    "pop-soft.wav"
+   ],
+   "sound": "pop/soft",
+   "dur_s": 0.262,
+   "lufs_max": -21.8,
+   "loop": false,
+   "ok": true
+  },
+  {
+   "name": "pop-bubble",
+   "file": "pop-bubble.wav",
+   "files": [
+    "pop-bubble.wav"
+   ],
+   "sound": "pop/bubble",
+   "dur_s": 0.313,
+   "lufs_max": -21.2,
+   "loop": false,
+   "ok": true
+  },
+  {
+   "name": "pop-pluck",
+   "file": "pop-pluck.wav",
+   "files": [
+    "pop-pluck.wav"
+   ],
+   "sound": "pop/pluck",
+   "dur_s": 0.284,
+   "lufs_max": -20.9,
+   "loop": false,
+   "ok": true,
+   "pitch": "A5"
+  },
+  {
+   "name": "pop-mouth",
+   "file": "pop-mouth.wav",
+   "files": [
+    "pop-mouth.wav"
+   ],
+   "sound": "pop/mouth",
+   "dur_s": 0.637,
+   "lufs_max": -21.5,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 1,
+    "of": 3,
+    "recording": "recording 1 of 3"
+   }
+  },
+  {
+   "name": "click-soft",
+   "file": "click-soft.wav",
+   "files": [
+    "click-soft.wav"
+   ],
+   "sound": "click/soft",
+   "dur_s": 0.094,
+   "lufs_max": -18.8,
+   "loop": false,
+   "ok": true
+  },
+  {
+   "name": "click-snap",
+   "file": "click-snap.wav",
+   "files": [
+    "click-snap.wav"
+   ],
+   "sound": "click/snap",
+   "dur_s": 0.062,
+   "lufs_max": -19.3,
+   "loop": false,
+   "ok": true
+  },
+  {
+   "name": "click-mouse",
+   "file": "click-mouse.wav",
+   "files": [
+    "click-mouse.wav"
+   ],
+   "sound": "click/mouse",
+   "dur_s": 0.381,
+   "lufs_max": -18.8,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 2,
+    "of": 2,
+    "recording": "recording 2 of 2"
+   }
+  },
+  {
+   "name": "click-trackpad",
+   "file": "click-trackpad.wav",
+   "files": [
+    "click-trackpad.wav"
+   ],
+   "sound": "click/trackpad",
+   "dur_s": 0.241,
+   "lufs_max": -19.2,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 2,
+    "of": 2,
+    "recording": "recording 2 of 2"
+   }
+  },
+  {
+   "name": "tap-tone",
+   "file": "tap-tone.wav",
+   "files": [
+    "tap-tone.wav"
+   ],
+   "sound": "tap/tone",
+   "dur_s": 0.271,
+   "lufs_max": -18.2,
+   "loop": false,
+   "ok": true,
+   "pitch": "C6"
+  },
+  {
+   "name": "tap-finger",
+   "file": "tap-finger.wav",
+   "files": [
+    "tap-finger.wav"
+   ],
+   "sound": "tap/fingertip",
+   "dur_s": 0.428,
+   "lufs_max": -22.6,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 4,
+    "of": 4,
+    "recording": "recording 4 of 4"
+   }
+  },
+  {
+   "name": "tick-soft",
+   "file": "tick-soft.wav",
+   "files": [
+    "tick-soft.wav"
+   ],
+   "sound": "tick/soft",
+   "dur_s": 0.042,
+   "lufs_max": -19.7,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 4,
+    "of": 4,
+    "recording": "recording 4 of 4"
+   }
+  },
+  {
+   "name": "tick-wood",
+   "file": "tick-wood.wav",
+   "files": [
+    "tick-wood.wav"
+   ],
+   "sound": "tick/wood",
+   "dur_s": 0.148,
+   "lufs_max": -20.8,
+   "loop": false,
+   "ok": true,
+   "pitch": "C6"
+  },
+  {
+   "name": "tick-glass",
+   "file": "tick-glass.wav",
+   "files": [
+    "tick-glass.wav"
+   ],
+   "sound": "tick/glass",
+   "dur_s": 0.665,
+   "lufs_max": -18.0,
+   "loop": false,
+   "ok": true,
+   "pitch": "D6"
+  },
+  {
+   "name": "clock-tick",
+   "file": "clock-tick.wav",
+   "files": [
+    "clock-tick.wav"
+   ],
+   "sound": "clock/tick",
+   "dur_s": 0.15,
+   "lufs_max": -20.1,
+   "loop": false,
+   "ok": true
+  },
+  {
+   "name": "type-key",
+   "file": "type-key.wav",
+   "files": [
+    "type-key.wav"
+   ],
+   "sound": "keyboard/laptop",
+   "dur_s": 0.472,
+   "lufs_max": -19.9,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 2,
+    "of": 5,
+    "recording": "recording 2 of 5"
+   }
+  },
+  {
+   "name": "type-mech",
+   "file": "type-mech.wav",
+   "files": [
+    "type-mech.wav"
+   ],
+   "sound": "keyboard/mechanical",
+   "dur_s": 0.288,
+   "lufs_max": -19.7,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 1,
+    "of": 2,
+    "recording": "recording 1 of 2"
+   }
+  },
+  {
+   "name": "type-space",
+   "file": "type-space.wav",
+   "files": [
+    "type-space.wav"
+   ],
+   "sound": "keyboard/space",
+   "dur_s": 1.658,
+   "lufs_max": -20.7,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 2,
+    "of": 2,
+    "recording": "recording 2 of 2"
+   }
+  },
+  {
+   "name": "success-rise",
+   "file": "success-rise.wav",
+   "files": [
+    "success-rise.wav"
+   ],
+   "sound": "success/rise",
+   "dur_s": 1.862,
+   "lufs_max": -17.0,
+   "loop": false,
+   "ok": true,
+   "pitch": "G4"
+  },
+  {
+   "name": "success-triad",
+   "file": "success-triad.wav",
+   "files": [
+    "success-triad.wav"
+   ],
+   "sound": "success/triad",
+   "dur_s": 1.727,
+   "lufs_max": -16.2,
+   "loop": false,
+   "ok": true,
+   "pitch": "C5"
+  },
+  {
+   "name": "success-done",
+   "file": "success-done.wav",
+   "files": [
+    "success-done.wav"
+   ],
+   "sound": "success/done",
+   "dur_s": 2.064,
+   "lufs_max": -17.7,
+   "loop": false,
+   "ok": true,
+   "pitch": "A5"
+  },
+  {
+   "name": "level-up",
+   "file": "level-up.wav",
+   "files": [
+    "level-up.wav"
+   ],
+   "sound": "level_up/fanfare",
+   "dur_s": 2.596,
+   "lufs_max": -16.1,
+   "loop": false,
+   "ok": true,
+   "pitch": "G5"
+  },
+  {
+   "name": "error-fall",
+   "file": "error-fall.wav",
+   "files": [
+    "error-fall.wav"
+   ],
+   "sound": "error/fall",
+   "dur_s": 0.519,
+   "lufs_max": -16.5,
+   "loop": false,
+   "ok": true,
+   "pitch": "A3"
+  },
+  {
+   "name": "error-buzz",
+   "file": "error-buzz.wav",
+   "files": [
+    "error-buzz.wav"
+   ],
+   "sound": "ui/error_buzz",
+   "dur_s": 0.461,
+   "lufs_max": -19.0,
+   "loop": false,
+   "ok": true,
+   "pitch": "D3"
+  },
+  {
+   "name": "buzzer-deny",
+   "file": "buzzer-deny.wav",
+   "files": [
+    "buzzer-deny.wav"
+   ],
+   "sound": "buzzer/deny",
+   "dur_s": 0.371,
+   "lufs_max": -16.4,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 1,
+    "of": 1,
+    "recording": "recording 1 of 1"
+   }
+  },
+  {
+   "name": "notify-pop",
+   "file": "notify-pop.wav",
+   "files": [
+    "notify-pop.wav"
+   ],
+   "sound": "notify/pop",
+   "dur_s": 0.541,
+   "lufs_max": -18.6,
+   "loop": false,
+   "ok": true
+  },
+  {
+   "name": "notify-lift",
+   "file": "notify-lift.wav",
+   "files": [
+    "notify-lift.wav"
+   ],
+   "sound": "notify/lift",
+   "dur_s": 1.293,
+   "lufs_max": -16.6,
+   "loop": false,
+   "ok": true,
+   "pitch": "G5"
+  },
+  {
+   "name": "notify-bell",
+   "file": "notify-bell.wav",
+   "files": [
+    "notify-bell.wav"
+   ],
+   "sound": "notify/mid_tine",
+   "dur_s": 0.42,
+   "lufs_max": -20.2,
+   "loop": false,
+   "ok": true
+  },
+  {
+   "name": "send",
+   "file": "send.wav",
+   "files": [
+    "send.wav"
+   ],
+   "sound": "send/lift",
+   "dur_s": 2.61,
+   "lufs_max": -16.9,
+   "loop": false,
+   "ok": true,
+   "pitch": "G4"
+  },
+  {
+   "name": "receive",
+   "file": "receive.wav",
+   "files": [
+    "receive.wav"
+   ],
+   "sound": "receive/drop",
+   "dur_s": 2.136,
+   "lufs_max": -16.8,
+   "loop": false,
+   "ok": true,
+   "pitch": "C5"
+  },
+  {
+   "name": "phone-vibrate",
+   "file": "phone-vibrate.wav",
+   "files": [
+    "phone-vibrate.wav"
+   ],
+   "sound": "phone/vibrate",
+   "dur_s": 1.65,
+   "lufs_max": -14.6,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 1,
+    "of": 3,
+    "recording": "recording 1 of 3"
+   }
+  },
+  {
+   "name": "coin",
+   "file": "coin.wav",
+   "files": [
+    "coin.wav"
+   ],
+   "sound": "coin/bright",
+   "dur_s": 0.702,
+   "lufs_max": -14.9,
+   "loop": false,
+   "ok": true,
+   "pitch": "B5"
+  },
+  {
+   "name": "coins",
+   "file": "coins.wav",
+   "files": [
+    "coins.wav"
+   ],
+   "sound": "coins/handful",
+   "dur_s": 0.554,
+   "lufs_max": -15.7,
+   "loop": false,
+   "ok": true
+  },
+  {
+   "name": "cash-register",
+   "file": "cash-register.wav",
+   "files": [
+    "cash-register.wav"
+   ],
+   "sound": "cash_register/open",
+   "dur_s": 1.93,
+   "lufs_max": -14.0,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 1,
+    "of": 2,
+    "recording": "recording 1 of 2"
+   }
+  },
+  {
+   "name": "shutter",
+   "file": "shutter.wav",
+   "files": [
+    "shutter.wav"
+   ],
+   "sound": "success/shutter",
+   "dur_s": 0.359,
+   "lufs_max": -15.0,
+   "loop": false,
+   "ok": true
+  },
+  {
+   "name": "camera-shutter",
+   "file": "camera-shutter.wav",
+   "files": [
+    "camera-shutter.wav"
+   ],
+   "sound": "camera/shutter",
+   "dur_s": 0.491,
+   "lufs_max": -17.4,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 5,
+    "of": 5,
+    "recording": "recording 5 of 5"
+   }
+  },
+  {
+   "name": "page-turn",
+   "file": "page-turn.wav",
+   "files": [
+    "page-turn.wav"
+   ],
+   "sound": "paper/page",
+   "dur_s": 0.515,
+   "lufs_max": -16.1,
+   "loop": false,
+   "ok": true
+  },
+  {
+   "name": "paper-card",
+   "file": "paper-card.wav",
+   "files": [
+    "paper-card.wav"
+   ],
+   "sound": "paper/card",
+   "dur_s": 0.404,
+   "lufs_max": -19.4,
+   "loop": false,
+   "ok": true
+  },
+  {
+   "name": "paper-tear",
+   "file": "paper-tear.wav",
+   "files": [
+    "paper-tear.wav"
+   ],
+   "sound": "paper/tear",
+   "dur_s": 0.609,
+   "lufs_max": -14.2,
+   "loop": false,
+   "ok": true
+  },
+  {
+   "name": "paper-crumple",
+   "file": "paper-crumple.wav",
+   "files": [
+    "paper-crumple.wav"
+   ],
+   "sound": "paper/crumple",
+   "dur_s": 0.955,
+   "lufs_max": -14.4,
+   "loop": false,
+   "ok": true
+  },
+  {
+   "name": "stamp",
+   "file": "stamp.wav",
+   "files": [
+    "stamp.wav"
+   ],
+   "sound": "stamp/press",
+   "dur_s": 0.355,
+   "lufs_max": -22.5,
+   "loop": false,
+   "ok": true
+  },
+  {
+   "name": "sparkle",
+   "file": "sparkle.wav",
+   "files": [
+    "sparkle.wav"
+   ],
+   "sound": "sparkle/burst",
+   "dur_s": 0.905,
+   "lufs_max": -14.0,
+   "loop": false,
+   "ok": true,
+   "pitch": "C7"
+  },
+  {
+   "name": "magic",
+   "file": "magic.wav",
+   "files": [
+    "magic.wav"
+   ],
+   "sound": "magic/cast",
+   "dur_s": 1.757,
+   "lufs_max": -14.0,
+   "loop": false,
+   "ok": true
+  },
+  {
+   "name": "boom-short",
+   "file": "boom-short.wav",
+   "files": [
+    "boom-short.wav"
+   ],
+   "sound": "boom/short",
+   "dur_s": 0.287,
+   "lufs_max": -22.4,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 2,
+    "of": 2,
+    "recording": "recording 2 of 2"
+   }
+  },
+  {
+   "name": "boom-deep",
+   "file": "boom-deep.wav",
+   "files": [
+    "boom-deep.wav"
+   ],
+   "sound": "boom/deep",
+   "dur_s": 0.326,
+   "lufs_max": -22.6,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 2,
+    "of": 2,
+    "recording": "recording 2 of 2"
+   }
+  },
+  {
+   "name": "hit-drop",
+   "file": "hit-drop.wav",
+   "files": [
+    "hit-drop.wav"
+   ],
+   "sound": "hit/drop",
+   "dur_s": 0.234,
+   "lufs_max": -22.0,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 2,
+    "of": 2,
+    "recording": "recording 2 of 2"
+   }
+  },
+  {
+   "name": "impact-punch",
+   "file": "impact-punch.wav",
+   "files": [
+    "impact-punch.wav"
+   ],
+   "sound": "impact/punch",
+   "dur_s": 2.681,
+   "lufs_max": -17.7,
+   "loop": false,
+   "ok": true
+  },
+  {
+   "name": "impact-suck",
+   "file": "impact-suck.wav",
+   "files": [
+    "impact-suck.wav"
+   ],
+   "sound": "impact/suck",
+   "dur_s": 0.914,
+   "lufs_max": -20.9,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 1,
+    "of": 2,
+    "recording": "recording 1 of 2"
+   }
+  },
+  {
+   "name": "riser",
+   "file": "riser.wav",
+   "files": [
+    "riser.wav"
+   ],
+   "sound": "riser/tone",
+   "dur_s": 3.702,
+   "lufs_max": -14.0,
+   "loop": false,
+   "ok": true,
+   "pitch": "C4"
+  },
+  {
+   "name": "sub-swell",
+   "file": "sub-swell.wav",
+   "files": [
+    "sub-swell.wav"
+   ],
+   "sound": "sub/swell",
+   "dur_s": 2.866,
+   "lufs_max": -18.3,
+   "loop": false,
+   "ok": true,
+   "pitch": "A1"
+  },
+  {
+   "name": "glitch-short",
+   "file": "glitch-short.wav",
+   "files": [
+    "glitch-short.wav"
+   ],
+   "sound": "glitch/short",
+   "dur_s": 0.317,
+   "lufs_max": -19.9,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 1,
+    "of": 1,
+    "recording": "recording 1 of 1"
+   }
+  },
+  {
+   "name": "glitch-data",
+   "file": "glitch-data.wav",
+   "files": [
+    "glitch-data.wav"
+   ],
+   "sound": "glitch/data",
+   "dur_s": 0.49,
+   "lufs_max": -14.0,
+   "loop": false,
+   "ok": true
+  },
+  {
+   "name": "record-scratch",
+   "file": "record-scratch.wav",
+   "files": [
+    "record-scratch.wav"
+   ],
+   "sound": "record/scratch",
+   "dur_s": 0.602,
+   "lufs_max": -15.9,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 1,
+    "of": 2,
+    "recording": "recording 1 of 2"
+   }
+  },
+  {
+   "name": "countdown-beep",
+   "file": "countdown-beep.wav",
+   "files": [
+    "countdown-beep.wav"
+   ],
+   "sound": "countdown/beep",
+   "dur_s": 0.402,
+   "lufs_max": -17.5,
+   "loop": false,
+   "ok": true,
+   "pitch": "A5"
+  },
+  {
+   "name": "countdown-go",
+   "file": "countdown-go.wav",
+   "files": [
+    "countdown-go.wav"
+   ],
+   "sound": "countdown/go",
+   "dur_s": 0.8,
+   "lufs_max": -14.0,
+   "loop": false,
+   "ok": true,
+   "pitch": "E6"
+  },
+  {
+   "name": "heartbeat",
+   "file": "heartbeat.wav",
+   "files": [
+    "heartbeat.wav"
+   ],
+   "sound": "heartbeat/pulse",
+   "dur_s": 1.0,
+   "lufs_max": -19.0,
+   "loop": true,
+   "ok": true
+  },
+  {
+   "name": "logo-sting",
+   "file": "logo-sting.wav",
+   "files": [
+    "logo-sting.wav"
+   ],
+   "sound": "logo_sting/soft_bloom",
+   "dur_s": 1.685,
+   "lufs_max": -14.2,
+   "loop": false,
+   "ok": true
+  },
+  {
+   "name": "logo-spark",
+   "file": "logo-spark.wav",
+   "files": [
+    "logo-spark.wav"
+   ],
+   "sound": "logo_sting/spark",
+   "dur_s": 1.757,
+   "lufs_max": -15.4,
+   "loop": false,
+   "ok": true
+  },
+  {
+   "name": "applause",
+   "file": "applause.wav",
+   "files": [
+    "applause.wav"
+   ],
+   "sound": "applause/audience",
+   "dur_s": 2.675,
+   "lufs_max": -14.8,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 3,
+    "of": 3,
+    "recording": "recording 3 of 3"
+   }
+  }
+ ]
+}

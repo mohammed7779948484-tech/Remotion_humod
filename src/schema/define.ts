@@ -7,3 +7,4 @@ export * from './template';
 export * from './ui';
 export * from './cues';
 export * from './text';
+export * from './component';

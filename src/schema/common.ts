@@ -1,5 +1,6 @@
 import {z} from 'zod';
 import {CAMERA_MOVES, KINETIC_STYLES} from '../brand/motion';
+import {LayersSchema} from './layers';
 import {bareWord, splitWords} from './text';
 
 /**
@@ -7,17 +8,17 @@ import {bareWord, splitWords} from './text';
  * video (browser) both import this.
  */
 
-export const TRANSITIONS = ['auto', 'cut', 'none', 'fade', 'slide', 'wipe', 'push', 'zoom', 'whip', 'match', 'flash'] as const;
+export const TRANSITIONS = ['auto', 'cut', 'none', 'fade', 'slide', 'wipe', 'push', 'zoom', 'whip', 'match', 'flash', 'iris'] as const;
 export const TransitionSchema = z
 	.enum(TRANSITIONS)
 	.default('auto')
-	.describe('How this scene enters: auto (match cut between same-template scenes, push otherwise), cut/none (hard cut), fade, slide, wipe, push, zoom (zoom-through), whip (fast blur), match (match cut: layout stays, content swaps), flash (light flash)');
+	.describe('How this scene enters: auto (match cut between same-template scenes, push otherwise), cut/none (hard cut), fade, slide, wipe, push, zoom (zoom-through), whip (fast blur), match (match cut: layout stays, content swaps), flash (light flash), iris (circle opens from the focus spot)');
 
 export const KineticStyleSchema = z
 	.enum(KINETIC_STYLES)
 	.describe('Kinetic typography: rise (words rise in), pop (bouncy scale), slam (big → in place, punchy), mask (words slide up from a mask), blur (focus in), marker (teal marker sweeps the accent word), typewriter (word by word, caret), split (words come from both sides)');
 
-export const CameraSchema = z.enum(['auto', ...CAMERA_MOVES]).default('auto').describe('Scene camera: auto (template default), still, push (slow push-in), pull, drift, rise, shake-in (impact)');
+export const CameraSchema = z.enum(['auto', ...CAMERA_MOVES]).default('auto').describe('Scene camera: auto (template default), still, push (slow push-in), pull, drift, rise, shake-in (impact), director (auto push-ins on each layer as it appears)');
 
 /** Hamoudi's six expressions, using the 3D source's ids. Arabic meaning in the comment. */
 export const ExpressionSchema = z
@@ -107,4 +108,6 @@ export const sceneBase = {
 	camera: CameraSchema,
 	/** Auto sound effects for this scene (whoosh on transition, taps, pops, ding). */
 	sfx: z.boolean().default(true),
+	/** Layer 2: library components placed on this scene, timed on its words (agent/07-component-library). */
+	layers: LayersSchema,
 };

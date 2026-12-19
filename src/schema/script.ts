@@ -53,7 +53,12 @@ export const ScriptSchema = z
 		/** Music bed (ducked under the voice) and auto sound effects. Philosophy: light music or none. */
 		sound: z
 			.object({
-				music: z.enum(['soft-pad', 'none']).default('soft-pad').describe('soft-pad: generated placeholder bed (replace with a licensed track in public/audio/music/); none: no music'),
+				music: z
+					.enum(['soft-pad', 'calm-tech', 'focus-minimal', 'bright-step', 'playful-spark', 'gentle-story', 'none'])
+					.default('soft-pad')
+					.describe('soft-pad: generated placeholder bed. calm-tech (100 bpm, calm/precise), focus-minimal (97, explainer), bright-step (118, upbeat), playful-spark (125, playful), gentle-story (84, piano story): Huashu Motion library (author dedication, any use; see public/audio/music/CREDITS.md). none: no music'),
+				/** Where in the track the video starts (skip a slow intro). */
+				musicStartSec: z.number().min(0).max(120).default(0),
 				musicVolume: z.number().min(0).max(1).default(0.16),
 				/** Music level while the voice speaks (ducking). */
 				duckTo: z.number().min(0).max(1).default(0.05),

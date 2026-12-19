@@ -5,11 +5,13 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import type {VideoProps} from '../src/schema';
+import {masterAudio} from './audio/master';
 import {run} from './lib/exec';
 import {browserExecutable, CACHE, ensureDir, ENTRY, PUBLIC, ROOT} from './lib/paths';
 
 export const COMPOSITION_ID = 'HamoudiVideo';
-const chromiumOptions = {gl: 'angle' as const};
+/** ANGLE by default (GPU); REMOTION_GL=swangle for machines without a GPU (software WebGL). */
+const chromiumOptions = {gl: (process.env.REMOTION_GL as 'angle' | 'swangle' | 'swiftshader' | 'egl' | undefined) ?? ('angle' as const)};
 const logLevel = (process.env.REMOTION_LOG as 'error' | 'warn' | 'info' | 'verbose' | undefined) ?? 'error';
 
 export const makeBundle = (log: (s: string) => void) =>
@@ -165,11 +167,15 @@ export const renderVideo = async (opts: {serveUrl: string; inputProps: VideoProp
 	} finally {
 		await audioBrowser.close({silent: true});
 	}
+	// master the mix: −14 LUFS integrated, peaks under −1 dBFS (pipeline/audio/master.ts, from Huashu Motion)
+	const mastered = path.join(work, 'audio.master.aac');
+	const m = masterAudio(audio, mastered);
+	opts.log(`  audio master: ${m.before.toFixed(1)} → ${m.after.toFixed(1)} LUFS (${m.gainDb >= 0 ? '+' : ''}${m.gainDb.toFixed(1)} dB, limiter −1 dBFS)`);
 	const list = path.join(work, 'chunks.txt');
 	fs.writeFileSync(list, chunks.map((c) => `file '${fileOf(c.key)}'`).join('\n'));
 	const video = path.join(work, 'video.mp4');
 	run('ffmpeg', ['-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', list, '-c', 'copy', video]);
-	run('ffmpeg', ['-v', 'error', '-y', '-i', video, '-i', audio, '-map', '0:v:0', '-map', '1:a:0', '-c', 'copy', '-shortest', '-movflags', '+faststart', opts.output]);
+	run('ffmpeg', ['-v', 'error', '-y', '-i', video, '-i', mastered, '-map', '0:v:0', '-map', '1:a:0', '-c', 'copy', '-shortest', '-movflags', '+faststart', opts.output]);
 	fs.rmSync(work, {recursive: true, force: true});
 	const seconds = Math.round((Date.now() - t0) / 1000);
 	opts.log(`  ${mode}: ${todo.length} chunk(s) rendered, ${reused} from cache, ${seconds} s total (${workers} browsers × ${concurrency} tabs${scale !== 1 ? `, scale ${scale}` : ''})`);

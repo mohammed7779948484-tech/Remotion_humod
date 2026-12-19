@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import {templateMeta, type Script} from '../../src/schema';
+import {anchorCtxFor, componentMeta, layerWindow, templateMeta, type Script} from '../../src/schema';
 import type {VideoProps} from '../../src/schema';
 import {MOTION, VIDEO} from '../../src/brand/tokens';
 import {revealFramesPure} from '../lib/text';
@@ -54,6 +54,19 @@ export const staticQa = (script: Script, timeline: VideoProps['timeline']): Issu
 		for (const a of assets) if (!assetExists(a)) issues.push({severity: 'error', where, message: `missing asset public/${a}`});
 		if (s.template === 'walkthrough' && s.props.tap && s.props.tap.target >= s.props.ui.length) issues.push({severity: 'error', where, message: `tap.target ${s.props.tap.target} but the screen has ${s.props.ui.length} blocks`});
 		if (t.voice && t.voice.durationSec > 0 && !fs.existsSync(path.join(PUBLIC, t.voice.src))) issues.push({severity: 'error', where, message: `missing audio public/${t.voice.src}`});
+		// layer 2: every layer's anchor word must be in the voice-over, its window inside the scene, its assets present
+		const ctx = anchorCtxFor(script, i, timeline);
+		(s.layers ?? []).forEach((layer, j) => {
+			const lw = `${where} layers[${j}] ${layer.use}`;
+			if (!componentMeta(layer.use)) return void issues.push({severity: 'error', where: lw, message: `unknown component «${layer.use}» (npx hamoudi list-components)`});
+			const w = layerWindow(layer, ctx);
+			for (const u of w.unresolved) issues.push({severity: 'error', where: lw, message: `anchor «${u}» is not a word of the voice-over «${s.voiceover}»`});
+			if (w.durationInFrames < 8) issues.push({severity: 'warning', where: lw, message: `only ${w.durationInFrames} frames on screen (anchor too close to the scene end)`});
+			const p = layer.props as Record<string, unknown>;
+			for (const k of ['before', 'after', 'image', 'src']) if (typeof p[k] === 'string' && !assetExists(p[k] as string)) issues.push({severity: 'error', where: lw, message: `missing asset public/${p[k] as string}`});
+		});
+		const big = (s.layers ?? []).filter((l) => ['camera-punch', 'impact-burst'].includes(l.use)).length;
+		if (big > 2) issues.push({severity: 'warning', where, message: `${big} crash zooms / impact bursts in one scene; the recipe says once or twice per VIDEO`});
 	});
 	if (script.meta.kind === 'mission') {
 		const outro = script.scenes.find((s) => s.template === 'outro');

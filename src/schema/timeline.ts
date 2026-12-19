@@ -1,6 +1,7 @@
 import {z} from 'zod';
 import {MOTION, VIDEO} from '../brand/tokens';
-import {resolveTransition, TRANSITION_FRAMES, TRANSITION_SFX, type SfxId, type TransitionKind} from './cues';
+import {resolveTransition, SFX_IDS, TRANSITION_FRAMES, TRANSITION_SFX, type SfxId, type TransitionKind} from './cues';
+import {componentMeta, layerWindow, type AnchorCtx} from './layers';
 import {ScriptSchema, templateMeta, type Script} from './script';
 
 /**
@@ -118,24 +119,72 @@ export const buildSoundCues = (script: Script, timeline: VideoProps['timeline'])
 			const frame = t.from + Math.round(c.at * timeline.fps);
 			if (frame < t.from + t.durationInFrames) out.push({frame, sfx: c.sfx, volume: c.volume ?? 1});
 		}
+		// layer 2: each library component brings its own sounds, timed from where its layer starts
+		const ctx = anchorCtxFor(script, i, timeline);
+		for (const layer of scene.layers ?? []) {
+			if (layer.sfx === false) continue;
+			const w = layerWindow(layer, ctx);
+			if (typeof layer.sfx === 'string') {
+				if ((SFX_IDS as readonly string[]).includes(layer.sfx)) out.push({frame: t.from + w.from, sfx: layer.sfx as SfxId, volume: 1});
+				continue;
+			}
+			const cm = componentMeta(layer.use);
+			for (const c of cm?.sfx?.(layer.props as never) ?? []) {
+				const frame = t.from + w.from + Math.round(c.at * timeline.fps);
+				if (frame < t.from + t.durationInFrames) out.push({frame, sfx: c.sfx, volume: c.volume ?? 1});
+			}
+		}
 	});
 	return out.sort((a, b) => a.frame - b.frame);
 };
 
-/** Music gain per frame: musicVolume, ducked to duckTo while any voice plays (6-frame ramps). */
+/**
+ * Music gain per frame: musicVolume, ducked to duckTo while a WORD is spoken.
+ * Ported from Huashu Motion's duck() (cli/lib/sound.js, MIT): word spans with gaps under 0.3 s bridged,
+ * the duck starts 60 ms before a word and holds 120 ms after it, 60 ms attack and 350 ms release.
+ * Without word timings it falls back to the whole voice span.
+ */
 export const buildMusicGain = (script: Script, timeline: VideoProps['timeline']): number[] => {
 	const {musicVolume, duckTo} = script.sound;
-	const speaking = new Uint8Array(timeline.totalFrames);
+	const fps = timeline.fps;
+	const target = new Float32Array(timeline.totalFrames).fill(musicVolume);
 	timeline.scenes.forEach((t) => {
 		if (!t.voice) return;
-		const a = t.from + t.voiceStartFrame;
-		const b = Math.min(timeline.totalFrames, a + Math.ceil(t.voice.durationSec * timeline.fps));
-		for (let f = Math.max(0, a); f < b; f++) speaking[f] = 1;
+		const base = (t.from + t.voiceStartFrame) / fps;
+		const spans: [number, number][] = [];
+		const words = t.voice.words.length ? t.voice.words : [{text: '', startMs: 0, endMs: t.voice.durationSec * 1000}];
+		for (const w of words) {
+			const a = base + w.startMs / 1000;
+			const b = base + w.endMs / 1000;
+			const last = spans[spans.length - 1];
+			if (last && a - last[1] < 0.3) last[1] = Math.max(last[1], b);
+			else spans.push([a, b]);
+		}
+		for (const [a, b] of spans) for (let f = Math.max(0, Math.floor((a - 0.06) * fps)); f < Math.min(timeline.totalFrames, Math.ceil((b + 0.12) * fps)); f++) target[f] = duckTo;
 	});
-	const ramp = 6;
-	return Array.from({length: timeline.totalFrames}, (_, f) => {
-		let near = 0;
-		for (let d = -ramp; d <= ramp; d++) if (speaking[f + d]) near = Math.max(near, 1 - Math.abs(d) / (ramp + 1));
-		return Number((musicVolume + (duckTo - musicVolume) * near).toFixed(4));
+	const att = Math.exp(-1 / (0.06 * fps));
+	const rel = Math.exp(-1 / (0.35 * fps));
+	let g = target[0] ?? musicVolume;
+	// fade the bed out over the last 1.5 s and in over the first 0.3 s (no hard music stop on the end card)
+	const fadeOut = Math.round(1.5 * fps);
+	const fadeIn = Math.round(0.3 * fps);
+	return Array.from(target, (x, f) => {
+		g = x + (g - x) * (x < g ? att : rel);
+		const edge = Math.min(1, (f + 1) / fadeIn, (timeline.totalFrames - f) / fadeOut);
+		return Number((g * Math.max(0, edge)).toFixed(4));
 	});
+};
+
+/** Everything a layer anchor needs for scene `i` (real word timings when the voice exists, else an estimate). */
+export const anchorCtxFor = (script: Script, i: number, timeline: VideoProps['timeline']): AnchorCtx => {
+	const scene = script.scenes[i];
+	const t = timeline.scenes[i];
+	return {
+		fps: timeline.fps,
+		durationInFrames: t.durationInFrames,
+		voiceStartFrame: t.voiceStartFrame,
+		voiceover: scene.voiceover,
+		words: t.voice?.words ?? null,
+		rate: scene.voiceRate ?? script.voice.rate,
+	};
 };

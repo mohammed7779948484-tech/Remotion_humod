@@ -1,12 +1,13 @@
 #!/usr/bin/env -S npx tsx
 /**
  * `npx hamoudi <command>`: the motion agent's tool belt (same tools as the MCP server).
- *   list-templates · describe-template <id> · new-episode <NNNN-slug> · new-shot <x-name>
+ *   list-templates · describe-template <id> · list-components · describe-component <id> · list-sounds
+ *   new-episode <NNNN-slug> · new-shot <x-name>
  *   validate <script> · preview-scene <script> <sceneId> [--clip] · qa <script>
  *   draft <script> · final <script> · report <episode>
  */
 import {Command} from 'commander';
-import {describeTemplate, listTemplates, newEpisode, newShot, previewScene, render, report, validate} from './tools';
+import {describeComponent, describeTemplate, listComponents, listSounds, listTemplates, newEpisode, newShot, previewScene, render, report, validate} from './tools';
 
 const out = (x: unknown) => console.log(typeof x === 'string' ? x : JSON.stringify(x, null, 2));
 const program = new Command('hamoudi').description('Hamoudi video system: tools for the motion agent').showHelpAfterError();
@@ -21,6 +22,17 @@ program
 		for (const x of t) console.log(`${x.id.padEnd(16)} ${x.kind === 'custom' ? '[custom] ' : ''}${x.title}${x.looks.length ? `  looks: ${x.looks.join(' | ')}` : ''}\n${' '.repeat(17)}${x.summary}\n`);
 	});
 program.command('describe-template <id>').description('props (JSON Schema), looks, timing limits, example and still of one template').action((id: string) => out(describeTemplate(id)));
+program
+	.command('list-components')
+	.description('layer 2: every library component (text, ui, data, fx, camera, media, overlay) to place on a scene, anchored to a word')
+	.option('--json', 'JSON output')
+	.action((o: {json?: boolean}) => {
+		const c = listComponents();
+		if (o.json) return out(c);
+		for (const x of c) console.log(`${x.id.padEnd(20)} [${x.category}${x.license === 'AGPL-3.0' ? ' · AGPL' : ''}] ${x.title}\n${' '.repeat(21)}${x.summary}\n`);
+	});
+program.command('describe-component <id>').description('props (JSON Schema), anchors, default length, sounds and source/licence of one library component').action((id: string) => out(describeComponent(id)));
+program.command('list-sounds').description('every sound id (the original seven + the Earshot/Mixkit kit)').action(() => out(listSounds().join('\n')));
 program
 	.command('new-episode <slug>')
 	.description('create episodes/<slug>/script.ts from the template (slug: NNNN-short-name)')

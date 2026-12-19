@@ -42,3 +42,10 @@
 | Chunk cache / draft | Remotion `renderMedia({frameRange, muted})`, audio-only `codec: 'aac'` | used + ffmpeg concat | Remotion¹ / ffmpeg | keying + joining is new code |
 
 ¹ Remotion is free for individuals and companies of up to 3 people; larger companies need a company licence (automated rendering = "Automators" tier). https://www.remotion.dev/license
+
+| **v3 additions (الكنوز, 2026-12-19)** | full list and licences in [THIRD_PARTY.md](../../THIRD_PARTY.md) | | | |
+| Component library (layer 2) | video-shotcraft (124 Remotion recipe cards), OpenMontage (28 composer components), Huashu Motion/Art Motion, Explainroo, Earshot, Claude Animated Shorts, Text to Lottie, LottieFiles motion skill; desktop tools (Synfig, Friction, Natron, OpenToonz, Pencil2D) and their MCPs rejected: not Remotion | 13 components from Shotcraft recipes/demos, 4 OpenMontage components wrapped (AGPL, isolated in `src/library/agpl/`), 3 own primitives as layers | Apache-2.0 / AGPL-3.0 / own | new layer contract (`schema/component.ts`, `schema/layers.ts`, `engine/Layers.tsx`): Remotion has no word-anchored layer system |
+| Camera focus + director | Huashu Art Motion camera maths, Explainroo director | ported to `brand/camera.ts`, `engine/director.ts` | MIT | adapted to CSS translate+scale and 9:16 |
+| Audio | Huashu Motion mixer (duck, loudness, limiter), Earshot (922 sound designs), Mixkit via Shotcraft | word-level ducking, `pipeline/audio/master.ts`, 73-sound kit | MIT / output free / Mixkit | Remotion still mixes in the browser; the master runs once on the rendered mix |
+| Music | Huashu Motion library | 5 beds | author dedication | — |
+| Lottie | `@remotion/lottie`, Text to Lottie skill | `lottie` layer + skill in agent/08 | Remotion¹ / MIT | — |

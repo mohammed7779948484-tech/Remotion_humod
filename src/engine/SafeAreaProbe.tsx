@@ -2,7 +2,7 @@ import {useEffect} from 'react';
 import {useCurrentFrame, useDelayRender} from 'remotion';
 import {SAFE, VIDEO} from '../brand';
 
-export type QaIssue = {kind: 'text-outside-safe' | 'text-in-bottom-ui' | 'text-overlaps-box' | 'text-under-icon-rail' | 'hamoudi-too-low' | 'hamoudi-too-big' | 'font-not-loaded'; detail: string; severity: 'error' | 'warning'};
+export type QaIssue = {kind: 'text-outside-safe' | 'text-in-bottom-ui' | 'text-overlaps-box' | 'text-under-icon-rail' | 'hamoudi-too-low' | 'hamoudi-too-big' | 'font-not-loaded' | 'text-too-small'; detail: string; severity: 'error' | 'warning'};
 export type QaReport = {sceneId: string; frame: number; issues: QaIssue[]; textBoxes: number; fontOk: boolean};
 
 export const QA_LOG_PREFIX = '[HAMOUDI_QA]';
@@ -48,6 +48,20 @@ export const SafeAreaProbe: React.FC<{sceneId: string; checkAtFrame: number; con
 					const gx1 = g.right / scale, gy0 = g.top / scale, gy1 = g.bottom / scale;
 					if (g.width > 0 && gx1 > SAFE.rightRail.left + tol && gy1 > SAFE.rightRail.top && gy0 < SAFE.rightRail.bottom) {
 						issues.push({kind: 'text-under-icon-rail', detail: `${name} text reaches x ${Math.round(gx1)} at y ${Math.round(gy0)}–${Math.round(gy1)} (Reels/TikTok icons at x ≥ ${SAFE.rightRail.left})`, severity: 'warning'});
+					}
+					// readability on a phone (Explainroo engine/readability.js playbackTextIssue, MIT): the size the viewer
+					// gets after the platform shrinks 1080 px to a ~412 px wide phone, transforms included
+					// the smallest glyphs that actually carry text inside this box
+					let fs = Infinity;
+					for (const node of [el, ...Array.from(el.querySelectorAll<HTMLElement>('*'))]) {
+						const own = Array.from(node.childNodes).some((c) => c.nodeType === 3 && (c.textContent ?? '').trim().length > 0);
+						if (!own || Number(getComputedStyle(node).opacity) < 0.05) continue;
+						fs = Math.min(fs, parseFloat(getComputedStyle(node).fontSize) || Infinity);
+					}
+					const tScale = el.offsetWidth > 0 ? r.width / scale / el.offsetWidth : 1;
+					const onPhone = fs * tScale * (412 / VIDEO.width);
+					if (Number.isFinite(fs) && onPhone < 10.5 && op > 0.95) {
+						issues.push({kind: 'text-too-small', detail: `${name}: smallest text is ${onPhone.toFixed(1)} px on a 412 px wide phone (${Math.round(fs * tScale)} px in the frame); aim for at least 10.5 px (≈ 28 px in the frame)`, severity: 'warning'});
 					}
 					// text must not overflow its own box (clipped words)
 					if (el.scrollWidth > el.clientWidth + 4 && getComputedStyle(el).overflow !== 'visible') {

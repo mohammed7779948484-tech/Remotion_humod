@@ -28,7 +28,7 @@ export const postQa = (mp4: string, expectedFrames: number, scale = 1): {issues:
 		if (m) {
 			lufs = `${m[1]} LUFS`;
 			const I = Number(m[1]);
-			if (I < -22 || I > -10) issues.push({severity: 'warning', where: 'mp4', message: `integrated loudness ${I} LUFS (target about -16 to -14)`});
+			if (I < -16 || I > -12) issues.push({severity: 'warning', where: 'mp4', message: `integrated loudness ${I} LUFS (the master targets -14)`});
 		}
 	}
 	return {issues, facts: {duration: `${dur.toFixed(2)} s`, size: `${v?.width}×${v?.height}`, fps: String(fps), video: v?.codec_name ?? '-', audio: a?.codec_name ?? '-', loudness: lufs}};

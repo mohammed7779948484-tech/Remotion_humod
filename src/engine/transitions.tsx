@@ -7,7 +7,7 @@ import {AbsoluteFill} from 'remotion';
 import {EASE, mix} from '../brand';
 import {TRANSITION_FRAMES, type TransitionKind} from '../schema';
 
-type Kind = 'push' | 'zoom' | 'whip' | 'match' | 'flash';
+type Kind = 'push' | 'zoom' | 'whip' | 'match' | 'flash' | 'iris';
 
 /**
  * Custom presentations for @remotion/transitions (docs: transitions/presentations/custom).
@@ -17,6 +17,7 @@ type Kind = 'push' | 'zoom' | 'whip' | 'match' | 'flash';
  *  whip  – fast whip pan with motion blur
  *  match – match cut: no movement, near-instant swap (use between scenes that share a layout)
  *  flash – crossfade through a soft teal-white flash
+ *  iris  – circle match: the new scene opens from a ring around the frame's focus spot (video-shotcraft «circle-match-iris», Apache-2.0: one shared centre for the ring and the clip circle, old page pushes in and darkens, the ring outruns the aperture)
  */
 const MotionPresentation: React.FC<TransitionPresentationComponentProps<{kind: Kind}>> = ({children, presentationDirection, presentationProgress, passedProps}) => {
 	const p = presentationProgress;
@@ -40,6 +41,21 @@ const MotionPresentation: React.FC<TransitionPresentationComponentProps<{kind: K
 		case 'match':
 			style = entering ? {opacity: p, scale: String(mix(p, 1.015, 1))} : {opacity: 1 - p};
 			break;
+		case 'iris': {
+			const cx = 540;
+			const cy = 1920 * 0.44;
+			const e = p * p * (3 - 2 * p);
+			const radius = mix(e, 36, 2300);
+			if (entering) {
+				style = {clipPath: `circle(${radius}px at ${cx}px ${cy}px)`};
+				overlay = (
+					<svg width={1080} height={1920} style={{position: 'absolute', inset: 0, pointerEvents: 'none'}}>
+						<circle cx={cx} cy={cy} r={radius + mix(e, 8, 60)} fill="none" stroke="#2DD4BF" strokeWidth={mix(e, 28, 4)} opacity={1 - e * 0.85} />
+					</svg>
+				);
+			} else style = {scale: String(mix(p, 1, 1.22)), filter: `brightness(${mix(p, 1, 0.55)})`, transformOrigin: `${cx}px ${cy}px`};
+			break;
+		}
 		case 'flash':
 			style = {opacity: entering ? p : 1 - p};
 			if (entering) overlay = <AbsoluteFill style={{background: 'radial-gradient(70% 50% at 50% 45%, rgba(230,255,250,0.9), rgba(45,212,191,0.35) 60%, rgba(45,212,191,0) 100%)', opacity: Math.sin(p * Math.PI) * 0.55, mixBlendMode: 'screen'}} />;
@@ -69,6 +85,7 @@ export const presentationFor = (t: TransitionKind): TransitionPresentation<any> 
 		case 'whip':
 		case 'match':
 		case 'flash':
+		case 'iris':
 			return motion(t);
 		default:
 			return fade();

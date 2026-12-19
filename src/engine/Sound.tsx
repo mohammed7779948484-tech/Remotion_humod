@@ -1,9 +1,9 @@
 import {Audio} from '@remotion/media';
 import React, {useMemo} from 'react';
 import {Sequence, staticFile} from 'remotion';
-import {buildMusicGain, buildSoundCues, type VideoProps} from '../schema';
+import {buildMusicGain, buildSoundCues, sfxFile, type VideoProps} from '../schema';
 
-const SFX_FILE = (id: string) => staticFile(`audio/sfx/${id}.wav`);
+const SFX_FILE = (id: Parameters<typeof sfxFile>[0]) => staticFile(sfxFile(id));
 
 /**
  * The sound layer of the whole video:
@@ -18,11 +18,11 @@ export const Sound: React.FC<Pick<VideoProps, 'script' | 'timeline'>> = ({script
 		<>
 			{script.sound.music !== 'none' ? (
 				<Sequence name="Music" layout="none">
-					<Audio src={staticFile(`audio/music/${script.sound.music}.mp3`)} volume={(f) => gain[Math.min(gain.length - 1, Math.max(0, f))] ?? 0} />
+					<Audio src={staticFile(`audio/music/${script.sound.music}.mp3`)} trimBefore={Math.round(script.sound.musicStartSec * 30)} volume={(f) => gain[Math.min(gain.length - 1, Math.max(0, f))] ?? 0} />
 				</Sequence>
 			) : null}
 			{cues.map((c, i) => (
-				<Sequence key={`${c.frame}-${c.sfx}-${i}`} from={c.frame} durationInFrames={45} name={`SFX ${c.sfx}`} layout="none">
+				<Sequence key={`${c.frame}-${c.sfx}-${i}`} from={c.frame} durationInFrames={120} name={`SFX ${c.sfx}`} layout="none">
 					<Audio src={SFX_FILE(c.sfx)} volume={script.sound.sfxVolume * c.volume} />
 				</Sequence>
 			))}
