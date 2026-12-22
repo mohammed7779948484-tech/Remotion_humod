@@ -1,7 +1,9 @@
 import {z} from 'zod';
 import {MOTION, VIDEO} from '../brand/tokens';
 import {resolveTransition, SFX_IDS, TRANSITION_FRAMES, TRANSITION_SFX, type SfxId, type TransitionKind} from './cues';
-import {componentMeta, layerWindow, type AnchorCtx} from './layers';
+import {CATEGORY_SFX} from './component';
+import {componentMeta, resolveLayers, type AnchorCtx} from './layers';
+import {MUSIC_BEATS} from '../templates/_registry/music-beats';
 import {ScriptSchema, templateMeta, type Script} from './script';
 
 /**
@@ -9,7 +11,7 @@ import {ScriptSchema, templateMeta, type Script} from './script';
  * HamoudiVideo composition. The pipeline builds it from real audio; Studio builds an estimate
  * (no audio) so any script previews instantly.
  */
-export const WordTimingSchema = z.object({text: z.string(), startMs: z.number(), endMs: z.number()});
+export const WordTimingSchema = z.object({text: z.string(), startMs: z.number(), endMs: z.number(), heard: z.number().min(0).max(1).optional().describe('Share of the word Whisper heard as written (voice QA)')});
 export type WordTiming = z.infer<typeof WordTimingSchema>;
 
 export const SceneVoiceSchema = z.object({
@@ -96,7 +98,52 @@ export const buildTimeline = (script: Script, voices: Record<string, SceneVoice 
 		cursor = from + durationInFrames;
 		return {id: scene.id, from, durationInFrames, transitionInFrames, transition, voiceStartFrame: hasText ? Math.round(padBefore * fps) : 0, voice};
 	});
-	return {fps, totalFrames: Math.max(1, cursor), scenes, estimated};
+	const synced = snapCutsToBeats(script, scenes, fps);
+	const last = synced[synced.length - 1];
+	return {fps, totalFrames: Math.max(1, last ? last.from + last.durationInFrames : cursor), scenes: synced, estimated};
+};
+
+/** Longest hold (s) added to a scene so the next cut lands on a beat: about half a beat at 85 bpm. */
+export const BEAT_SNAP_MAX = 0.35;
+
+/** The music bed's beat map, when it has a clear pulse and beat sync is on. */
+export const beatMapFor = (script: Script) => {
+	if (!script.sound.beatSync || script.sound.music === 'none') return null;
+	const m = MUSIC_BEATS[script.sound.music];
+	return m && m.confidence >= 0.3 && m.beats.length > 8 ? m : null;
+};
+
+/**
+ * Cut and downbeat as one frame (Huashu Motion's rule, cli/lib/track.js cutAlignment, MIT): the visible cut of
+ * every scene change (the middle of its transition) moves to the next beat of the music, by holding the scene
+ * before it a little longer. Never shorter, never past BEAT_SNAP_MAX, never on a fixed-length scene or past the
+ * hook's 1.5 s cap. Downbeats win when one is as close as a beat.
+ */
+export const snapCutsToBeats = (script: Script, scenes: TimedScene[], fps: number): TimedScene[] => {
+	const map = beatMapFor(script);
+	if (!map) return scenes;
+	const start = script.sound.musicStartSec;
+	const out = scenes.map((s) => ({...s}));
+	const maxShift = Math.round(BEAT_SNAP_MAX * fps);
+	for (let i = 0; i + 1 < out.length; i++) {
+		const cur = out[i];
+		const sc = script.scenes[i];
+		if (sc.durationSec !== undefined) continue;
+		const next = out[i + 1];
+		const cutSec = (next.from + next.transitionInFrames / 2) / fps + start;
+		const nextBeat = (list: readonly number[]) => list.find((b) => b >= cutSec - 1e-6);
+		const b = nextBeat(map.beats);
+		const d = nextBeat(map.downbeats);
+		const target = d !== undefined && (d - cutSec) * fps <= maxShift ? d : b;
+		if (target === undefined) continue;
+		let shift = Math.round((target - cutSec) * fps);
+		if (shift <= 0 || shift > maxShift) continue;
+		if (sc.template === 'hook') shift = Math.min(shift, Math.max(0, Math.round(1.5 * fps) - cur.durationInFrames));
+		if (shift <= 0) continue;
+		cur.durationInFrames += shift;
+		for (let j = i + 1; j < out.length; j++) out[j].from += shift;
+	}
+	return out;
 };
 
 /** Parse a raw script and estimate its timeline (Studio, tests). */
@@ -121,16 +168,17 @@ export const buildSoundCues = (script: Script, timeline: VideoProps['timeline'])
 		}
 		// layer 2: each library component brings its own sounds, timed from where its layer starts
 		const ctx = anchorCtxFor(script, i, timeline);
-		for (const layer of scene.layers ?? []) {
+		for (const {layer, props, from} of resolveLayers(scene.layers ?? [], ctx, scene.hamoudi, scene.template)) {
 			if (layer.sfx === false) continue;
-			const w = layerWindow(layer, ctx);
 			if (typeof layer.sfx === 'string') {
-				if ((SFX_IDS as readonly string[]).includes(layer.sfx)) out.push({frame: t.from + w.from, sfx: layer.sfx as SfxId, volume: 1});
+				if ((SFX_IDS as readonly string[]).includes(layer.sfx)) out.push({frame: t.from + from, sfx: layer.sfx as SfxId, volume: 1});
 				continue;
 			}
 			const cm = componentMeta(layer.use);
-			for (const c of cm?.sfx?.(layer.props as never) ?? []) {
-				const frame = t.from + w.from + Math.round(c.at * timeline.fps);
+			// a component without sounds of its own gets its category's entrance sound
+			const cues = cm?.sfx ? cm.sfx(props as never) : (CATEGORY_SFX[cm?.category ?? 'fx'] ?? []);
+			for (const c of cues) {
+				const frame = t.from + from + Math.round(c.at * timeline.fps);
 				if (frame < t.from + t.durationInFrames) out.push({frame, sfx: c.sfx, volume: c.volume ?? 1});
 			}
 		}
@@ -166,7 +214,14 @@ export const buildMusicGain = (script: Script, timeline: VideoProps['timeline'])
 	const rel = Math.exp(-1 / (0.35 * fps));
 	let g = target[0] ?? musicVolume;
 	// fade the bed out over the last 1.5 s and in over the first 0.3 s (no hard music stop on the end card)
-	const fadeOut = Math.round(1.5 * fps);
+	// the fade starts on a bar line of the music (Huashu Motion's arrange: a track ends on a bar, not mid-phrase)
+	let fadeOut = Math.round(1.5 * fps);
+	const map = beatMapFor(script);
+	if (map && map.downbeats.length) {
+		const endSec = timeline.totalFrames / fps + script.sound.musicStartSec;
+		const bar = [...map.downbeats].reverse().find((t) => t <= endSec - 1.5 && t >= endSec - 3.2);
+		if (bar !== undefined) fadeOut = Math.round((endSec - bar) * fps);
+	}
 	const fadeIn = Math.round(0.3 * fps);
 	return Array.from(target, (x, f) => {
 		g = x + (g - x) * (x < g ? att : rel);

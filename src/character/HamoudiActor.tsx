@@ -21,6 +21,7 @@ import {
 import type {Expression, Pose, SkillId, Stage} from '../hamoudi';
 import {SAFE, VIDEO} from '../brand';
 import {FrameSync} from '../hamoudi/FrameSync';
+import {expressionAt, gesturesAt, livingPose, type HamoudiBeat, type Living} from './motion';
 import {useImageTexture} from './useImageTexture';
 
 export type HamoudiAction = 'idle' | 'enter' | 'abshir' | 'think' | 'oops' | 'celebrate' | 'point' | 'levelUp';
@@ -57,6 +58,10 @@ export type HamoudiActorProps = {
 	/** Explicit left position in px (overrides placement). */
 	left?: number;
 	style?: React.CSSProperties;
+	/** Word-timed gestures and expressions (library hamoudi-gesture / hamoudi-react), frames inside the scene. */
+	beats?: readonly HamoudiBeat[];
+	/** Secondary motion preset (script.hamoudi.living). */
+	living?: Living;
 };
 
 const actionPose = (action: HamoudiAction, f: number, fps: number, expression: Expression, stage: Stage): Partial<Pose> & {swapped?: boolean} => {
@@ -129,6 +134,8 @@ export const HamoudiActor: React.FC<HamoudiActorProps> = ({
 	fast = false,
 	left: leftPx,
 	style,
+	beats = [],
+	living = 'subtle',
 }) => {
 	const frame = useCurrentFrame();
 	const {fps} = useVideoConfig();
@@ -137,13 +144,17 @@ export const HamoudiActor: React.FC<HamoudiActorProps> = ({
 	const boxTop = top ?? SAFE.hamoudiMaxBottom - box;
 	const a = actionPose(action, frame - actionFrame, fps, expression, stage);
 	const shownStage = action === 'levelUp' && !a.swapped ? (Math.max(0, stage - 1) as Stage) : stage;
-	const pose = combinePoses(
-		idle(frame, fps, seed),
-		{exprFrom: expression, exprTo: expression, exprMix: 1},
-		a,
-		look ? lookAt(look[0], look[1]) : {},
-		stage >= 1 && mouthOpen > 0 ? {mouthOpen} : {},
-	);
+	// the body at any frame: idle + scene action + word beats (gestures, expressions); living motion reads it over time
+	const bodyAt = (f: number) =>
+		combinePoses(
+			idle(f, fps, seed),
+			{exprFrom: expression, exprTo: expression, exprMix: 1},
+			f === frame ? a : actionPose(action, f - actionFrame, fps, expression, stage),
+			gesturesAt(beats, f, fps, expression, stage),
+			expressionAt(beats, f, expression),
+			look ? lookAt(look[0], look[1]) : {},
+		);
+	const pose = combinePoses(livingPose(bodyAt, frame, fps, living, seed), stage >= 1 && mouthOpen > 0 ? {mouthOpen} : {});
 	const camZ = size === 'hero' ? 8.6 : 9.6;
 	return (
 		<div

@@ -7,6 +7,10 @@ Licence: GNU Affero General Public License v3.0 (full text in `LICENSE` here).
 Changes made here (AGPL §5a):
 - `ScreenshotScene.tsx`: import path of `resolveAsset` changed from `../lib/resolveAsset` to `./lib/resolveAsset`.
 - `ParticleOverlay.tsx` line 286: an unused `durationInFrames` removed from a destructuring (the TypeScript settings here reject unused variables).
+- `charts/` (BarChart, LineChart, PieChart, KPIGrid and their helpers kpiLayout, format, xTicks) copied from
+  `remotion-composer/src/components/charts/`; `charts/PieChart.tsx` line 156: an unused `totalSweep` removed (same reason).
+- `charts/*.tsx`: a `textScale` prop (default 1, so upstream behaviour is unchanged) multiplies every font size;
+  the 1920×1080 charts are shown at about half size in the 9:16 frame and need about 2× text to stay readable.
 - Nothing else is changed. The Hamoudi wrappers that adapt them to the brand live next door in `src/library/agpl/<id>/`
   and are under the same AGPL-3.0 terms.
 

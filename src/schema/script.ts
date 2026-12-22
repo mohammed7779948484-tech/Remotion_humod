@@ -46,6 +46,8 @@ export const ScriptSchema = z
 				stage: StageSchema.default(1),
 				skills: z.array(SkillIdSchema).max(6).default([]).describe('Lit backpack slots (stage 3+)'),
 				signatureItem: z.enum(['headphones', 'none']).default('headphones'),
+				/** Secondary motion on top of every pose: breathing, follow-through, overshoot and settle (after Stickman MCP's living motion, MIT). */
+				living: z.enum(['none', 'subtle', 'expressive', 'cartoon']).default('subtle').describe('How alive Hamoudi looks between and after his moves: none, subtle (default), expressive, cartoon'),
 			})
 			.prefault({}),
 		/** The small corner counter «Skills 13/100». */
@@ -59,6 +61,8 @@ export const ScriptSchema = z
 					.describe('soft-pad: generated placeholder bed. calm-tech (100 bpm, calm/precise), focus-minimal (97, explainer), bright-step (118, upbeat), playful-spark (125, playful), gentle-story (84, piano story): Huashu Motion library (author dedication, any use; see public/audio/music/CREDITS.md). none: no music'),
 				/** Where in the track the video starts (skip a slow intro). */
 				musicStartSec: z.number().min(0).max(120).default(0),
+				/** Put scene cuts on the music's beats (Huashu Motion's beat map; tracks without a clear pulse are left alone). */
+				beatSync: z.boolean().default(true).describe('Cuts land on a beat of the music bed: each scene is held up to ~0.35 s longer so the next one starts on a beat (never shorter, the voice keeps its time)'),
 				musicVolume: z.number().min(0).max(1).default(0.16),
 				/** Music level while the voice speaks (ducking). */
 				duckTo: z.number().min(0).max(1).default(0.05),

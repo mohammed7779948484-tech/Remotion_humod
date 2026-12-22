@@ -64,6 +64,7 @@
     "hamoudi": "tsx pipeline/cli.ts",
     "mcp": "tsx pipeline/mcp.ts",
     "gen": "tsx pipeline/gen.ts",
+    "beats": "tsx pipeline/audio/beats.ts",
     "predev": "npm run -s gen",
     "prestudio": "npm run -s gen",
     "premake": "npm run -s gen",

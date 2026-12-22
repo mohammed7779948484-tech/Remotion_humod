@@ -11,7 +11,7 @@ import type {SfxCue} from './cues';
  *
  * Folder: src/library/<category>/<id>/{schema.ts, index.tsx}. `npm run gen` registers it.
  */
-export const COMPONENT_CATEGORIES = ['text', 'ui', 'data', 'fx', 'camera', 'media', 'overlay'] as const;
+export const COMPONENT_CATEGORIES = ['text', 'ui', 'data', 'fx', 'camera', 'media', 'overlay', 'hamoudi'] as const;
 export type ComponentCategory = (typeof COMPONENT_CATEGORIES)[number];
 
 /** Where a reused component comes from (licence ledger: THIRD_PARTY.md). */
@@ -33,7 +33,7 @@ export type ComponentSource = {
  */
 export const AnchorSchema = z
 	.union([z.number().min(0).max(60), z.string().min(1)])
-	.describe('Seconds from the scene start, or a word of the voice-over («كلمة», «كلمة#2», «كلمة+0.2»), or "voice", "voice-end", "end", "end-1"');
+	.describe('Seconds from the scene start, or a word or phrase of the voice-over («كلمة», «عبارة من كلمتين», «كلمة#2», «كلمة@end» when it ends, «كلمة+0.2»), or "voice", "voice-end", "end", "end-1"');
 export type Anchor = z.infer<typeof AnchorSchema>;
 
 /** A rectangle in the 1080×1920 frame. Used by the camera director to frame a layer. */
@@ -89,8 +89,25 @@ export type ComponentSchemaDef = Omit<ComponentMeta, 'props' | 'sfx' | 'region'>
 
 /** Vertical placement shared by text and UI components (centre y in the 1080×1920 frame, inside the text safe area). */
 export const PLACEMENTS = ['top', 'upper', 'middle', 'lower'] as const;
-export const PlacementSchema = z.enum(PLACEMENTS).default('upper').describe('top (under the safe top) · upper · middle · lower (above the platform UI)');
-export const PLACEMENT_Y: Record<(typeof PLACEMENTS)[number], number> = {top: 330, upper: 640, middle: 960, lower: 1260};
+export type Placement = (typeof PLACEMENTS)[number];
+export const PlacementSchema = z
+	.enum([...PLACEMENTS, 'auto'])
+	.default('upper')
+	.describe('top (under the safe top) · upper · middle · lower (above the platform UI) · auto (the engine picks a free row: not under Hamoudi, not on another layer shown at the same time)');
+/** Centre y of each row. `auto` is resolved by the engine before a component sees it (resolveLayers); 640 is only a fallback. */
+export const PLACEMENT_Y: Record<Placement | 'auto', number> = {top: 330, upper: 640, middle: 960, lower: 1260, auto: 640};
+
+/**
+ * The sound a component makes when it enters, when its schema declares none (idea from Explainroo's
+ * stage: "entering elements add sound effects", engine/stage.js, MIT). A layer's own `sfx` setting wins.
+ */
+export const CATEGORY_SFX: Partial<Record<ComponentCategory, SfxCue[]>> = {
+	text: [{at: 0, sfx: 'whoosh-soft' as SfxCue['sfx'], volume: 0.45}],
+	ui: [{at: 0, sfx: 'pop-soft' as SfxCue['sfx'], volume: 0.55}],
+	data: [{at: 0, sfx: 'tick-soft' as SfxCue['sfx'], volume: 0.5}],
+	overlay: [{at: 0, sfx: 'pop-pluck' as SfxCue['sfx'], volume: 0.5}],
+	media: [{at: 0, sfx: 'slide-panel' as SfxCue['sfx'], volume: 0.45}],
+};
 /** Named spots for camera layers and effects (x, y, w, h in the 1080×1920 frame). */
 export const SPOTS = {
 	top: {x: 80, y: 180, w: 920, h: 420},

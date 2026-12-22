@@ -7,7 +7,7 @@ import {AbsoluteFill} from 'remotion';
 import {EASE, mix} from '../brand';
 import {TRANSITION_FRAMES, type TransitionKind} from '../schema';
 
-type Kind = 'push' | 'zoom' | 'whip' | 'match' | 'flash' | 'iris';
+type Kind = 'push' | 'zoom' | 'whip' | 'match' | 'flash' | 'iris' | 'tiles' | 'shards' | 'zigzag' | 'page' | 'ink' | 'pixel' | 'brush';
 
 /**
  * Custom presentations for @remotion/transitions (docs: transitions/presentations/custom).
@@ -17,8 +17,98 @@ type Kind = 'push' | 'zoom' | 'whip' | 'match' | 'flash' | 'iris';
  *  whip  – fast whip pan with motion blur
  *  match – match cut: no movement, near-instant swap (use between scenes that share a layout)
  *  flash – crossfade through a soft teal-white flash
+ *  tiles / shards / zigzag / page / ink / pixel / brush – rewritten for Remotion from Huashu Art Motion's canvas transitions (scripts/engine/transitions.js, MIT) and Explainroo's brush (engine/transitions.js, MIT)
  *  iris  – circle match: the new scene opens from a ring around the frame's focus spot (video-shotcraft «circle-match-iris», Apache-2.0: one shared centre for the ring and the clip circle, old page pushes in and darkens, the ring outruns the aperture)
  */
+
+const W = 1080;
+const H = 1920;
+const FOCUS: [number, number] = [540, 1920 * 0.44];
+const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
+const smooth = (x: number) => {
+	const u = clamp01(x);
+	return u * u * (3 - 2 * u);
+};
+const outBack = (x: number) => {
+	const c = 1.70158;
+	const u = clamp01(x) - 1;
+	return 1 + (c + 1) * u * u * u + c * u * u;
+};
+/** Deterministic pseudo-random numbers (mulberry32), so every render of a frame is identical. */
+const rng = (seed: number) => () => {
+	seed |= 0;
+	seed = (seed + 0x6d2b79f5) | 0;
+	let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+	t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+	return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+};
+/** A CSS mask from SVG shapes drawn white on transparent (what is white shows the entering scene). */
+const svgMask = (body: string): React.CSSProperties => {
+	const url = `url("data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='${W}' height='${H}' viewBox='0 0 ${W} ${H}'>${body}</svg>`)}")`;
+	return {maskImage: url, WebkitMaskImage: url, maskSize: '100% 100%', WebkitMaskSize: '100% 100%', maskRepeat: 'no-repeat', WebkitMaskRepeat: 'no-repeat'};
+};
+
+// --- layouts computed once (pure, seeded) ---
+const TILES = (() => {
+	const r = rng(7);
+	const out: {x: number; y: number; w: number; h: number; t: number}[] = [];
+	const bw = 270;
+	const bh = 240;
+	for (let y = 0; y < H; y += bh)
+		for (let x = 0; x < W; x += bw) {
+			if (r() < 0.45) {
+				for (let yy = 0; yy < 2; yy++) for (let xx = 0; xx < 2; xx++) out.push({x: x + (xx * bw) / 2, y: y + (yy * bh) / 2, w: bw / 2, h: bh / 2, t: 0});
+			} else out.push({x, y, w: bw, h: bh, t: 0});
+		}
+	// RTL reading: tiles land from the right edge toward the left, with a little randomness
+	for (const t of out) t.t = clamp01((1 - (t.x + t.w / 2) / W) * 0.62 + r() * 0.3);
+	return out;
+})();
+const SHARDS = (() => {
+	const r = rng(11);
+	const cols = 6;
+	const rows = 10;
+	const pts: [number, number][][] = [];
+	for (let j = 0; j <= rows; j++) {
+		pts.push([]);
+		for (let i = 0; i <= cols; i++) {
+			const edge = i === 0 || j === 0 || i === cols || j === rows;
+			pts[j].push([(i / cols) * W + (edge ? 0 : (r() - 0.5) * 120), (j / rows) * H + (edge ? 0 : (r() - 0.5) * 140)]);
+		}
+	}
+	const tris: {p: [number, number][]; c: [number, number]; t: number}[] = [];
+	for (let j = 0; j < rows; j++)
+		for (let i = 0; i < cols; i++) {
+			const a = pts[j][i];
+			const b = pts[j][i + 1];
+			const c = pts[j + 1][i + 1];
+			const d = pts[j + 1][i];
+			const flip = r() < 0.5;
+			for (const tri of flip ? [[a, b, c], [a, c, d]] : [[a, b, d], [b, c, d]]) {
+				const cx = (tri[0][0] + tri[1][0] + tri[2][0]) / 3;
+				const cy = (tri[0][1] + tri[1][1] + tri[2][1]) / 3;
+				const dist = Math.hypot(cx - FOCUS[0], cy - FOCUS[1]) / Math.hypot(W, H);
+				tris.push({p: tri as [number, number][], c: [cx, cy], t: clamp01(dist * 1.3 + r() * 0.18)});
+			}
+		}
+	return tris;
+})();
+const PIXELS = (() => {
+	const r = rng(23);
+	const size = 90;
+	const out: {x: number; y: number; t: number}[] = [];
+	for (let y = 0; y < H; y += size) for (let x = 0; x < W; x += size) out.push({x, y, t: r()});
+	return {size, cells: out};
+})();
+const INK = (() => {
+	const r = rng(31);
+	return Array.from({length: 9}, (_, i) => {
+		const a = (i / 9) * Math.PI * 2 + r() * 0.6;
+		const d = i === 0 ? 0 : 90 + r() * 160;
+		return {x: FOCUS[0] + Math.cos(a) * d, y: FOCUS[1] + Math.sin(a) * d * 1.4, k: 0.55 + r() * 0.6, t: i === 0 ? 0 : r() * 0.35};
+	});
+})();
+
 const MotionPresentation: React.FC<TransitionPresentationComponentProps<{kind: Kind}>> = ({children, presentationDirection, presentationProgress, passedProps}) => {
 	const p = presentationProgress;
 	const entering = presentationDirection === 'entering';
@@ -56,13 +146,114 @@ const MotionPresentation: React.FC<TransitionPresentationComponentProps<{kind: K
 			} else style = {scale: String(mix(p, 1, 1.22)), filter: `brightness(${mix(p, 1, 0.55)})`, transformOrigin: `${cx}px ${cy}px`};
 			break;
 		}
+		case 'tiles': {
+			// Huashu Art Motion «tiles» (scripts/engine/transitions.js, MIT): the new picture is cut into stones of
+			// mixed sizes that land from slightly larger and offset, as if laid in.
+			if (entering) {
+				const rects = TILES.map((t) => {
+					const q = clamp01((p - t.t * 0.7) / 0.3);
+					if (q <= 0) return '';
+					const e = outBack(q);
+					const sc = mix(e, 1.25, 1);
+					const w = t.w * sc;
+					const h = t.h * sc;
+					return `<rect x='${t.x + t.w / 2 - w / 2}' y='${t.y + t.h / 2 - h / 2 - (1 - e) * 40}' width='${w + 1}' height='${h + 1}' fill='white' opacity='${Math.min(1, q * 2)}'/>`;
+				}).join('');
+				style = svgMask(rects);
+			} else style = {filter: `brightness(${mix(p, 1, 0.7)})`};
+			break;
+		}
+		case 'shards': {
+			// Huashu Art Motion «shards»: glass triangles fly in from the focus spot outward.
+			if (entering) {
+				const polys = SHARDS.map((s) => {
+					const q = clamp01((p - s.t * 0.65) / 0.35);
+					if (q <= 0) return '';
+					const e = smooth(q);
+					const k = mix(e, 0.2, 1);
+					const pts = s.p.map(([x, y]) => `${s.c[0] + (x - s.c[0]) * k},${s.c[1] + (y - s.c[1]) * k}`).join(' ');
+					return `<polygon points='${pts}' fill='white' stroke='white' stroke-width='2'/>`;
+				}).join('');
+				style = svgMask(polys);
+			} else style = {scale: String(mix(p, 1, 1.06)), filter: `brightness(${mix(p, 1, 0.6)})`};
+			break;
+		}
+		case 'zigzag': {
+			// Huashu Art Motion «zigzag»: a toothed edge sweeps across (from the left, forward in RTL).
+			const e = smooth(p);
+			const x = mix(e, -160, W + 160);
+			const teeth = 12;
+			const amp = 70;
+			if (entering) {
+				const pts = [`0,0`, `${x},0`];
+				for (let i = 0; i <= teeth; i++) pts.push(`${x + (i % 2 ? amp : -amp)},${(i / teeth) * H}`);
+				pts.push(`0,${H}`);
+				style = {clipPath: `polygon(${pts.map((q) => q.split(',').map((n) => `${n}px`).join(' ')).join(', ')})`};
+			} else style = {translate: `${mix(e, 0, 6)}% 0`, filter: `brightness(${mix(p, 1, 0.75)})`};
+			break;
+		}
+		case 'page': {
+			// Huashu Art Motion «pageTurn»: the old scene turns away about its right edge (RTL books open that way),
+			// the new one waits underneath in the shade of the page.
+			const e = smooth(p);
+			if (entering) {
+				style = {filter: `brightness(${mix(e, 0.55, 1)})`};
+			} else {
+				style = {transformOrigin: '100% 50%', transform: `perspective(2200px) rotateY(${mix(e, 0, 96)}deg)`, backfaceVisibility: 'hidden'};
+				overlay = <AbsoluteFill style={{background: `linear-gradient(270deg, rgba(0,0,0,0) 40%, rgba(0,0,0,${0.45 * Math.sin(e * Math.PI)}) 100%)`, pointerEvents: 'none'}} />;
+			}
+			break;
+		}
+		case 'ink': {
+			// Huashu Art Motion «inkBloom»: ink blots spread from the focus spot and merge into the new scene.
+			if (entering) {
+				const blobs = INK.map((b) => {
+					const q = clamp01((p - b.t) / (1 - b.t));
+					const rr = mix(smooth(q), 0, 1400 * b.k);
+					return rr > 0 ? `<circle cx='${b.x}' cy='${b.y}' r='${rr}' fill='white'/>` : '';
+				}).join('');
+				style = svgMask(`<filter id='g'><feGaussianBlur stdDeviation='18'/></filter><g filter='url(#g)'>${blobs}</g>`);
+			} else style = {filter: `brightness(${mix(p, 1, 0.65)}) saturate(${mix(p, 1, 0.6)})`};
+			break;
+		}
+		case 'pixel': {
+			// pixel dissolve (Huashu Art Motion «pixelate» idea): square cells switch to the new scene in random order.
+			if (entering) {
+				const {size, cells} = PIXELS;
+				const rects = cells.map((c) => (c.t < p * 1.08 ? `<rect x='${c.x}' y='${c.y}' width='${size + 1}' height='${size + 1}' fill='white'/>` : '')).join('');
+				style = svgMask(rects);
+			}
+			break;
+		}
+		case 'brush': {
+			// Explainroo «brush» (engine/transitions.js, MIT): three thick strokes paint the new scene in.
+			if (entering) {
+				const strokes = [
+					{d: `M -100 300 C 300 180, 700 420, 1180 260`, t: 0},
+					{d: `M 1180 900 C 760 1020, 340 780, -100 960`, t: 0.2},
+					{d: `M -100 1620 C 320 1500, 760 1760, 1180 1580`, t: 0.4},
+				];
+				const len = 1500;
+				const paths = strokes
+					.map((st) => {
+						const q = smooth(clamp01((p - st.t) / 0.6));
+						return `<path d='${st.d}' fill='none' stroke='white' stroke-width='${mix(q, 380, 760)}' stroke-linecap='round' stroke-dasharray='${len}' stroke-dashoffset='${len * (1 - q)}'/>`;
+					})
+					.join('');
+				const full = p > 0.92 ? `<rect width='${W}' height='${H}' fill='white' opacity='${(p - 0.92) / 0.08}'/>` : '';
+				style = svgMask(paths + full);
+			}
+			break;
+		}
 		case 'flash':
 			style = {opacity: entering ? p : 1 - p};
 			if (entering) overlay = <AbsoluteFill style={{background: 'radial-gradient(70% 50% at 50% 45%, rgba(230,255,250,0.9), rgba(45,212,191,0.35) 60%, rgba(45,212,191,0) 100%)', opacity: Math.sin(p * Math.PI) * 0.55, mixBlendMode: 'screen'}} />;
 			break;
 	}
+	// the page turn needs the old scene above the new one (it is what turns away)
+	const outer: React.CSSProperties = passedProps.kind === 'page' && !entering ? {zIndex: 2} : {};
 	return (
-		<AbsoluteFill>
+		<AbsoluteFill style={outer}>
 			<AbsoluteFill style={style}>{children}</AbsoluteFill>
 			{overlay}
 		</AbsoluteFill>
@@ -86,6 +277,13 @@ export const presentationFor = (t: TransitionKind): TransitionPresentation<any> 
 		case 'match':
 		case 'flash':
 		case 'iris':
+		case 'tiles':
+		case 'shards':
+		case 'zigzag':
+		case 'page':
+		case 'ink':
+		case 'pixel':
+		case 'brush':
 			return motion(t);
 		default:
 			return fade();

@@ -12,7 +12,7 @@ export default defineComponentSchema({
 		spot: SpotSchema.default('center'),
 		/** 1 = back to the wide shot. */
 		zoom: z.number().min(1).max(1.6).default(1.25),
-		kind: z.enum(['smooth', 'snap']).default('smooth'),
+		kind: z.enum(['smooth', 'snap', 'cut']).default('smooth').describe('smooth glide, snap (crash zoom with an impact kick) or cut (jump to the framing on the word)'),
 	}),
 	region: (p) => SPOTS[p.spot],
 	sfx: () => [],

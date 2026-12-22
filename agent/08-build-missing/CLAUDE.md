@@ -22,6 +22,5 @@ Arabic: animate whole WORDS, never letters (letters must stay joined); RTL order
 **Promote on repeat**: when the same custom piece is used in a second episode, move it into `src/library/` with a
 schema, a source line and a test example, so the next video picks it instead of rebuilding it.
 
-Look (not yet wired): `vendor/claude-animated-shorts/bridge/` has an ink outline, toon shading, lens blur and grade
-for three.js inside Remotion. Using them on Hamoudi means changing `src/hamoudi/Studio.tsx`, which is Mohammed's
-original source: ask him first.
+Look: Mohammed decided on Dec 22, 2026 to keep Hamoudi's current look (no cartoon ink/toon pass). The reference
+in `vendor/claude-animated-shorts/bridge/` stays reference only; do not wire it into `src/hamoudi/`.

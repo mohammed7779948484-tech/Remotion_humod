@@ -16,6 +16,22 @@ swapped quickly if that ever changes. Columns: **Swap if monetized?** = what a p
 | `src/engine/transitions.tsx` `iris` | video-shotcraft `circle-match-iris` | Apache-2.0 | re-implemented | no |
 | `src/library/agpl/**` (`screenshot-pan`, `terminal`, `stat-reveal`, `particles` + `_openmontage/` copies) | OpenMontage `remotion-composer/src/components/` | **AGPL-3.0** | copied verbatim (2 tiny documented edits) + wrappers | **review**: AGPL is copyleft. Commercial use is allowed, but distributing the system or running it as a service obliges sharing the whole combined source. To drop it: delete `src/library/agpl/` and run `npm run gen` |
 | `src/library/media/lottie` | `@remotion/lottie` (official) | Remotion licence¹ | wrapper | see ¹ |
+| **Round 2 (Dec 22, 2026): engine parts taken and rebuilt** | | | | |
+| `findTerm` / anchor grammar in `src/schema/layers.ts` (phrases, `@end`) | Huashu Motion `runtime/clip/cues.js` `findWord` | MIT © 2026 Huashu | adapted | no |
+| Layer hand-over and smoothstep weights (`resolveLayers`, `layerWeight`) | Stickman MCP `src/motion-layers.ts` `computeLayerWeight` | MIT © 2026 Stickman MCP contributors | adapted | no |
+| Auto rows (`y: 'auto'`) | Explainroo `engine/layout.js` (layout areas) | MIT | idea | no |
+| Category entrance sounds (`CATEGORY_SFX`) | Explainroo `engine/stage.js` | MIT | idea | no |
+| Transitions `tiles`, `shards`, `zigzag`, `page`, `ink`, `pixel` | Huashu Art Motion `scripts/engine/transitions.js` (canvas) | MIT © 2026 alchaincyf | rewritten as Remotion presentations | no |
+| Transition `brush` | Explainroo `engine/transitions.js` | MIT | rewritten | no |
+| Impact kick, "big reframes are cuts" (`src/brand/camera.ts`, `src/engine/director.ts`) | Claude Animated Shorts `templates/bridge/story.ts` (camera grammar) | MIT © 2026 Mr omi | rules adapted | no |
+| `src/library/media/page-cam` (2.5D camera over a screenshot) | video-shotcraft `template/src/aifl/live/PageCam.tsx` | Apache-2.0 | ported | no |
+| `pipeline/audio/vendor/huashu-beats.js` (beat tracker) + `pipeline/audio/beats.ts` + cut-on-beat in `src/schema/timeline.ts` | Huashu Motion `cli/lib/beats.js`, `track.js` (cut alignment) | MIT © 2026 Huashu | vendored (1 documented edit) + rules adapted | no |
+| `src/character/motion.ts` (living motion, word-timed gestures) | Stickman MCP `src/secondary-motion.ts` (preset weights), `src/motion-layers.ts` | MIT | adapted (no mocap data taken) | no |
+| `src/library/hamoudi/*` | own, timing model after Stickman MCP | own | — | no |
+| `pipeline/qa/motion.ts` (slideshow gate, pops, dead time, black frames) | Huashu Art Motion `scripts/film_gate.py`, Huashu Motion `cli/lib/qa.js`, Claude Animated Shorts `scripts/short_qa.py` | MIT | thresholds and method adapted | no |
+| `pipeline/qa/film-review.ts` (independent reviewer) | Huashu Motion `skills/huashu-motion/references/verification.md` | MIT | rules adapted | no |
+| 22 new library pieces marked *Apache-2.0* in their `schema.ts` (`blur-slide`, `marker-underline`, `outline-word-fill`, `typewriter-retype`, `word-roll`, `pill-slot`, `glitch-status`, `brace-reveal`, `list-reveal`, `chip-select`, `voice-wave`, `type-filter`, `spotlight`, `scan-bracket`, `annotate-circle`, `timeline-travel`, `scroll-brake`, `text-mask`, `beat-steps`, `stroke-build`, `camera-creep`, `page-cam`) | video-shotcraft recipe cards | Apache-2.0 | re-implemented from the recipe (RTL, per word) | no |
+| `src/library/agpl/{bar-chart,line-chart,pie-chart,kpi-grid}` + `_openmontage/charts/` | OpenMontage `remotion-composer/src/components/charts/` | **AGPL-3.0** | copied (edits listed in `_openmontage/NOTICE.md`) + wrappers | **review** (same as the other AGPL parts) |
 
 ## Assets
 
@@ -37,7 +53,7 @@ swapped quickly if that ever changes. Columns: **Swap if monetized?** = what a p
 
 ## Looked at, used only as ideas (no licence to copy)
 
-Motion Shelf (no licence: an index of projects only), the Huashu author's cartoon character (`toon.js`, licensed for
+Motion Shelf (no licence: an index of projects only), Remtion_System (Mohammed's own repo; its engine was not ported, on his word), the Huashu author's cartoon character (`toon.js`, licensed for
 that project only), and video-shotcraft's five sounds without a verifiable source. Nothing from them is in this repo.
 
 ¹ Remotion is free for individuals and companies of up to 3 people; larger companies need a company licence

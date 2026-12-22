@@ -97,3 +97,16 @@ const KIT = path.join(ROOT, 'public', 'audio', 'sfx', 'kit');
 const kit = fs.existsSync(KIT) ? fs.readdirSync(KIT).filter((f) => f.endsWith('.wav')).map((f) => f.slice(0, -4)).sort() : [];
 write('sfx-kit.ts', `${header}/** public/audio/sfx/kit/<id>.wav (see public/audio/sfx/kit/CREDITS.md). */\nexport const SFX_KIT = [${kit.map((k) => `'${k}'`).join(', ')}] as const;\n`);
 console.log(`sfx kit: ${kit.length} sounds`);
+
+// ---- beat maps of the music beds (npm run beats writes public/audio/music/<id>.beats.json) ----
+const MUSIC = path.join(ROOT, 'public', 'audio', 'music');
+const maps = fs.existsSync(MUSIC) ? fs.readdirSync(MUSIC).filter((f) => f.endsWith('.beats.json')).sort() : [];
+const entries = maps.map((f) => {
+	const j = JSON.parse(fs.readFileSync(path.join(MUSIC, f), 'utf8')) as {bpm: number; confidence: number; beats: number[]; downbeats: number[]};
+	return `'${f.replace(/\.beats\.json$/, '')}': {bpm: ${j.bpm}, confidence: ${j.confidence}, beats: [${j.beats.join(',')}], downbeats: [${j.downbeats.join(',')}]}`;
+});
+write(
+	'music-beats.ts',
+	`${header}/** Beat maps (seconds into the track) from Huashu Motion's beat tracker: pipeline/audio/beats.ts. Below confidence 0.3 a track has no clear pulse. */\nexport type BeatMap = {bpm: number; confidence: number; beats: readonly number[]; downbeats: readonly number[]};\nexport const MUSIC_BEATS: Record<string, BeatMap> = {\n${entries.map((e) => `\t${e},`).join('\n')}\n};\n`,
+);
+console.log(`music: ${maps.length} beat maps`);

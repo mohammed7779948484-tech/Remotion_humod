@@ -65,8 +65,12 @@ export const alignWords = async (audioFile: string, scriptText: string, tmpDir: 
 		else j--;
 	}
 	const result: WordTiming[] = words.map((w, wi) => {
-		const idx = sChars.map((s, k) => (s.w === wi ? map[k] : -1)).filter((x) => x >= 0);
-		return idx.length ? {text: w, startMs: Math.round(tChars[Math.min(...idx)].start), endMs: Math.round(tChars[Math.max(...idx)].end)} : {text: w, startMs: -1, endMs: -1};
+		const mine = sChars.map((s, k) => (s.w === wi ? k : -1)).filter((k) => k >= 0);
+		const idx = mine.map((k) => map[k]).filter((x) => x >= 0);
+		// how much of the word Whisper actually heard as written: share of its letters matched to the same letter
+		// (Explainroo's "heard" check, src/qa.js, MIT: a word the voice said wrong or skipped scores low)
+		const heard = mine.length ? Number((mine.filter((k) => map[k] >= 0 && tChars[map[k]].c === sChars[k].c).length / mine.length).toFixed(2)) : 0;
+		return idx.length ? {text: w, startMs: Math.round(tChars[Math.min(...idx)].start), endMs: Math.round(tChars[Math.max(...idx)].end), heard} : {text: w, startMs: -1, endMs: -1, heard};
 	});
 	// fill unmatched words by interpolation between neighbours
 	result.forEach((r, k) => {

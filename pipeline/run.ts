@@ -9,6 +9,8 @@ import {buildTimeline, type VideoProps} from '../src/schema';
 import {loadScript, type Issue} from './lib/load-script';
 import {ensureDir, OUT, ROOT} from './lib/paths';
 import {browserQa} from './qa/browser';
+import {filmIssues, filmReview, type FilmVerdict} from './qa/film-review';
+import {motionQa, type MotionReport} from './qa/motion';
 import {contactSheet, postQa} from './qa/post';
 import {imageQa, modelReview, verdictIssues, type ReviewVerdict} from './qa/review';
 import {staticQa} from './qa/static';
@@ -70,6 +72,13 @@ export const make = async (file: string, opts: MakeOptions = {}): Promise<MakeRe
 
 	step(3, 'timeline');
 	const timeline = buildTimeline(script, voices);
+	// listen again (Explainroo's heard check): a word the voice said wrong or skipped is worth a listen before hand-off
+	timeline.scenes.forEach((t) => {
+		for (const w of t.voice?.words ?? []) {
+			if (w.heard !== undefined && w.heard < 0.5 && w.text.replace(/[^\p{L}]/gu, '').length >= 3)
+				all.push({severity: 'warning', where: `voice ${t.id}`, message: `«${w.text}» at ${(w.startMs / 1000).toFixed(1)} s was heard as something else (${Math.round(w.heard * 100)} % of its letters): listen, and fix the spelling or add it to the lexicon`});
+		}
+	});
 	const props: VideoProps = {script, timeline, qa: false, quality: 'final', audioOnly: false};
 	fs.writeFileSync(path.join(outDir, 'props.json'), JSON.stringify(props));
 	timeline.scenes.forEach((t, i) => log(`  ${String(i + 1).padStart(2)}. ${script.scenes[i].template.padEnd(14)} ${t.id.padEnd(14)} ${(t.durationInFrames / timeline.fps).toFixed(2)} s  ${t.transition}${t.voice ? `  (voice ${t.voice.durationSec.toFixed(2)} s)` : ''}`));
@@ -103,6 +112,8 @@ export const make = async (file: string, opts: MakeOptions = {}): Promise<MakeRe
 	let mp4: string | null = null;
 	let facts: Record<string, string> = {};
 	let render: MakeReport['render'] = null;
+	let motion: MotionReport | null = null;
+	let film: {verdict: FilmVerdict | null; note: string; sha: string} | null = null;
 	if (mode === 'qa') log('\nQA only: not rendering.');
 	else if (preErrors.length > 0 && !opts.force) log(`\n${preErrors.length} error(s) before render. Fix them, or use --force for a draft (never for hand-off).`);
 	else {
@@ -117,6 +128,18 @@ export const make = async (file: string, opts: MakeOptions = {}): Promise<MakeRe
 		all.push(...p.issues);
 		print(p.issues);
 		log(`  ${Object.entries(facts).map(([k, v]) => `${k} ${v}`).join(' · ')}`);
+		// motion: slideshow gate, pops, dead time, empty/black frames (cut windows from the timeline are excluded)
+		motion = motionQa(mp4, timeline.scenes.slice(1).map((t) => (t.from + t.transitionInFrames / 2) / timeline.fps));
+		facts.motion = `${(motion.fastShare * 100).toFixed(1)} % fast frames (${motion.gate})`;
+		all.push(...motion.issues);
+		print(motion.issues);
+		log(`  motion: ${facts.motion}`);
+		if (mode === 'final' && opts.review !== false) {
+			step(9, 'independent film review (Huashu rubric)');
+			film = await filmReview(mp4, script, motion, outDir, log);
+			all.push(...filmIssues(film.verdict));
+			log(`  ${film.note}${film.verdict ? ` · first drop: ${film.verdict.firstDrop ? `${film.verdict.firstDrop.at} (${film.verdict.firstDrop.why})` : 'none'}` : ''}`);
+		}
 	}
 
 	const errors = all.filter((i) => i.severity === 'error');
@@ -162,6 +185,24 @@ export const make = async (file: string, opts: MakeOptions = {}): Promise<MakeRe
 			...report.scenes.map((x, i) => `| ${i + 1} | ${x.template} | ${x.id} | ${x.seconds} | ${x.transition} |`),
 			'',
 			...(review.verdict ? ['## Philosophy checklist (model review)', '', ...review.verdict.items.map((i) => `- ${i.pass ? '✓' : '✗'} **${i.id}**: ${i.note}`), '', `> ${review.verdict.summary}`, ''] : []),
+			...(film
+				? [
+						'## Independent film review (Huashu rubric)',
+						'',
+						`- ${film.note}`,
+						...(film.verdict
+							? [
+									`- Scores: ${Object.entries(film.verdict.scores).map(([k, v]) => `${k} ${v}/5`).join(' · ')}`,
+									`- First drop of attention: ${film.verdict.firstDrop ? `${film.verdict.firstDrop.at}: ${film.verdict.firstDrop.why}` : 'none'}`,
+									...film.verdict.problems.map((p) => `- ${p.at} · ${p.severity} · ${p.kind}: ${p.defect} → ${p.fix}`),
+									`- Coverage: ${film.verdict.coverage}`,
+									'',
+									`> ${film.verdict.summary}`,
+								]
+							: []),
+						'',
+					]
+				: []),
 			`## Errors (${errors.length})`,
 			...(errors.length ? errors.map((e) => `- ${e.where}: ${e.message}`) : ['- none']),
 			'',

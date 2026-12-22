@@ -28,10 +28,10 @@ const Staged: React.FC<{scene: Scene; def: TemplateDef; qa: boolean}> = ({scene,
 	const ctx = useAnchorCtx(scene);
 	const move = scene.camera === 'auto' ? def.camera : scene.camera;
 	const focus = React.useMemo(() => {
-		const items = directorItems(scene.layers ?? [], ctx);
+		const items = directorItems(scene.layers ?? [], ctx, scene.hamoudi, scene.template);
 		// explicit camera layers always; automatic push-ins only with camera: 'director'
 		return planCamera(move === 'director' ? items : items.filter((i) => i.forced), ctx.durationInFrames, ctx.fps);
-	}, [scene.layers, ctx, move]);
+	}, [scene.layers, scene.hamoudi, scene.template, ctx, move]);
 	return (
 		<>
 			{/* QA measures the designed layout: the camera (≤ 6 % push / drift) is held still in QA mode */}
