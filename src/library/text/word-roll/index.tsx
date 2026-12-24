@@ -28,7 +28,7 @@ export default defineComponent(schema, ({props}) => {
 	return (
 		<div dir="rtl" data-qa-text="word-roll" style={{position: 'absolute', left: SAFE.text.left, right: 1080 - SAFE.text.right, top: PLACEMENT_Y[props.y] - lineH / 2, height: lineH, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: props.size * 0.3, fontFamily: FONT_FAMILY, fontWeight: 900, fontSize: props.size, color: COLORS.text}}>
 			<span>{props.stem}</span>
-			<span style={{position: 'relative', height: lineH, minWidth: props.size * 3.5, overflow: 'visible'}}>
+			<span style={{position: 'relative', height: lineH, width: Math.max(...props.words.map((w) => [...w].length)) * props.size * 0.52, overflow: 'visible'}}>
 				{props.words.map((w, i) => {
 					const d = i - pos;
 					const ad = Math.abs(d);

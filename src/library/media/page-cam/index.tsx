@@ -19,7 +19,22 @@ export default defineComponent(schema, ({props}) => {
 	const card = props.frame === 'card';
 	const vw = card ? 900 : 1080;
 	const vh = card ? 880 : 1920;
-	const keys = [...props.keys].sort((a, b) => a.t - b.t);
+	const H = props.pageHeight;
+	const preset =
+		props.preset === 'graze'
+			? [
+					{t: 0, cx: 540, cy: 320, zoom: 1.7, rotX: 62, rotY: 0, rotZ: -6},
+					{t: 1.4, cx: 540, cy: H * 0.45, zoom: 1.5, rotX: 55, rotY: 0, rotZ: -3},
+					{t: 2.8, cx: 540, cy: H * 0.62, zoom: 1.05, rotX: 0, rotY: 0, rotZ: 0},
+				]
+			: props.preset === 'steep'
+				? [
+						{t: 0, cx: 540, cy: 420, zoom: 0.9, rotX: 0, rotY: 60, rotZ: 0},
+						{t: 2.2, cx: 540, cy: H * 0.5, zoom: 0.9, rotX: 0, rotY: 60, rotZ: 0},
+						{t: 3, cx: 540, cy: H * 0.5, zoom: 1.05, rotX: 0, rotY: 0, rotZ: 0},
+					]
+				: null;
+	const keys = [...(preset ?? props.keys)].sort((a, b) => a.t - b.t);
 	let a = keys[0];
 	let b = keys[keys.length - 1];
 	for (let i = 0; i < keys.length - 1; i++) {

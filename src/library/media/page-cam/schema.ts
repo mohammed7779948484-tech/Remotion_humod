@@ -32,6 +32,12 @@ export default defineComponentSchema({
 			{t: 0, cx: 540, cy: 700, zoom: 0.62, rotX: 32, rotY: -8, rotZ: 0},
 			{t: 2.2, cx: 540, cy: 1100, zoom: 1.25, rotX: 0, rotY: 0, rotZ: 0},
 		]),
+		/**
+		 * Ready camera paths that replace `keys`: graze = low grazing flight over the page surface that rises to square
+		 * (video-shotcraft «graze-face-tour»); steep = the page stands at a steep 60° side angle and slides past, then
+		 * turns square (video-shotcraft «steep-tilt-glide»).
+		 */
+		preset: z.enum(['none', 'graze', 'steep']).default('none'),
 		/** card = inset rounded window inside the safe area; full = the whole frame. */
 		frame: z.enum(['card', 'full']).default('card'),
 		/** Blur strength (px) of the far band on a tilted page (0 = off). */

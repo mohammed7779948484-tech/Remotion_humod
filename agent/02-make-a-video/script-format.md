@@ -28,7 +28,7 @@ Each shot of Hamoudi's script (what is shown, what he says, his face, on-screen 
 | anything else | a custom shot `x-…` ([04-custom-shots](../04-custom-shots/CLAUDE.md)) |
 
 ## Motion, transitions, sound (all automatic; override only with a reason)
-- `transition: auto` picks: whip after the hook, match cut between same-template scenes, zoom into proof, flash into the outro, push otherwise. Others: cut, fade, slide, wipe, push, zoom, whip, match, flash.
+- `transition: auto` picks: whip after the hook, match cut between same-template scenes, zoom into proof, flash into the outro, push otherwise. Others: cut, fade, slide, wipe, push, zoom, whip, match, flash, iris, tiles, shards, zigzag, page, ink, pixel, brush, blinds, barn, glitch, lift, leak, whiteout (see 07 for what each looks like; one or two different ones per video).
 - `camera: auto` uses the template's move; or still, push, pull, drift, rise, shake-in.
 - Text styles (`screen.motion`): rise, pop, slam, mask, blur, marker, typewriter, split.
 - Sound: soft music bed ducked under the voice; whoosh/whip on transitions, tap on UI taps, pop on reveals, ding on success. `sound.music: 'none'` or `sfx: false` (script or scene) to turn off.

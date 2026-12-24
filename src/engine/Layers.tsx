@@ -13,18 +13,24 @@ export {useAnchorCtx};
 
 /** Director input: every layer's start + region; camera layers turn into explicit focus keys. */
 export const directorItems = (layers: readonly Layer[], ctx: AnchorCtx, hamoudi?: Scene['hamoudi'], template?: string): DirectorItem[] =>
-	resolveLayers(layers, ctx, hamoudi, template).map(({layer, props, from, durationInFrames}) => {
+	resolveLayers(layers, ctx, hamoudi, template).flatMap(({layer, props, from, durationInFrames}): DirectorItem[] => {
 		const w = {from, durationInFrames};
 		const meta = componentMeta(layer.use);
-		if (meta?.category === 'hamoudi') return {from: w.from, region: null};
+		if (meta?.category === 'hamoudi') return [{from: w.from, region: null}];
 		const region = meta?.region ? meta.region(props as never) : null;
 		if (meta?.category === 'camera') {
-			const p = props as {zoom?: number; kind?: 'smooth' | 'snap' | 'cut'; hold?: boolean; creep?: boolean};
+			const p = props as {zoom?: number; kind?: 'smooth' | 'snap' | 'cut'; hold?: boolean; creep?: boolean; jumps?: number; every?: number};
+			if (p.jumps) {
+				// video-shotcraft «rhythm-interrupt-moves» (jump-cut punch-in): same framing, hard jumps, no tween.
+				const n = p.jumps;
+				const step = Math.max(2, Math.round((p.every ?? 0.33) * ctx.fps));
+				return Array.from({length: n}, (_, i) => ({from: w.from + i * step, region, forced: {at: w.from + i * step, dur: 1, region, zoom: 1 + ((p.zoom ?? 1.6) - 1) * ((i + 1) / n), kind: 'cut' as const}}));
+			}
 			const dur = p.creep ? Math.max(18, w.durationInFrames) : p.kind === 'snap' ? 5 : p.kind === 'cut' ? 1 : 18;
 			const forced: FocusKey = {at: w.from, dur, region, zoom: p.zoom ?? 1.25, kind: p.creep ? 'smooth' : (p.kind ?? 'smooth')};
-			return {from: w.from, region, forced};
+			return [{from: w.from, region, forced}];
 		}
-		return {from: w.from, region};
+		return [{from: w.from, region}];
 	});
 
 /**

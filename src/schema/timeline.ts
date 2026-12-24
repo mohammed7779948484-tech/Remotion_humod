@@ -124,7 +124,7 @@ export const snapCutsToBeats = (script: Script, scenes: TimedScene[], fps: numbe
 	if (!map) return scenes;
 	const start = script.sound.musicStartSec;
 	const out = scenes.map((s) => ({...s}));
-	const maxShift = Math.round(BEAT_SNAP_MAX * fps);
+	const maxShift = Math.floor(BEAT_SNAP_MAX * fps);
 	for (let i = 0; i + 1 < out.length; i++) {
 		const cur = out[i];
 		const sc = script.scenes[i];

@@ -12,3 +12,4 @@ export {ProofPlaceholder} from './ProofPlaceholder';
 export {QA_LOG_PREFIX} from './SafeAreaProbe';
 export type {QaReport, QaIssue} from './SafeAreaProbe';
 export {presentationFor, timingFor} from './transitions';
+export {ComponentPreview, ComponentPreviewSchema} from './ComponentPreview';

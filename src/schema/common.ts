@@ -8,11 +8,11 @@ import {bareWord, splitWords} from './text';
  * video (browser) both import this.
  */
 
-export const TRANSITIONS = ['auto', 'cut', 'none', 'fade', 'slide', 'wipe', 'push', 'zoom', 'whip', 'match', 'flash', 'iris', 'tiles', 'shards', 'zigzag', 'page', 'ink', 'pixel', 'brush'] as const;
+export const TRANSITIONS = ['auto', 'cut', 'none', 'fade', 'slide', 'wipe', 'push', 'zoom', 'whip', 'match', 'flash', 'iris', 'tiles', 'shards', 'zigzag', 'page', 'ink', 'pixel', 'brush', 'blinds', 'barn', 'glitch', 'lift', 'leak', 'whiteout'] as const;
 export const TransitionSchema = z
 	.enum(TRANSITIONS)
 	.default('auto')
-	.describe('How this scene enters: auto (match cut between same-template scenes, push otherwise), cut/none (hard cut), fade, slide, wipe, push, zoom (zoom-through), whip (fast blur), match (match cut: layout stays, content swaps), flash (light flash), iris (circle opens from the focus spot), tiles (the new scene is laid in as tiles, left to right), shards (it breaks in as glass shards from the centre), zigzag (a zigzag edge sweeps across), page (the old scene turns away like a page), ink (an ink blot spreads from the focus spot), pixel (pixel dissolve), brush (three brush strokes paint it in)');
+	.describe('How this scene enters: auto (match cut between same-template scenes, push otherwise), cut/none (hard cut), fade, slide, wipe, push, zoom (zoom-through), whip (fast blur), match (match cut: layout stays, content swaps), flash (light flash), iris (circle opens from the focus spot), tiles (the new scene is laid in as tiles, left to right), shards (it breaks in as glass shards from the centre), zigzag (a zigzag edge sweeps across), page (the old scene turns away like a page), ink (an ink blot spreads from the focus spot), pixel (pixel dissolve), brush (three brush strokes paint it in), blinds (venetian blinds flip open), barn (two doors open from the centre), glitch (one hard tear with colour split, for a reveal or a fail), lift (the new scene pushes up from the bottom and the old one stacks away), leak (a warm light leak hides the cut), whiteout (white flash, best before a logo or a clean end card)');
 
 export const KineticStyleSchema = z
 	.enum(KINETIC_STYLES)

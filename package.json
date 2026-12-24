@@ -65,6 +65,7 @@
     "mcp": "tsx pipeline/mcp.ts",
     "gen": "tsx pipeline/gen.ts",
     "beats": "tsx pipeline/audio/beats.ts",
+    "library-sheet": "tsx pipeline/library-sheet.ts",
     "predev": "npm run -s gen",
     "prestudio": "npm run -s gen",
     "premake": "npm run -s gen",

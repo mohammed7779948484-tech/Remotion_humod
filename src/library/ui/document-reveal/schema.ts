@@ -15,6 +15,6 @@ export default defineComponentSchema({
 	}),
 	region: (p) => ({x: 140, y: PLACEMENT_Y[p.y] - 380, w: 800, h: 760}),
 	sfx: (p) => [{at: 0, sfx: 'paper-card', volume: 0.5}, ...p.lines.map((_, i) => ({at: 0.5 + i * 0.45, sfx: 'type-mech' as const, volume: 0.25}))],
-	source: {project: 'own (after video-shotcraft typewriter-moves)', license: 'own', how: 'recipe'},
+	source: {project: 'video-shotcraft', path: 'references/shots/typography/document-typewriter-reveal.md', license: 'Apache-2.0', how: 'recipe'},
 	example: {title: 'السيرة الذاتية', lines: ['مهندس مدني، خمس سنين خبرة', 'إدارة مشاريع سكنية', 'AutoCAD و Revit', 'لغات: عربي، إنجليزي']},
 });

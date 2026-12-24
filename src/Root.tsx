@@ -3,7 +3,8 @@ import {Composition, Folder, Still} from 'remotion';
 import sampleScript from '../episodes/0001-arabic-cv/script';
 import {VIDEO} from './brand';
 import './brand/fonts';
-import {HamoudiVideo, previewDuration, ProofPlaceholder, TemplatePreview, TemplatePreviewSchema} from './engine';
+import {ComponentPreview, ComponentPreviewSchema, HamoudiVideo, previewDuration, ProofPlaceholder, TemplatePreview, TemplatePreviewSchema} from './engine';
+import {COMPONENT_SCHEMAS} from './library/_registry/schemas';
 import {buildTimeline, propsFromScript, ScriptSchema, TEMPLATE_SCHEMAS, VideoPropsSchema, type VideoProps} from './schema';
 
 /**
@@ -43,6 +44,21 @@ export const RemotionRoot: React.FC = () => (
 					<Composition key={`${t.id}-${look}`} id={`Look-${t.id}-${look}`} component={TemplatePreview} schema={TemplatePreviewSchema} width={VIDEO.width} height={VIDEO.height} fps={VIDEO.fps} durationInFrames={previewDuration(scene)} defaultProps={{scene}} />
 				)),
 			)}
+		</Folder>
+		<Folder name="Library">
+			{COMPONENT_SCHEMAS.map((c) => (
+				<Composition
+					key={c.id}
+					id={`Component-${c.id}`}
+					component={ComponentPreview}
+					schema={ComponentPreviewSchema}
+					width={VIDEO.width}
+					height={VIDEO.height}
+					fps={VIDEO.fps}
+					durationInFrames={Math.max(30, Math.round(c.defaultSec * VIDEO.fps))}
+					defaultProps={{id: c.id, props: c.example as Record<string, unknown>}}
+				/>
+			))}
 		</Folder>
 		<Folder name="Assets">
 			<Still id="ProofPlaceholder" component={ProofPlaceholder} width={1080} height={2340} />

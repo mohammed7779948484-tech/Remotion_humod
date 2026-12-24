@@ -7,7 +7,7 @@ import {AbsoluteFill} from 'remotion';
 import {EASE, mix} from '../brand';
 import {TRANSITION_FRAMES, type TransitionKind} from '../schema';
 
-type Kind = 'push' | 'zoom' | 'whip' | 'match' | 'flash' | 'iris' | 'tiles' | 'shards' | 'zigzag' | 'page' | 'ink' | 'pixel' | 'brush';
+type Kind = 'push' | 'zoom' | 'whip' | 'match' | 'flash' | 'iris' | 'tiles' | 'shards' | 'zigzag' | 'page' | 'ink' | 'pixel' | 'brush' | 'blinds' | 'barn' | 'glitch' | 'lift' | 'leak' | 'whiteout';
 
 /**
  * Custom presentations for @remotion/transitions (docs: transitions/presentations/custom).
@@ -245,13 +245,76 @@ const MotionPresentation: React.FC<TransitionPresentationComponentProps<{kind: K
 			}
 			break;
 		}
+		case 'blinds': {
+			// video-shotcraft «wipe-transitions» (blinds): horizontal slats open with a short stagger, top to bottom.
+			if (entering) {
+				const n = 12;
+				const sh = H / n;
+				const rects = Array.from({length: n}, (_, i) => {
+					const q = smooth(clamp01((p - i * 0.03) / 0.64));
+					return q > 0 ? `<rect x='0' y='${i * sh + (sh * (1 - q)) / 2}' width='${W}' height='${sh * q + 1}' fill='white'/>` : '';
+				}).join('');
+				style = svgMask(rects);
+			} else style = {filter: `brightness(${mix(p, 1, 0.7)})`};
+			break;
+		}
+		case 'barn': {
+			// video-shotcraft «page-turn-transitions» (barn door): the old scene splits at the centre and both halves swing out.
+			const e = smooth(p);
+			if (entering) style = {scale: String(mix(e, 0.92, 1)), filter: `brightness(${mix(e, 0.6, 1)})`};
+			else {
+				overlay = (
+					<>
+						<AbsoluteFill style={{clipPath: 'inset(0 50% 0 0)', transformOrigin: '0% 50%', transform: `perspective(2400px) rotateY(${mix(e, 0, -100)}deg)`}}>{children}</AbsoluteFill>
+						<AbsoluteFill style={{clipPath: 'inset(0 0 0 50%)', transformOrigin: '100% 50%', transform: `perspective(2400px) rotateY(${mix(e, 0, 100)}deg)`}}>{children}</AbsoluteFill>
+					</>
+				);
+				style = {opacity: 0};
+			}
+			break;
+		}
+		case 'glitch': {
+			// video-shotcraft «tear-streak-motion» (one-hit tear): one hard frame of offset bands with an RGB split, then clean.
+			const hit = Math.sin(p * Math.PI);
+			if (entering) {
+				style = p < 0.5 ? {opacity: 0} : {translate: `${(1 - p) * 40}px 0`};
+				if (p >= 0.5 && p < 0.85)
+					overlay = (
+						<AbsoluteFill style={{mixBlendMode: 'screen', pointerEvents: 'none'}}>
+							{[0.18, 0.42, 0.67, 0.81].map((y, i) => <div key={i} style={{position: 'absolute', left: 0, right: 0, top: `${y * 100}%`, height: 40 + i * 14, background: i % 2 ? 'rgba(255,60,90,0.45)' : 'rgba(45,212,191,0.5)', translate: `${(i % 2 ? -1 : 1) * 60 * hit}px 0`}} />)}
+						</AbsoluteFill>
+					);
+			} else style = p >= 0.5 ? {opacity: 0} : {translate: `${hit * -50}px 0`, filter: `drop-shadow(${hit * 14}px 0 0 rgba(255,60,90,0.7)) drop-shadow(${-hit * 14}px 0 0 rgba(45,212,191,0.7))`};
+			break;
+		}
+		case 'lift': {
+			// video-shotcraft «bottom-push-stack-wipe»: the new scene pushes up from the bottom; the old one sinks back like a card on a stack.
+			const e = smooth(p);
+			style = entering
+				? {translate: `0 ${mix(e, 100, 0)}%`, boxShadow: '0 -40px 80px rgba(0,0,0,0.5)', borderRadius: mix(e, 48, 0), overflow: 'hidden'}
+				: {scale: String(mix(e, 1, 0.9)), translate: `0 ${mix(e, 0, -4)}%`, filter: `brightness(${mix(e, 1, 0.45)})`, borderRadius: mix(e, 0, 48), overflow: 'hidden'};
+			break;
+		}
+		case 'leak': {
+			// video-shotcraft «transition-hidden-cut» (light leak): a warm flare washes over the frame and the cut hides at its peak.
+			style = {opacity: entering ? (p > 0.5 ? 1 : 0) : p > 0.5 ? 0 : 1};
+			if (entering)
+				overlay = <AbsoluteFill style={{background: `radial-gradient(60% 45% at ${mix(p, 110, -10)}% 35%, rgba(255,210,140,0.95), rgba(255,120,60,0.5) 45%, rgba(255,120,60,0) 75%)`, opacity: Math.sin(p * Math.PI), mixBlendMode: 'screen', pointerEvents: 'none'}} />;
+			break;
+		}
+		case 'whiteout': {
+			// video-shotcraft «white-flash-logo-simplify-cut»: the frame burns to white, then the clean new frame comes out of it.
+			style = {opacity: entering ? (p > 0.45 ? 1 : 0) : p > 0.45 ? 0 : 1, filter: entering ? undefined : `brightness(${mix(p, 1, 2.4)})`};
+			if (entering) overlay = <AbsoluteFill style={{background: '#FFFFFF', opacity: p < 0.45 ? p / 0.45 : 1 - (p - 0.45) / 0.55, pointerEvents: 'none'}} />;
+			break;
+		}
 		case 'flash':
 			style = {opacity: entering ? p : 1 - p};
 			if (entering) overlay = <AbsoluteFill style={{background: 'radial-gradient(70% 50% at 50% 45%, rgba(230,255,250,0.9), rgba(45,212,191,0.35) 60%, rgba(45,212,191,0) 100%)', opacity: Math.sin(p * Math.PI) * 0.55, mixBlendMode: 'screen'}} />;
 			break;
 	}
 	// the page turn needs the old scene above the new one (it is what turns away)
-	const outer: React.CSSProperties = passedProps.kind === 'page' && !entering ? {zIndex: 2} : {};
+	const outer: React.CSSProperties = (passedProps.kind === 'page' || passedProps.kind === 'barn') && !entering ? {zIndex: 2} : {};
 	return (
 		<AbsoluteFill style={outer}>
 			<AbsoluteFill style={style}>{children}</AbsoluteFill>
@@ -284,6 +347,12 @@ export const presentationFor = (t: TransitionKind): TransitionPresentation<any> 
 		case 'ink':
 		case 'pixel':
 		case 'brush':
+		case 'blinds':
+		case 'barn':
+		case 'glitch':
+		case 'lift':
+		case 'leak':
+		case 'whiteout':
 			return motion(t);
 		default:
 			return fade();

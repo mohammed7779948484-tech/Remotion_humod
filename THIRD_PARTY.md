@@ -32,6 +32,11 @@ swapped quickly if that ever changes. Columns: **Swap if monetized?** = what a p
 | `pipeline/qa/film-review.ts` (independent reviewer) | Huashu Motion `skills/huashu-motion/references/verification.md` | MIT | rules adapted | no |
 | 22 new library pieces marked *Apache-2.0* in their `schema.ts` (`blur-slide`, `marker-underline`, `outline-word-fill`, `typewriter-retype`, `word-roll`, `pill-slot`, `glitch-status`, `brace-reveal`, `list-reveal`, `chip-select`, `voice-wave`, `type-filter`, `spotlight`, `scan-bracket`, `annotate-circle`, `timeline-travel`, `scroll-brake`, `text-mask`, `beat-steps`, `stroke-build`, `camera-creep`, `page-cam`) | video-shotcraft recipe cards | Apache-2.0 | re-implemented from the recipe (RTL, per word) | no |
 | `src/library/agpl/{bar-chart,line-chart,pie-chart,kpi-grid}` + `_openmontage/charts/` | OpenMontage `remotion-composer/src/components/charts/` | **AGPL-3.0** | copied (edits listed in `_openmontage/NOTICE.md`) + wrappers | **review** (same as the other AGPL parts) |
+| **Round 3 (Dec 24, 2026): the rest of video-shotcraft** | | | | |
+| 76 more library pieces marked *Apache-2.0* in their `schema.ts` `source` (the remaining recipe cards of typography, ui-entrance, effects, interaction, opening, outro, rhythm, camera, data and the transition components), plus `page-cam` presets `graze` / `steep` | video-shotcraft `references/shots/**` | Apache-2.0 © Vincentwei1021 | re-implemented from the recipe for 9:16 and Arabic (word by word, never letter by letter) | no |
+| Transitions `blinds`, `barn`, `glitch`, `lift`, `leak`, `whiteout` in `src/engine/transitions.tsx` | video-shotcraft `wipe-transitions`, `page-turn-transitions`, `tear-streak-transitions`, `bottom-push-stack-wipe`, `transition-hidden-cut`, `white-flash-logo-simplify-cut` | Apache-2.0 | re-implemented | no |
+| Jump-cut keys (`jumps` in `directorItems`, `camera-jump`) | video-shotcraft `rhythm-interrupt-moves` | Apache-2.0 | re-implemented | no |
+| `src/library/_shared/kit.tsx`, `src/engine/ComponentPreview.tsx`, `pipeline/library-sheet.ts` | own | own | — | no |
 
 ## Assets
 
@@ -41,6 +46,7 @@ swapped quickly if that ever changes. Columns: **Swap if monetized?** = what a p
 | `public/audio/sfx/kit/mixkit-*.wav` (6) | Mixkit via video-shotcraft | Mixkit SFX Free License | no |
 | `public/audio/music/{calm-tech,focus-minimal,bright-step,playful-spark,gentle-story}.mp3` | Huashu Motion library `music-v1` | author dedication, any use incl. commercial; no warranty against content-ID matches | check claims; keep a licensed alternative ready |
 | `public/lottie/text-to-lottie-sample.json` | Text to Lottie | MIT © 2026 Diffusion Studio | no |
+| `public/lottie/check-done.json` | own (written for the demo, layer 3) | own | no |
 
 ## Reference material (read by the agent, not imported)
 
