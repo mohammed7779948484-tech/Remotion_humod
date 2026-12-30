@@ -16,6 +16,7 @@ What a person without any Google AI plan can do in the Gemini app at the end of 
 - July 2026 table: free tier allows video uploads up to 5 minutes and audio uploads up to 10 minutes; 100 notebooks with 50 sources each — [9to5Google](https://9to5google.com/2026/07/04/gemini-app-free-plus-pro-features/?extended-comments=1) (read 2026-12-30)
 - Earlier, Google cut free Nano Banana image prompts from three to two per day and said caps "may change frequently" (date of change not given) — [AOL](https://www.aol.com/articles/google-cuts-free-nano-banana-150520578.html) (read 2026-12-30)
 - Personalized image generation became free on 29 Jun 2026 for eligible US users only — [Android Authority](https://www.androidauthority.com/gemini-personalized-image-generation-now-free-3682608/) (read 2026-12-30)
+- Sources in answers: when sources are available, a "Sources" button shows at the bottom of the response or inline; it opens a panel with the links. "Not all responses include related links or sources"; no button means no links for that answer — [View related sources from Gemini Apps](https://support.google.com/gemini/answer/14143489?hl=en) (read 2026-12-30)
 
 ## Why it fits حمّودي
 Free, phone, Arabic prompts. Two clear everyday uses: fix a product photo for a small shop; turn a long voice note (≤10 min) into written points. Each has one before/after result.

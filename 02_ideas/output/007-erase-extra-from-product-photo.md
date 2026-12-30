@@ -1,7 +1,7 @@
 ---
 title: "امسح الشي الزايد من صورة منتجك بـ Gemini"
 description: "أداة Erase في تعديل الصور بـ Gemini تشيل الكيس والسلك والفوضى من خلف المنتج"
-status: picked
+status: scripted
 day: 2027-01-20
 kind: mission
 tool: "Gemini — تعديل الصور (Nano Banana)"

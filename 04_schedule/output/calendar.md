@@ -18,13 +18,13 @@ One Reel a day. Status: `empty | idea | scripted | filmed | published`. Edit in 
 | 2027-01-11 | الإثنين | مهمة | [027 سيرة في 10 دقايق](../../02_ideas/output/027-arabic-cv-phone.md) | [سكربت](../../03_scripts/output/2027-01-11-arabic-cv-phone.md) | scripted |
 | 2027-01-12 | الثلاثاء | مهمة | [001 مقابلة عمل تجريبية بلا حد مع ChatGPT](../../02_ideas/output/001-mock-interview-chatgpt.md) | [سكربت](../../03_scripts/output/2027-01-12-mock-interview-chatgpt.md) | scripted |
 | 2027-01-13 | الأربعاء | مهمة | [033 بدون نت؟ عادي](../../02_ideas/output/033-camera-translate-offline.md) | [سكربت](../../03_scripts/output/2027-01-13-camera-translate-offline.md) | scripted |
-| 2027-01-14 | الخميس | يوميات | [005 يوميات حمّودي: Gemini agent وصل أمريكا.. وإحنا؟](../../02_ideas/output/005-diary-gemini-agent-not-here.md) | — | idea |
-| 2027-01-15 | الجمعة | مهمة | [029 البوست جاهز](../../02_ideas/output/029-whatsapp-product-post.md) | — | idea |
-| 2027-01-16 | السبت | مهمة | [030 منيو بدون مصمم](../../02_ideas/output/030-cafe-menu-canva.md) | — | idea |
-| 2027-01-17 | الأحد | مقارنة | [011 جواب بمصادر لبحثك المدرسي: Perplexity ضد Gemini](../../02_ideas/output/011-sourced-answer-perplexity-vs-gemini.md) | — | idea |
-| 2027-01-18 | الإثنين | فشل | [012 المهمة فشلت: ترجمة CapCut التلقائية صارت بفلوس — وهذا البديل المجاني](../../02_ideas/output/012-failure-capcut-captions-paid.md) | — | idea |
-| 2027-01-19 | الثلاثاء | مهمة | [038 المحاضرة بالعربي](../../02_ideas/output/038-english-pdf-to-arabic.md) | — | idea |
-| 2027-01-20 | الأربعاء | مهمة | [007 امسح الشي الزايد من صورة منتجك بـ Gemini](../../02_ideas/output/007-erase-extra-from-product-photo.md) | — | idea |
+| 2027-01-14 | الخميس | يوميات | [005 يوميات حمّودي: Gemini agent وصل أمريكا.. وإحنا؟](../../02_ideas/output/005-diary-gemini-agent-not-here.md) | [سكربت](../../03_scripts/output/2027-01-14-diary-gemini-agent-not-here.md) | scripted |
+| 2027-01-15 | الجمعة | مهمة | [029 البوست جاهز](../../02_ideas/output/029-whatsapp-product-post.md) | [سكربت](../../03_scripts/output/2027-01-15-whatsapp-product-post.md) | scripted |
+| 2027-01-16 | السبت | مهمة | [030 منيو بدون مصمم](../../02_ideas/output/030-cafe-menu-canva.md) | [سكربت](../../03_scripts/output/2027-01-16-cafe-menu-canva.md) | scripted |
+| 2027-01-17 | الأحد | مقارنة | [011 جواب بمصادر لبحثك المدرسي: Perplexity ضد Gemini](../../02_ideas/output/011-sourced-answer-perplexity-vs-gemini.md) | [سكربت](../../03_scripts/output/2027-01-17-sourced-answer-perplexity-vs-gemini.md) | scripted |
+| 2027-01-18 | الإثنين | فشل | [012 المهمة فشلت: ترجمة CapCut التلقائية صارت بفلوس — وهذا البديل المجاني](../../02_ideas/output/012-failure-capcut-captions-paid.md) | [سكربت](../../03_scripts/output/2027-01-18-failure-capcut-captions-paid.md) | scripted |
+| 2027-01-19 | الثلاثاء | مهمة | [038 المحاضرة بالعربي](../../02_ideas/output/038-english-pdf-to-arabic.md) | [سكربت](../../03_scripts/output/2027-01-19-english-pdf-to-arabic.md) | scripted |
+| 2027-01-20 | الأربعاء | مهمة | [007 امسح الشي الزايد من صورة منتجك بـ Gemini](../../02_ideas/output/007-erase-extra-from-product-photo.md) | [سكربت](../../03_scripts/output/2027-01-20-erase-extra-from-product-photo.md) | scripted |
 | 2027-01-21 | الخميس | مقارنة | [032 مين يشيل أحسن؟](../../02_ideas/output/032-background-removers-compared.md) | — | idea |
 | 2027-01-22 | الجمعة | فشل | [025 يفهم صنعاني؟](../../02_ideas/output/025-voice-note-yemeni-dialect-test.md) | — | idea |
 | 2027-01-23 | السبت | مهمة | [035 دفترك صار جدول](../../02_ideas/output/035-handwritten-list-to-sheet.md) | — | idea |

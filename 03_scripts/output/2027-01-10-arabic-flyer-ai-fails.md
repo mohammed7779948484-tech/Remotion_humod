@@ -16,7 +16,7 @@ skill_counter: "9/100"
 
 ## اللقطات
 ### 1 · hook (1.5 ث)
-- يظهر: `hook` · look `slam` · لون coral · حروف عربية تتفكك وتطيح من بوستر
+- يظهر: `hook` · look `slam` · variant `mistake` · لون coral · حروف عربية تتفكك وتطيح من بوستر، وبعدها «المهمة فشلت» تضرب الشاشة
 - يقول: «المهمة فشلت.»
 - الشاشة: kicker — · headline «المهمة فشلت» · accent «فشلت» · sub —
 - الوجه: oops · enter

@@ -1,7 +1,7 @@
 ---
 title: "منيو بدون مصمم"
 description: "منيو مطبوع لكافيه/بوفية صغيرة من الجوال"
-status: picked
+status: scripted
 day: 2027-01-16
 kind: mission
 tool: "Canva Free"

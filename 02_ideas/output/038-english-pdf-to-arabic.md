@@ -1,7 +1,7 @@
 ---
 title: "المحاضرة بالعربي"
 description: "ترجمة صفحة من PDF إنجليزي إلى عربي مع اختبار هل التنسيق يبقى"
-status: picked
+status: scripted
 day: 2027-01-19
 kind: mission
 tool: "iLovePDF (ترجمة PDF)"

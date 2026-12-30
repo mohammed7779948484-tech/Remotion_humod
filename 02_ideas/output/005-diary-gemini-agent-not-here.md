@@ -1,7 +1,7 @@
 ---
 title: "يوميات حمّودي: Gemini agent وصل أمريكا.. وإحنا؟"
 description: "خبر 14 ديسمبر بصدق: الوكيل الجديد في 4 دول بس، وهذا اللي نقدر نستخدمه اليوم"
-status: picked
+status: scripted
 day: 2027-01-14
 kind: diary
 tool: "Gemini app (Agent tab vs Live)"

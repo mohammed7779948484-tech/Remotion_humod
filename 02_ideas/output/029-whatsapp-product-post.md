@@ -1,7 +1,7 @@
 ---
 title: "البوست جاهز"
 description: "منشور منتج جاهز من داخل الواتساب نفسه بـMeta AI"
-status: picked
+status: scripted
 day: 2027-01-15
 kind: mission
 tool: "Meta AI داخل WhatsApp"

@@ -1,7 +1,7 @@
 ---
 title: "المهمة فشلت: ترجمة CapCut التلقائية صارت بفلوس — وهذا البديل المجاني"
 description: "الكابشن التلقائي في CapCut صار Pro؛ Gemini المجاني يفرّغ لك كلام المقطع نص عربي"
-status: picked
+status: scripted
 day: 2027-01-18
 kind: failure
 tool: "CapCut (فشل) → Gemini (بديل)"

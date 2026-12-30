@@ -18,6 +18,9 @@ How a script in `03_scripts/` must read so the motion agent can build it (format
 - `الوجه`: neutral, cocky, think, oops, happy, smug (+ action: enter, abshir, point, think, celebrate, levelUp)
 - `ملفات`: what Mohammed must supply (proof screenshot, real output). Mark each `[نتيجة حقيقية مطلوبة: …]`
 
+## Hook rotation
+The hook template has looks `card`, `slam`, `split` and variants `pain`, `result`, `flip`, `mistake`, `comment`. Two days in a row never share a hook look, and no look is used more than 3 times in any 7 days. Write the look and the variant in the hook's «يظهر» line.
+
 ## Device
 Steps are written for the viewer, not for Mohammed's phone. Use Android menu names by default (most of the audience in Yemen and the Gulf uses Android). Add one short iPhone line only where the menus really differ. Never make a script wait on which phone Mohammed has.
 

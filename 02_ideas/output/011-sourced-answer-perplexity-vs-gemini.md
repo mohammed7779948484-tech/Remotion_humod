@@ -1,7 +1,7 @@
 ---
 title: "جواب بمصادر لبحثك المدرسي: Perplexity ضد Gemini"
 description: "أي أداة مجانية تعطيك جواب ومعه روابط تقدر تتأكد منها"
-status: picked
+status: scripted
 day: 2027-01-17
 kind: comparison
 tool: "Perplexity (مجاني) · Gemini"

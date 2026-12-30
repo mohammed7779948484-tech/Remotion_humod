@@ -16,6 +16,7 @@ A free Gemini Live update: you give several spoken requests in one go, it works 
 - Free on Android and iOS, no Google AI plan needed; "rolling out worldwide wherever Live works"; Memory needed to remember unfinished tasks — [Android Headlines](https://www.androidheadlines.com/2026/12/gemini-live-background-tasks-free-android-ios-update.html) (read 2026-12-30)
 - Listed on the Free plan; excluded regions: EEA, UK, Switzerland, Nigeria; 18+ — [Momentic summary of Gemini release notes](https://momenticmarketing.com/ai-updates/gemini-live-tasks-2026-12-b) (read 2026-12-30)
 - Gemini agent (new Agent tab) launched 14 Dec 2026, "free for all users", but only in the US, Canada, Australia and South Korea; more countries "early next year" — [9to5Google](https://9to5google.com/2026/12/15/googles-gemini-agent-will-win-because-its-already-everywhere/) (read 2026-12-30)
+- Re-check: Gemini agent still listed for Australia, Canada, South Korea and the US only, free "for all users" there; phone calls US only; more countries "early next year" (article 16 Dec 2026) — [9to5Google](https://9to5google.com/2026/12/16/gemini-agent-rollout/) (read 2026-12-30). Not to be confused with Gemini Spark, a separate paid agent for Google AI Pro/Ultra in 160+ countries (31 Jul 2026) — [eWeek](https://www.eweek.com/news/google-gemini-spark-india-expansion/) (read 2026-12-30)
 
 ## Why it fits حمّودي
 Free, phone, voice in Arabic (if Arabic is among the 70+, غير مؤكد). Shop owners: camera → stock list in Sheets. One result: a real Sheet made from pointing the camera at a shelf.
