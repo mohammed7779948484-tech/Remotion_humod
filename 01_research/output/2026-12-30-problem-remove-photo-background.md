@@ -22,3 +22,7 @@ Free, phone, no language barrier, one visual result: before/after of a real prod
 
 ## Risks
 iPhone-only for the built-in path; Android path needs its own check. Fine edges (hair, glass) may fail.
+
+## Re-check (read 2026-12-30, for script 2027-01-21)
+- Photoroom's daily-limits page still gives no numbers: Background Remover is a Free Utility with a daily limit "much lower" than paid, and a separate export limit applies; no mention of a watermark — [Photoroom help: daily limits](https://help.photoroom.com/en/articles/15934542-daily-usage-limits) (read 2026-12-30). Numbers and watermark stay غير مؤكد.
+- Android built-in: 9to5Google (Feb 2023, secondary source) reports Samsung Gallery in One UI 5.1 lets you long-press a subject to lift it from the background, then copy, save or share it on a transparent background; it says it may work only on some Galaxy models (S23 reported, S22 Ultra not) — [9to5Google](https://9to5google.com/2023/02/13/samsung-one-ui-5-1-object-photo-cutout/) (read 2026-12-30). Samsung's own Gallery AI-tools pages read today don't describe this feature — [Samsung US: AI editing tools in Gallery](https://www.samsung.com/us/support/answer/ANS10000934) (read 2026-12-30). So: on Android this is غير مؤكد per phone; other Android brands not checked.

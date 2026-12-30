@@ -25,13 +25,13 @@ One Reel a day. Status: `empty | idea | scripted | filmed | published`. Edit in 
 | 2027-01-18 | الإثنين | فشل | [012 المهمة فشلت: ترجمة CapCut التلقائية صارت بفلوس — وهذا البديل المجاني](../../02_ideas/output/012-failure-capcut-captions-paid.md) | [سكربت](../../03_scripts/output/2027-01-18-failure-capcut-captions-paid.md) | scripted |
 | 2027-01-19 | الثلاثاء | مهمة | [038 المحاضرة بالعربي](../../02_ideas/output/038-english-pdf-to-arabic.md) | [سكربت](../../03_scripts/output/2027-01-19-english-pdf-to-arabic.md) | scripted |
 | 2027-01-20 | الأربعاء | مهمة | [007 امسح الشي الزايد من صورة منتجك بـ Gemini](../../02_ideas/output/007-erase-extra-from-product-photo.md) | [سكربت](../../03_scripts/output/2027-01-20-erase-extra-from-product-photo.md) | scripted |
-| 2027-01-21 | الخميس | مقارنة | [032 مين يشيل أحسن؟](../../02_ideas/output/032-background-removers-compared.md) | — | idea |
-| 2027-01-22 | الجمعة | فشل | [025 يفهم صنعاني؟](../../02_ideas/output/025-voice-note-yemeni-dialect-test.md) | — | idea |
-| 2027-01-23 | السبت | مهمة | [035 دفترك صار جدول](../../02_ideas/output/035-handwritten-list-to-sheet.md) | — | idea |
-| 2027-01-24 | الأحد | مهمة | [008 خلّ صورة منتجك تتحرك في الحالة — Meta AI داخل واتساب](../../02_ideas/output/008-animate-product-photo-meta-ai.md) | — | idea |
-| 2027-01-25 | الإثنين | مهمة | [002 اقفل محادثاتك في ChatGPT برقم سري](../../02_ideas/output/002-locked-chats-chatgpt.md) | — | idea |
-| 2027-01-26 | الثلاثاء | فشل | [016 جربت صوت عربي مجاني بـ ElevenLabs من اليمن.. إيش صار؟](../../02_ideas/output/016-failure-free-arabic-voice-from-yemen.md) | — | idea |
-| 2027-01-27 | الأربعاء | قائمة | [017 3 أشياء صارت مجانية آخر 2026 وأنت ما دريت](../../02_ideas/output/017-list-free-since-late-2026.md) | — | idea |
+| 2027-01-21 | الخميس | مقارنة | [032 مين يشيل أحسن؟](../../02_ideas/output/032-background-removers-compared.md) | [سكربت](../../03_scripts/output/2027-01-21-background-removers-compared.md) | scripted |
+| 2027-01-22 | الجمعة | فشل | [025 يفهم صنعاني؟](../../02_ideas/output/025-voice-note-yemeni-dialect-test.md) | [سكربت](../../03_scripts/output/2027-01-22-failure-sanaani-voice-note.md) | scripted |
+| 2027-01-23 | السبت | مهمة | [035 دفترك صار جدول](../../02_ideas/output/035-handwritten-list-to-sheet.md) | [سكربت](../../03_scripts/output/2027-01-23-handwritten-list-to-sheet.md) | scripted |
+| 2027-01-24 | الأحد | مهمة | [008 خلّ صورة منتجك تتحرك في الحالة — Meta AI داخل واتساب](../../02_ideas/output/008-animate-product-photo-meta-ai.md) | [سكربت](../../03_scripts/output/2027-01-24-animate-product-photo-meta-ai.md) | scripted |
+| 2027-01-25 | الإثنين | مهمة | [002 اقفل محادثاتك في ChatGPT برقم سري](../../02_ideas/output/002-locked-chats-chatgpt.md) | [سكربت](../../03_scripts/output/2027-01-25-locked-chats-chatgpt.md) | scripted |
+| 2027-01-26 | الثلاثاء | فشل | [016 جربت صوت عربي مجاني بـ ElevenLabs من اليمن.. إيش صار؟](../../02_ideas/output/016-failure-free-arabic-voice-from-yemen.md) | [سكربت](../../03_scripts/output/2027-01-26-failure-free-arabic-voice-from-yemen.md) | scripted |
+| 2027-01-27 | الأربعاء | قائمة | [017 3 أشياء صارت مجانية آخر 2026 وأنت ما دريت](../../02_ideas/output/017-list-free-since-late-2026.md) | [سكربت](../../03_scripts/output/2027-01-27-list-free-since-late-2026.md) | scripted |
 | 2027-01-28 | الخميس | فشل | [036 مو لنا (للحين)](../../02_ideas/output/036-translate-practice-not-arabic.md) | — | idea |
 | 2027-01-29 | الجمعة | مقارنة | [013 ذكاء اصطناعي سعودي باللهجة: HUMAIN Chat ضد ChatGPT](../../02_ideas/output/013-humain-chat-vs-chatgpt-gulf-dialect.md) | — | idea |
 | 2027-01-30 | السبت | مهمة | [031 3 ثواني بس](../../02_ideas/output/031-iphone-lift-background.md) | — | idea |

@@ -1,7 +1,7 @@
 ---
 title: "3 أشياء صارت مجانية آخر 2026 وأنت ما دريت"
 description: "رسائل ChatGPT بلا حد، ملخص صوتي عربي في Gemini Notebook، ومهام Gemini Live المتوازية"
-status: picked
+status: scripted
 day: 2027-01-27
 kind: list
 tool: "ChatGPT · Gemini Notebook · Gemini Live"

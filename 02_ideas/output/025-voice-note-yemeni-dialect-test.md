@@ -1,7 +1,7 @@
 ---
 title: "يفهم صنعاني؟"
 description: "اختبار صريح: هل نسخ الفويس يفهم لهجة يمنية ثقيلة؟"
-status: picked
+status: scripted
 day: 2027-01-22
 kind: failure
 tool: "WhatsApp (نسخ الرسائل الصوتية) + Gemini كبديل"

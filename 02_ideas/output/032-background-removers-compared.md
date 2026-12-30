@@ -1,7 +1,7 @@
 ---
 title: "مين يشيل أحسن؟"
 description: "مقارنة صريحة: 3 طرق مجانية لشيل الخلفية وحدود كل وحدة"
-status: picked
+status: scripted
 day: 2027-01-21
 kind: comparison
 tool: "iPhone Photos vs Photoroom Free vs Canva"

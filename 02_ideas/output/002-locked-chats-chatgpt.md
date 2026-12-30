@@ -1,7 +1,7 @@
 ---
 title: "اقفل محادثاتك في ChatGPT برقم سري"
 description: "التلفون مشترك في البيت؟ ميزة القفل تخفي محادثات معيّنة وما تفتح إلا بالرمز"
-status: picked
+status: scripted
 day: 2027-01-25
 kind: mission
 tool: "ChatGPT — Locked chats"

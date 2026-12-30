@@ -1,7 +1,7 @@
 ---
 title: "دفترك صار جدول"
 description: "صورة دفتر مصاريف المحل تتحول جدول بمجموع تلقائي"
-status: picked
+status: scripted
 day: 2027-01-23
 kind: mission
 tool: "Gemini → Google Sheets"

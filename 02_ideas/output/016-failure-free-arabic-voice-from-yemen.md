@@ -1,7 +1,7 @@
 ---
 title: "جربت صوت عربي مجاني بـ ElevenLabs من اليمن.. إيش صار؟"
 description: "اختبار صادق: هل الخطة المجانية تشتغل من شبكتنا، ولا تنحجب؟"
-status: picked
+status: scripted
 day: 2027-01-26
 kind: failure
 tool: "ElevenLabs (تطبيق الجوال)"

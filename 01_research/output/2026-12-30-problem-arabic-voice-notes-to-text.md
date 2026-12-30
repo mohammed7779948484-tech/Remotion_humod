@@ -22,3 +22,6 @@ Free, already on every phone, no new app, private, works with weak internet (on 
 
 ## Risks
 Dialect accuracy unknown; must use Mohammed's own voice note (consent). If it fails on Yemeni dialect, that is an honest failure episode.
+
+## Re-check (read 2026-12-30, for script 2027-01-22)
+- The official WhatsApp FAQ "How to turn voice message transcripts on or off" (Android and iPhone versions) still could not be fetched (site refused automated access) — [WhatsApp FAQ](https://faq.whatsapp.com/241617298315321/?cms_platform=android) (read 2026-12-30). Arabic support stays on WABetaInfo (secondary); accuracy on Yemeni/Sanaani dialect stays غير مؤكد (this is what script 2027-01-22 tests).
