@@ -57,3 +57,24 @@ test('writes a draft script.ts with numbered steps and the hook rate', () => {
 	assert.match(ts, /skillCounter: \{count: 7, total: 100\}/);
 	assert.doesNotMatch(ts, /الهدية/);
 });
+
+test('fills the props a shot settles, never a result', () => {
+	const md = MD.replace('## اللقطات\n', `## اللقطات
+### 0 · tool-showcase (4 ث)
+- يظهر: \`tool-showcase\` · look \`card\` · أيقونة + chips: «مجاني» · «يقبل PDF»
+- يقول: «الأداة: Gemini.»
+- الشاشة: kicker «الأداة» · headline «تطبيق Gemini مجاني» · accent «مجاني» · sub «يلخص ملفك»
+- الوجه: smug · point
+
+### 9 · proof (4 ث)
+- يظهر: \`proof\` · look \`phone\` · اللقطة الحقيقية
+- يقول: «وهذا هو.»
+- الشاشة: kicker «دليل» · headline «صفحة وحدة» · accent «وحدة» · sub «من الملف نفسه»
+- الوجه: happy · celebrate
+
+`);
+	const ts = ideasToScriptTs(parseIdeasScript(md), '0009-test', 'x.md');
+	assert.match(ts, /template: "tool-showcase".*name: "Gemini", tagline: "يلخص ملفك", icon: "GE", facts: \[\{label: "مجاني", ok: true\}, \{label: "يقبل PDF", ok: true\}\]/);
+	assert.match(ts, /id: "step-1".*app: \{name: "Gemini"\}, ui: \[\{type: "appBar", title: "Gemini"\}\]/);
+	assert.match(ts, /image: "episodes\/0009-test\/proof.png", label: "من الملف نفسه"/);
+});

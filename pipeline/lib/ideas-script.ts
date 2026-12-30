@@ -104,11 +104,57 @@ export const parseIdeasScript = (md: string): IdeasScript => {
 const SCENE_NAMES: Record<string, string> = {'tool-showcase': 'tool', walkthrough: 'step', 'before-after': 'before-after', 'list-ranking': 'list'};
 
 const lit = (v: unknown) => JSON.stringify(v);
-const obj = (o: Record<string, unknown>): string =>
+const obj = (o: Record<string, unknown> | unknown[]): string =>
+	Array.isArray(o)
+		? `[${o.map((v) => (typeof v === 'object' && v !== null ? obj(v as Record<string, unknown>) : lit(v))).join(', ')}]`
+		:
 	`{${Object.entries(o)
 		.filter(([, v]) => v !== undefined)
 		.map(([k, v]) => `${/^[a-z][a-zA-Z0-9]*$/.test(k) ? k : lit(k)}: ${typeof v === 'object' && v !== null ? obj(v as Record<string, unknown>) : lit(v)}`)
 		.join(', ')}}`;
+
+const quotes = (s: string) => [...s.matchAll(/«([^»]+)»/g)].map((m) => m[1].trim());
+const cut = (s: string, n: number) => (s.length > n ? `${s.slice(0, n - 1).trimEnd()}…` : s);
+const LATIN = /[A-Za-z][A-Za-z0-9.+-]*(?:\s+[A-Za-z][A-Za-z0-9.+-]*)*/;
+
+/** The tool the episode is about: the Latin name in the tool-showcase shot (headline, voice-over, description), else its teal word. */
+export const toolName = (shots: IdeasShot[]): string | undefined => {
+	const t = shots.find((x) => x.template === 'tool-showcase');
+	const m = t && (LATIN.exec(t.screen.headline ?? '') ?? LATIN.exec(t.voiceover) ?? LATIN.exec(t.shows));
+	return m ? cut(m[0], 24) : t?.screen.accent ? cut(t.screen.accent, 24) : undefined;
+};
+
+/**
+ * Props the shot already settles, so `validate` only asks for what needs real results.
+ * Never invents a result: walkthrough UI text, proof images and before/after sides stay for the agent
+ * (the proof gets only its expected path, which fails validation until the real screenshot is there).
+ */
+export const autoProps = (x: IdeasShot, c: {id: string; tool?: string; date?: string}): Record<string, unknown> => {
+	const q = quotes(x.shows).filter((s) => s !== 'مهام من الناس على الإنترنت');
+	switch (x.template) {
+		case 'request':
+			return {request: {text: cut(q[0] ?? x.voiceover, 140), platform: 'web'}, reply: 'أبشر'};
+		case 'tool-showcase': {
+			const name = c.tool ?? 'Tool';
+			const facts = q.filter((s) => s.length <= 28).slice(0, 4).map((label) => ({label, ok: true}));
+			return {name, tagline: cut(x.screen.sub ?? x.screen.headline ?? name, 60), icon: name.replace(/[^A-Za-z0-9]/g, '').slice(0, 2).toUpperCase() || name.trim().slice(0, 1) || 'AI', facts: facts.length ? facts : [{label: x.screen.accent ?? name, ok: true}]};
+		}
+		case 'walkthrough':
+			return c.tool ? {app: {name: c.tool}, ui: [{type: 'appBar', title: c.tool}]} : {};
+		case 'proof':
+			return {image: `episodes/${c.id}/proof.png`, label: cut(x.screen.sub ?? x.screen.headline ?? 'النتيجة الحقيقية', 60)};
+		case 'failure':
+			return {reason: cut(x.screen.sub ?? x.voiceover, 80)};
+		case 'diary':
+			return {entry: cut(x.screen.kicker ?? c.date ?? 'يومية', 30)};
+		case 'stat': {
+			const n = /\d+(?:\.\d+)?/.exec(x.screen.headline ?? '');
+			return n ? {value: Number(n[0])} : {};
+		}
+		default:
+			return {};
+	}
+};
 
 /** The draft script.ts source. Props hold only what the shot settles (look, step n/total); the rest is for the motion agent. */
 export const ideasToScriptTs = (s: IdeasScript, id: string, source: string): string => {
@@ -116,12 +162,13 @@ export const ideasToScriptTs = (s: IdeasScript, id: string, source: string): str
 	const steps = s.shots.filter((x) => x.template === 'walkthrough').length;
 	let step = 0;
 	const failure = s.shots.some((x) => x.template === 'failure');
+	const tool = toolName(s.shots);
 	const scenes = s.shots.map((x) => {
 		const base = SCENE_NAMES[x.template] ?? x.template;
 		const k = (used.get(base) ?? 0) + 1;
 		used.set(base, k);
 		const sceneId = x.template === 'walkthrough' ? `step-${k}` : k > 1 ? `${base}-${k}` : base;
-		const props: Record<string, unknown> = {look: x.look};
+		const props: Record<string, unknown> = {look: x.look, ...autoProps(x, {id, tool, date: s.date})};
 		if (x.template === 'walkthrough') props.step = {n: ++step, total: steps};
 		const scene = obj({id: sceneId, template: x.template, voiceover: x.voiceover, ...(x.n === 1 && x.template === 'hook' ? {voiceRate: 1.3} : {}), screen: x.screen, hamoudi: {expression: x.expression, action: x.action}, props});
 		return `\t\t// ${x.n} · ${x.template}${x.seconds ? ` (${x.seconds} s)` : ''}: ${x.shows.replace(/\*\//g, '* /')}\n\t\t${scene},`;
