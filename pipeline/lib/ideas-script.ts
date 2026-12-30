@@ -152,6 +152,11 @@ export const autoProps = (x: IdeasShot, c: {id: string; tool?: string; date?: st
 			const parts = q.length >= 2 ? q : after.split('·').map((s) => s.trim()).filter(Boolean);
 			return parts.length >= 2 ? {items: parts.slice(0, 5).map((s) => ({text: cut(s, 40)}))} : {};
 		}
+		case 'comparison': {
+			const a = /\ba:\s*«([^»]+)»/.exec(x.shows)?.[1];
+			const b = /\bb:\s*«([^»]+)»/.exec(x.shows)?.[1];
+			return a && b ? {a: {name: cut(a, 18)}, b: {name: cut(b, 18)}} : {};
+		}
 		case 'stat': {
 			const n = /\d+(?:\.\d+)?/.exec(x.screen.headline ?? '');
 			return n ? {value: Number(n[0])} : {};

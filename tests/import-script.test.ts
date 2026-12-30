@@ -98,3 +98,9 @@ test('list-ranking items come from the shot: quoted rows, else the · list after
 	assert.deepEqual(autoProps({...base, shows: 'صفين: «النسخ في جوالك» · «حتى واتساب ما يسمعه»'}, {id: 'x'}).items, [{text: 'النسخ في جوالك'}, {text: 'حتى واتساب ما يسمعه'}]);
 	assert.equal(autoProps({...base, shows: 'قائمة'}, {id: 'x'}).items, undefined);
 });
+
+test('comparison sides come from a: «…» · b: «…»; the rows and winner stay for the real test', async () => {
+	const {autoProps} = await import('../pipeline/lib/ideas-script');
+	const p = autoProps({n: 1, template: 'comparison', voiceover: '', screen: {}, expression: 'neutral', action: 'idle', shows: 'a: «Perplexity» · b: «Gemini» · winner: [يُختار بعد التجربة]'}, {id: 'x'});
+	assert.deepEqual(p, {a: {name: 'Perplexity'}, b: {name: 'Gemini'}});
+});
