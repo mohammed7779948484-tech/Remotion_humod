@@ -20,4 +20,4 @@ Do NOT load: other scripts beyond the previous day's (for the series hook and th
 - `output/YYYY-MM-DD-<slug>.md`
 
 ## Check
-A reader can answer from the script alone: the hook (≤1.5 s), the one benefit, every step as one imperative, which results are `[نتيجة حقيقية مطلوبة]`, total time ≤ 55 s, and every tool fact links a research note.
+Run `python -I _tools/check_scripts.py` (accent is a headline word, hook ≤ 1.5 s, total 40–55 s); it writes `output/check.md`. Then a person reads it: A reader can answer from the script alone: the hook (≤1.5 s), the one benefit, every step as one imperative, which results are `[نتيجة حقيقية مطلوبة]`, total time ≤ 55 s, and every tool fact links a research note.

@@ -30,7 +30,7 @@ skill_counter: "2/100"
 ### 3 · tool-showcase (5 ث)
 - يظهر: `tool-showcase` · look `card` · أيقونة Gemini Notebook + شيبس: «مجاني» · «50 مصدر لكل دفتر» · «تطبيق جوال»
 - يقول: «الأداة: Gemini Notebook. مجاني… ويشتغل على ملفك أنت.»
-- الشاشة: kicker «الأداة» · headline «Gemini Notebook» · accent «مجاني» · sub «كان اسمه NotebookLM»
+- الشاشة: kicker «الأداة» · headline «Gemini Notebook مجاني» · accent «مجاني» · sub «كان اسمه NotebookLM»
 - الوجه: smug · point
 
 ### 4 · walkthrough (3 ث)
@@ -67,7 +67,7 @@ skill_counter: "2/100"
 ### 9 · before-after (6 ث)
 - يظهر: `before-after` · look `side` · بطاقتين: يسار سؤال وإجابته «صفحة X»، يمين صفحة X من الملزمة والسطر معلّم
 - يقول: «بس لا تصدّق على طول… افتح الصفحة، وتأكد.»
-- الشاشة: kicker «تأكد بنفسك» · headline «افتح الصفحة» · accent «تأكد» · sub —
+- الشاشة: kicker «تأكد بنفسك» · headline «افتح الصفحة وتأكد» · accent «وتأكد» · sub —
 - الوجه: think · think
 - ملفات: [نتيجة حقيقية مطلوبة: لقطة سؤال واحد + لقطة الصفحة نفسها من الملزمة اللي فيها الإجابة]
 

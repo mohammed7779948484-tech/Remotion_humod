@@ -30,7 +30,7 @@ skill_counter: "4/100"
 ### 3 · tool-showcase (5 ث)
 - يظهر: `tool-showcase` · look `card` · أيقونة Gemini + شيبس: «مجاني» · «تطبيق بالعربي» · «ترفع لين 10 ملفات»
 - يقول: «قبل يومين: كيف تذاكر. اليوم: متى. الأداة… Gemini.»
-- الشاشة: kicker «الأداة» · headline «Gemini» · accent «متى» · sub «تكملة حلقة الملزمة»
+- الشاشة: kicker «الأداة» · headline «Gemini: متى تذاكر» · accent «متى» · sub «تكملة حلقة الملزمة»
 - الوجه: smug · point
 
 ### 4 · walkthrough (3 ث)
@@ -54,13 +54,13 @@ skill_counter: "4/100"
 ### 7 · walkthrough (4 ث)
 - يظهر: `walkthrough` · look `focus` · الكاميرا تقرب على خانتين فاضيتين في البرومبت: [التاريخ] و[المادة] تتعبّى
 - يقول: «اكتب تاريخ اليوم… والمادة الأصعب.»
-- الشاشة: kicker «خطوة 4» · headline «التاريخ والمادة» · accent «الأصعب» · sub —
+- الشاشة: kicker «خطوة 4» · headline «التاريخ والمادة الأصعب» · accent «الأصعب» · sub —
 - الوجه: think · point
 
 ### 8 · walkthrough (3 ث)
 - يظهر: `walkthrough` · look `focus` · نص البرومبت (مختصر) وزر الإرسال ينضغط
 - يقول: «الصق البرومبت… وأرسل.»
-- الشاشة: kicker «خطوة 5» · headline «الصق وأرسل» · accent «أرسل» · sub «البرومبت كامل على واتساب»
+- الشاشة: kicker «خطوة 5» · headline «الصق وأرسل» · accent «وأرسل» · sub «البرومبت كامل على واتساب»
 - الوجه: cocky · point
 
 ### 9 · proof (5 ث)
@@ -73,7 +73,7 @@ skill_counter: "4/100"
 ### 10 · before-after (5 ث)
 - يظهر: `before-after` · look `slider` · قبل: صورة جدول المثال · بعد: الخطة؛ خط teal يمسح بينهم
 - يقول: «من صورة جدول… لخطة كاملة.»
-- الشاشة: kicker «قبل وبعد» · headline «من صورة لخطة» · accent «خطة» · sub —
+- الشاشة: kicker «قبل وبعد» · headline «من صورة لخطة» · accent «لخطة» · sub —
 - الوجه: smug · point
 - ملفات: [نتيجة حقيقية مطلوبة: صورة جدول المثال اللي صوّرها محمد + لقطة الخطة نفسها]
 

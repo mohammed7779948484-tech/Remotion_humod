@@ -24,13 +24,13 @@ skill_counter: "9/100"
 ### 2 · request (4.5 ث)
 - يظهر: `request` · look `card` · بطاقة مشكلة من «مهام من الناس على الإنترنت»: «صفحة كاملة لازم أكتبها في الجوال من جديد»
 - يقول: «مهمة جديدة وصلت. صفحة كاملة… تكتبها من أولها؟ أبشر.»
-- الشاشة: kicker «مهمة جديدة وصلت» · headline «تكتبها من جديد؟» · accent «من جديد» · sub «مهام من الناس على الإنترنت»
+- الشاشة: kicker «مهمة جديدة وصلت» · headline «تكتبها من جديد؟» · accent «جديد» · sub «مهام من الناس على الإنترنت»
 - الوجه: think · abshir
 
 ### 3 · tool-showcase (4.5 ث)
 - يظهر: `tool-showcase` · look `spotlight` · أيقونة Google Lens + chips: «يقرأ العربي» · «30 نوع كتابة» · «من الكاميرا»
 - يقول: «الأداة: Google Lens. يقرأ العربي… من الصورة.»
-- الشاشة: kicker «الأداة» · headline «Google Lens» · accent «العربي» · sub «من تطبيق Google أو الكاميرا»
+- الشاشة: kicker «الأداة» · headline «Google Lens يقرأ العربي» · accent «العربي» · sub «من تطبيق Google أو الكاميرا»
 - الوجه: smug · point
 
 ### 4 · walkthrough (3 ث)
@@ -56,7 +56,7 @@ skill_counter: "9/100"
 ### 7 · walkthrough (3 ث)
 - يظهر: `walkthrough` · look `focus` · زر «نسخ» ينضغط، والنص يطير لتطبيق الملاحظات وينلصق
 - يقول: «انسخ… والصق في الملاحظات.»
-- الشاشة: kicker «خطوة 4» · headline «انسخ والصق» · accent «الصق» · sub —
+- الشاشة: kicker «خطوة 4» · headline «انسخ والصق» · accent «والصق» · sub —
 - الوجه: neutral · point
 
 ### 8 · proof (5 ث)

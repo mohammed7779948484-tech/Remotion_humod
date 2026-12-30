@@ -36,25 +36,25 @@ skill_counter: "1/100"
 ### 4 · tool-showcase (6 ث)
 - يظهر: `tool-showcase` · look `card` · أيقونة ChatGPT + بطاقة «قائمة الدول المدعومة» واليمن عليها علامة ✓، وتحتها شيبس: السعودية · الإمارات · عمان · الكويت · قطر · البحرين
 - يقول: «واحد: ChatGPT. قائمة دوله الرسمية… فيها اليمن. وكمان الخليج كله.»
-- الشاشة: kicker «1» · headline «ChatGPT» · accent «اليمن» · sub «قائمة OpenAI الرسمية»
+- الشاشة: kicker «1» · headline «ChatGPT في اليمن» · accent «اليمن» · sub «قائمة OpenAI الرسمية»
 - الوجه: happy · point
 
 ### 5 · tool-showcase (5 ث)
 - يظهر: `tool-showcase` · look `card` · أيقونة Gemini + شيبس: «اليمن ✓» · «العربي مدعوم»
 - يقول: «اثنين: Gemini. اليمن في القائمة… والعربي مدعوم.»
-- الشاشة: kicker «2» · headline «Gemini» · accent «العربي» · sub «صفحة مساعدة Google»
+- الشاشة: kicker «2» · headline «Gemini يدعم العربي» · accent «العربي» · sub «صفحة مساعدة Google»
 - الوجه: happy · point
 
 ### 6 · tool-showcase (5 ث)
 - يظهر: `tool-showcase` · look `card` · أيقونة Gemini Notebook وسهم يربطها ببطاقة Gemini من اللقطة اللي قبل
 - يقول: «ثلاثة: Gemini Notebook. يمشي على نفس قائمة Gemini… يعني اليمن معه.»
-- الشاشة: kicker «3» · headline «Gemini Notebook» · accent «نفس» · sub «نفس قائمة دول Gemini»
+- الشاشة: kicker «3» · headline «Gemini Notebook: نفس القائمة» · accent «نفس» · sub «نفس قائمة دول Gemini»
 - الوجه: think · point
 
 ### 7 · tool-showcase (6 ث)
 - يظهر: `tool-showcase` · look `spotlight` · أيقونة Meta AI في النص، وحولها تدور: واتساب · إنستغرام · فيسبوك · ماسنجر
 - يقول: «أربعة: Meta AI. نزل بالعربي في اليمن… من فبراير 2025. داخل واتساب نفسه.»
-- الشاشة: kicker «4» · headline «Meta AI» · accent «واتساب» · sub «بالعربي من فبراير 2025»
+- الشاشة: kicker «4» · headline «Meta AI في واتساب» · accent «واتساب» · sub «بالعربي من فبراير 2025»
 - الوجه: cocky · point
 
 ### 8 · proof (5 ث)

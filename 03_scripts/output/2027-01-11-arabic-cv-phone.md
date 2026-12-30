@@ -30,7 +30,7 @@ skill_counter: "10/100"
 ### 3 · tool-showcase (5 ث)
 - يظهر: `tool-showcase` · look `card` · أيقونة Canva + شيبس: «مجاني» · «على الجوال» · «قوالب عربية»
 - يقول: «الأداة: Canva. فيها قوالب سيرة عربية… وتشتغل من الجوال.»
-- الشاشة: kicker «الأداة» · headline «Canva» · accent «عربية» · sub «قوالب سيرة بالعربي»
+- الشاشة: kicker «الأداة» · headline «Canva: قوالب عربية» · accent «عربية» · sub «قوالب سيرة بالعربي»
 - الوجه: smug · point
 
 ### 4 · walkthrough (4.5 ث)

@@ -30,7 +30,7 @@ skill_counter: "8/100"
 ### 3 · tool-showcase (4.5 ث)
 - يظهر: `tool-showcase` · look `card` · بطاقة ChatGPT + chips: «المجاني» · «اليمن في القائمة الرسمية» · «عربي وإنجليزي»
 - يقول: «الأداة: ChatGPT. المجاني… واليمن في قائمته الرسمية.»
-- الشاشة: kicker «الأداة» · headline «ChatGPT» · accent «المجاني» · sub «الكتابة فيه بلا حد (مع حماية من الإساءة)»
+- الشاشة: kicker «الأداة» · headline «ChatGPT المجاني» · accent «المجاني» · sub «الكتابة فيه بلا حد (مع حماية من الإساءة)»
 - الوجه: smug · point
 
 ### 4 · walkthrough (3 ث)

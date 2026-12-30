@@ -14,7 +14,7 @@ How a script in `03_scripts/` must read so the motion agent can build it (format
 ## Each shot carries
 - `يظهر`: what is shown (template + look, what the motion UI shows)
 - `يقول`: voice-over in Mohammed's dialect (short sentences, 2–6 words, no فصحى; «إيش»، «مو»، «طيب»، «كذا»، «بس»، «وكمان»)
-- `الشاشة`: kicker / headline (2–4 words) / accent (ONE teal word) / sub
+- `الشاشة`: kicker / headline (2–4 words) / accent (ONE teal word) / sub. The accent must be one of the headline's own words, written exactly as in the headline («وأرسل» is not «أرسل»); the engine refuses anything else. `python -I _tools/check_scripts.py` checks it
 - `الوجه`: neutral, cocky, think, oops, happy, smug (+ action: enter, abshir, point, think, celebrate, levelUp)
 - `ملفات`: what Mohammed must supply (proof screenshot, real output). Mark each `[نتيجة حقيقية مطلوبة: …]`
 
