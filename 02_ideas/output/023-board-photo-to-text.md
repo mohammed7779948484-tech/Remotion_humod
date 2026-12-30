@@ -1,7 +1,7 @@
 ---
 title: "صوّر وانسخ"
 description: "تحويل صورة صفحة مطبوعة عربية إلى نص تنسخه — وتجربة الخط اليدوي بصراحة"
-status: picked
+status: scripted
 day: 2027-01-09
 kind: mission
 tool: "Google Lens"

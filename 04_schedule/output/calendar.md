@@ -11,13 +11,13 @@ One Reel a day. Status: `empty | idea | scripted | filmed | published`. Edit in 
 | 2027-01-04 | الإثنين | مقارنة | [010 مين يفهم لهجتنا؟ ChatGPT ضد Gemini ضد Meta AI](../../02_ideas/output/010-dialect-test-three-ais.md) | [سكربت](../../03_scripts/output/2027-01-04-dialect-test-three-ais.md) | scripted |
 | 2027-01-05 | الثلاثاء | مهمة | [006 ملزمتك صارت بودكاست عربي في دقيقتين](../../02_ideas/output/006-notebook-arabic-podcast.md) | [سكربت](../../03_scripts/output/2027-01-05-notebook-arabic-podcast.md) | scripted |
 | 2027-01-06 | الأربعاء | فشل | [009 المهمة فشلت: كلّمت ChatGPT في واتساب وما رد](../../02_ideas/output/009-failure-chatgpt-left-whatsapp.md) | [سكربت](../../03_scripts/output/2027-01-06-failure-chatgpt-left-whatsapp.md) | scripted |
-| 2027-01-07 | الخميس | مهمة | [022 30 صفحة في صفحة](../../02_ideas/output/022-pdf-one-page-summary.md) | — | idea |
-| 2027-01-08 | الجمعة | مهمة | [028 رد على الإعلان](../../02_ideas/output/028-job-ad-to-email.md) | — | idea |
-| 2027-01-09 | السبت | مهمة | [023 صوّر وانسخ](../../02_ideas/output/023-board-photo-to-text.md) | — | idea |
-| 2027-01-10 | الأحد | فشل | [026 العربي انكسر](../../02_ideas/output/026-arabic-flyer-ai-fails.md) | — | idea |
-| 2027-01-11 | الإثنين | مهمة | [027 سيرة في 10 دقايق](../../02_ideas/output/027-arabic-cv-phone.md) | — | idea |
-| 2027-01-12 | الثلاثاء | مهمة | [001 مقابلة عمل تجريبية بلا حد مع ChatGPT](../../02_ideas/output/001-mock-interview-chatgpt.md) | — | idea |
-| 2027-01-13 | الأربعاء | مهمة | [033 بدون نت؟ عادي](../../02_ideas/output/033-camera-translate-offline.md) | — | idea |
+| 2027-01-07 | الخميس | مهمة | [022 30 صفحة في صفحة](../../02_ideas/output/022-pdf-one-page-summary.md) | [سكربت](../../03_scripts/output/2027-01-07-pdf-one-page-summary.md) | scripted |
+| 2027-01-08 | الجمعة | مهمة | [028 رد على الإعلان](../../02_ideas/output/028-job-ad-to-email.md) | [سكربت](../../03_scripts/output/2027-01-08-job-ad-to-email.md) | scripted |
+| 2027-01-09 | السبت | مهمة | [023 صوّر وانسخ](../../02_ideas/output/023-board-photo-to-text.md) | [سكربت](../../03_scripts/output/2027-01-09-board-photo-to-text.md) | scripted |
+| 2027-01-10 | الأحد | فشل | [026 العربي انكسر](../../02_ideas/output/026-arabic-flyer-ai-fails.md) | [سكربت](../../03_scripts/output/2027-01-10-arabic-flyer-ai-fails.md) | scripted |
+| 2027-01-11 | الإثنين | مهمة | [027 سيرة في 10 دقايق](../../02_ideas/output/027-arabic-cv-phone.md) | [سكربت](../../03_scripts/output/2027-01-11-arabic-cv-phone.md) | scripted |
+| 2027-01-12 | الثلاثاء | مهمة | [001 مقابلة عمل تجريبية بلا حد مع ChatGPT](../../02_ideas/output/001-mock-interview-chatgpt.md) | [سكربت](../../03_scripts/output/2027-01-12-mock-interview-chatgpt.md) | scripted |
+| 2027-01-13 | الأربعاء | مهمة | [033 بدون نت؟ عادي](../../02_ideas/output/033-camera-translate-offline.md) | [سكربت](../../03_scripts/output/2027-01-13-camera-translate-offline.md) | scripted |
 | 2027-01-14 | الخميس | يوميات | [005 يوميات حمّودي: Gemini agent وصل أمريكا.. وإحنا؟](../../02_ideas/output/005-diary-gemini-agent-not-here.md) | — | idea |
 | 2027-01-15 | الجمعة | مهمة | [029 البوست جاهز](../../02_ideas/output/029-whatsapp-product-post.md) | — | idea |
 | 2027-01-16 | السبت | مهمة | [030 منيو بدون مصمم](../../02_ideas/output/030-cafe-menu-canva.md) | — | idea |

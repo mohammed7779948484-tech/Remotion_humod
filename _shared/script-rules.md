@@ -18,6 +18,9 @@ How a script in `03_scripts/` must read so the motion agent can build it (format
 - `الوجه`: neutral, cocky, think, oops, happy, smug (+ action: enter, abshir, point, think, celebrate, levelUp)
 - `ملفات`: what Mohammed must supply (proof screenshot, real output). Mark each `[نتيجة حقيقية مطلوبة: …]`
 
+## Device
+Steps are written for the viewer, not for Mohammed's phone. Use Android menu names by default (most of the audience in Yemen and the Gulf uses Android). Add one short iPhone line only where the menus really differ. Never make a script wait on which phone Mohammed has.
+
 ## Language
 Numbers exact («10 ثواني»), never «شوية». English only for tool names. «…» before a twist. Fixed phrases: «أبشر»، «مهمة جديدة وصلت»، «Skill جديد انفتح»، «اكتب مهمتي الجاية». The name «حمّودي» is never on-screen live text.
 

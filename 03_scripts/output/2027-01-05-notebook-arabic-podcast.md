@@ -38,7 +38,7 @@ skill_counter: "6/100"
 - مصدر كل chip: [Gemini Notebook وصوت عربي](../../01_research/output/2026-12-30-gemini-notebook-audio-arabic.md)
 
 ### 4 · walkthrough (4 ث)
-- يظهر: `walkthrough` · look `phone` · تطبيق Gemini، زر Notebook جديد ينضغط (الأسماء والأماكن نسخة من شاشات محمد الحقيقية، بموشن جرافيك)
+- يظهر: `walkthrough` · look `phone` · تطبيق Gemini، زر Notebook جديد ينضغط (الأسماء من مصدر البحث، ومكان الزر من لقطة محمد كمرجع، بموشن جرافيك)
 - يقول: «افتح Gemini. سوّ Notebook جديد.»
 - الشاشة: kicker «الخطوة 1» · headline «Notebook جديد» · accent «جديد»
 - الوجه: think · point

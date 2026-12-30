@@ -1,7 +1,7 @@
 ---
 title: "سيرة في 10 دقايق"
 description: "سيرة ذاتية عربية مرتبة من الجوال بقالب مجاني"
-status: picked
+status: scripted
 day: 2027-01-11
 kind: mission
 tool: "Canva"

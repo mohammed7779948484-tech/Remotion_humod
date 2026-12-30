@@ -89,7 +89,7 @@ skill_counter: "1/100"
 ```
 أنا من اليمن وأول مرة أستخدمك. عرّفني في 5 أسطر بس إيش تقدر تسوي لي في دراستي أو شغلي، بكلام بسيط، وبعدها أعطني 3 أمثلة أجربها الحين. جاوبني بالعربي.
 ```
-1. افتح صفحة الأداة الرسمية ونزّلها من المتجر الرسمي بس (لا تنزل نسخ من برا):
+1. افتح صفحة الأداة الرسمية ونزّلها من Google Play بس (على الآيفون: App Store)، ولا تنزل نسخ من برا:
    - ChatGPT · قائمة الدول: https://help.openai.com/en/articles/7947663-chatgpt-supported-countries
    - Gemini · قائمة الدول واللغات: https://support.google.com/gemini/answer/13575153
    - Gemini Notebook · الأسئلة الشائعة: https://support.google.com/notebooklm/answer/16269187

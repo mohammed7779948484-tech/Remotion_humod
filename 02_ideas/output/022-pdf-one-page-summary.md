@@ -1,7 +1,7 @@
 ---
 title: "30 صفحة في صفحة"
 description: "تلخيص PDF طويل في صفحة وحدة مع أرقام الصفحات"
-status: picked
+status: scripted
 day: 2027-01-07
 kind: mission
 tool: "Gemini app (رفع ملف)"

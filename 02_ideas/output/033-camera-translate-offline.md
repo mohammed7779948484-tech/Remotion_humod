@@ -1,7 +1,7 @@
 ---
 title: "بدون نت؟ عادي"
 description: "ترجمة كتالوج جهاز إنجليزي بالكاميرا والجوال على وضع الطيران"
-status: picked
+status: scripted
 day: 2027-01-13
 kind: mission
 tool: "Google Translate (الكاميرا، بدون نت)"

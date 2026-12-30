@@ -1,7 +1,7 @@
 ---
 title: "مقابلة عمل تجريبية بلا حد مع ChatGPT"
 description: "تدرّب على مقابلة عمل كاملة بالكتابة، لأن رسائل ChatGPT المجانية صارت بلا حد"
-status: picked
+status: scripted
 day: 2027-01-12
 kind: mission
 tool: "ChatGPT (مجاني)"

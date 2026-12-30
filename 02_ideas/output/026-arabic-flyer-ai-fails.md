@@ -1,7 +1,7 @@
 ---
 title: "العربي انكسر"
 description: "أدوات الصور بالذكاء الاصطناعي تكتب «عرض خاص» بحروف مكسرة — وحل حمّودي"
-status: picked
+status: scripted
 day: 2027-01-10
 kind: failure
 tool: "ChatGPT (إنشاء الصور) / Gemini / Meta AI"

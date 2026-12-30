@@ -1,7 +1,7 @@
 ---
 title: "رد على الإعلان"
 description: "إيميل تقديم على وظيفة مفصّل على الإعلان نفسه في دقيقة"
-status: picked
+status: scripted
 day: 2027-01-08
 kind: mission
 tool: "ChatGPT Free"
