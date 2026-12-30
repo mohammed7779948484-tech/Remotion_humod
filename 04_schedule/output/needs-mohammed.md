@@ -8,7 +8,7 @@ Each script also lists these at its top and under «الملفات المطلو�
 
 ## By day
 - [ ] 12-31 «شغال في اليمن؟»: re-check the 4 official country lists; try one Arabic request in ChatGPT, Gemini, Gemini Notebook, Meta AI on your phone (any that fails is dropped and said honestly); OK with «من جوال في اليمن» on screen? The episode file is ready on the engine branch (`episodes/0004-ai-apps-in-yemen`): only the 4 screenshots are left, saved as `proof-chatgpt.png`, `proof-gemini.png`, `proof-notebook.png`, `proof-meta-ai.png` in `public/episodes/0004-ai-apps-in-yemen/`.
-- [ ] 01-01 «ملزمتك تصير اختبار»: does free Gemini Notebook make 10 correct Arabic MCQs with page numbers from a ~20-page Arabic ملزمة? Which ملزمة can be shown? A screenshot of the button names (the motion UI uses Android names).
+- [ ] 01-01 «ملزمتك تصير اختبار»: does free Gemini Notebook make 10 correct Arabic MCQs with page numbers from a ~20-page Arabic ملزمة? Which ملزمة can be shown? A screenshot of the button names (the motion UI uses Android names). The episode file is ready on the engine branch (`episodes/0005-exam-notes-to-quiz`): only `proof.png`, `before-question.png`, `after-page.png` in `public/episodes/0005-exam-notes-to-quiz/` are left.
 - [ ] 01-02 «الفويس صار كلام»: is Arabic offered in WhatsApp voice transcripts? A screenshot of the menu path (steps already use Android names); how well a 2-minute dialect voice note comes out.
 - [ ] 01-03 «جدولك جاهز»: photo upload in free Gemini; does the plan match a mock timetable («جدول مثال», no names)?
 - [ ] 01-04 «مين يفهم لهجتنا؟»: send the same sentence to ChatGPT, Gemini, Meta AI the same day, screenshot each; your ranking + one-line reason writes the winner shot.
