@@ -29,7 +29,7 @@ export type IdeasShot = {
 	seconds?: number;
 };
 
-export type IdeasScript = {title: string; date?: string; skillCount?: number; shots: IdeasShot[]; notes: string[]};
+export type IdeasScript = {title: string; date?: string; skillCount?: number; skillCategory?: string; gift?: boolean; shots: IdeasShot[]; notes: string[]};
 
 const frontmatter = (md: string): Record<string, string> => {
 	const m = /^---\n([\s\S]*?)\n---/.exec(md);
@@ -98,7 +98,8 @@ export const parseIdeasScript = (md: string): IdeasScript => {
 		};
 	});
 	const sc = /^(\d+)\s*\/\s*\d+/.exec(fm.skill_counter ?? '');
-	return {title: fm.title ?? 'عنوان داخلي', date: fm.date, skillCount: sc ? Number(sc[1]) : undefined, shots, notes};
+	const cat = (fm.skill_category ?? /\b(?:category|Skill category|الفئة)\b[^\n]{0,12}?`?(study|work|design|media|business|code)`?/i.exec(md)?.[1])?.toLowerCase();
+	return {title: fm.title ?? 'عنوان داخلي', date: fm.date, skillCount: sc ? Number(sc[1]) : undefined, skillCategory: cat, gift: /^## الهدية \(واتساب\)/m.test(md), shots, notes};
 };
 
 const SCENE_NAMES: Record<string, string> = {'tool-showcase': 'tool', walkthrough: 'step', 'before-after': 'before-after', 'list-ranking': 'list'};
@@ -129,7 +130,7 @@ export const toolName = (shots: IdeasShot[]): string | undefined => {
  * Never invents a result: walkthrough UI text, proof images and before/after sides stay for the agent
  * (the proof gets only its expected path, which fails validation until the real screenshot is there).
  */
-export const autoProps = (x: IdeasShot, c: {id: string; tool?: string; date?: string}): Record<string, unknown> => {
+export const autoProps = (x: IdeasShot, c: {id: string; tool?: string; date?: string; title?: string; skillName?: string; skillCategory?: string; gift?: boolean}): Record<string, unknown> => {
 	const q = quotes(x.shows).filter((s) => s !== 'مهام من الناس على الإنترنت');
 	switch (x.template) {
 		case 'request':
@@ -140,12 +141,23 @@ export const autoProps = (x: IdeasShot, c: {id: string; tool?: string; date?: st
 			const facts = q.filter((s) => s.length <= 28).slice(0, 4).map((label) => ({label, ok: true}));
 			return {name, tagline: cut(x.screen.sub ?? x.screen.headline ?? name, 60), icon: name.replace(/[^A-Za-z0-9]/g, '').slice(0, 2).toUpperCase() || name.trim().slice(0, 1) || 'AI', facts: facts.length ? facts : [{label: x.screen.accent ?? name, ok: true}]};
 		}
-		case 'walkthrough':
-			return c.tool ? {app: {name: c.tool}, ui: [{type: 'appBar', title: c.tool}]} : {};
+		case 'walkthrough': {
+			if (!c.tool) return {};
+			const buttons = q.filter((s) => s.length <= 28).slice(0, 3).map((label) => ({type: 'button', label}));
+			return {app: {name: c.tool}, ui: [{type: 'appBar', title: c.tool}, ...buttons], ...(buttons.length ? {tap: {target: 1, atSec: 1}} : {})};
+		}
 		case 'proof':
 			return {image: `episodes/${c.id}/proof.png`, label: cut(x.screen.sub ?? x.screen.headline ?? 'النتيجة الحقيقية', 60)};
 		case 'failure':
 			return {reason: cut(x.screen.sub ?? x.voiceover, 80)};
+		case 'outro': {
+			const m = /Skill جديد انفتح\s*✓?\s*(\d+)\s*\/\s*(\d+)/.exec(`${x.screen.kicker ?? ''} ${x.shows}`);
+			return {
+				variant: 'next-mission',
+				...(m ? {skill: {name: cut(c.skillName ?? c.title ?? 'Skill', 40), category: c.skillCategory ?? 'study', count: Number(m[1]), total: Number(m[2])}} : {}),
+				...(c.gift ? {gift: 'whatsapp'} : {}),
+			};
+		}
 		case 'diary':
 			return {entry: cut(x.screen.kicker ?? c.date ?? 'يومية', 30)};
 		case 'list-ranking': {
@@ -178,9 +190,10 @@ export const ideasToScenes = (s: IdeasScript, id: string): {scene: Record<string
 		const k = (used.get(base) ?? 0) + 1;
 		used.set(base, k);
 		const sceneId = x.template === 'walkthrough' ? `step-${k}` : k > 1 ? `${base}-${k}` : base;
-		const props: Record<string, unknown> = {look: x.look, ...autoProps(x, {id, tool, date: s.date})};
+		const props: Record<string, unknown> = {look: x.look, ...autoProps(x, {id, tool, date: s.date, title: s.title, skillCategory: s.skillCategory, gift: s.gift})};
+		const screen = props.skill && /Skill جديد انفتح/.test(x.screen.kicker ?? '') ? {...x.screen, kicker: undefined} : x.screen;
 		if (x.template === 'walkthrough') props.step = {n: ++step, total: steps};
-		return {shot: x, scene: {id: sceneId, template: x.template, voiceover: x.voiceover, ...(x.n === 1 && x.template === 'hook' ? {voiceRate: 1.3} : {}), screen: x.screen, hamoudi: {expression: x.expression, action: x.action}, props}};
+		return {shot: x, scene: {id: sceneId, template: x.template, voiceover: x.voiceover, ...(x.n === 1 && x.template === 'hook' ? {voiceRate: 1.3} : {}), screen, hamoudi: {expression: x.expression, action: x.action}, props}};
 	});
 };
 

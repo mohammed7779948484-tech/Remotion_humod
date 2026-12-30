@@ -34,7 +34,7 @@ export default defineTemplate(
 							<KineticText text={tagline} style="rise" stagger={2} startFrame={12} fontSize={38} fontWeight={600} color={COLORS.textMuted} />
 						</div>
 					</div>
-					<div dir="rtl" style={{position: 'absolute', top: big ? 1060 : 900, left: SAFE.text.left, width: SAFE.text.right - SAFE.text.left, display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 18}}>
+					<div dir="rtl" style={{position: 'absolute', top: big ? 1060 : 900, left: SAFE.text.left, width: SAFE.rightRail.left - 20 - SAFE.text.left, display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 18}}>
 						{facts.map((f, i) => {
 							const at = 26 + i * 10;
 							const s = springAt(frame, fps, 'bouncy', at);
@@ -47,7 +47,7 @@ export default defineTemplate(
 						})}
 					</div>
 					{price ? (
-						<div style={{position: 'absolute', top: big ? 1300 : 1140, left: SAFE.text.left, width: SAFE.text.right - SAFE.text.left, display: 'flex', justifyContent: 'center'}}>
+						<div style={{position: 'absolute', top: big ? 1300 : 1140, left: SAFE.text.left, width: SAFE.rightRail.left - 20 - SAFE.text.left, display: 'flex', justifyContent: 'center'}}>
 							<div data-qa-text="price" dir="rtl" style={{fontFamily: FONT_FAMILY, fontSize: 44, fontWeight: 900, color: COLORS.navy, background: COLORS.accent, padding: '10px 40px', borderRadius: RADIUS.pill, scale: String(mix(springAt(frame, fps, 'snappy', 26 + facts.length * 10), 0, 1))}}>
 								{price}
 							</div>

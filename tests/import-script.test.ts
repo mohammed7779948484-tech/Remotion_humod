@@ -119,3 +119,36 @@ test('screen words keep a run of Latin words together, so «Meta AI» never read
 	assert.deepEqual(screenWords('ChatGPT في اليمن'), ['ChatGPT', 'في', 'اليمن']);
 	assert.deepEqual(screenWords('30 ← 1'), ['30', '←', '1']);
 });
+
+test('outro gets the Skill badge from its kicker (no duplicate kicker) and the WhatsApp gift; steps get their buttons', async () => {
+	const {ideasToScriptObject} = await import('../pipeline/lib/ideas-script');
+	const md = `${MD.replace('## اللقطات\n', `## اللقطات
+### 0 · tool-showcase (4 ث)
+- يظهر: \`tool-showcase\` · look \`card\` · أيقونة
+- يقول: «الأداة: Gemini.»
+- الشاشة: kicker «الأداة» · headline «Gemini مجاني» · accent «مجاني» · sub —
+- الوجه: smug · point
+
+### 4 · walkthrough (3 ث)
+- يظهر: \`walkthrough\` · look \`phone\` · زر «دفتر جديد» ينضغط
+- يقول: «سوّ دفتر جديد.»
+- الشاشة: kicker «خطوة 3» · headline «دفتر جديد» · accent «جديد» · sub —
+- الوجه: neutral · point
+
+### 5 · outro (5 ث)
+- يظهر: \`outro\` · look \`celebrate\` · شارة «Skill جديد انفتح ✓ 7/100» (category \`study\`)
+- يقول: «Skill جديد انفتح.»
+- الشاشة: kicker «Skill جديد انفتح ✓ 7/100» · headline «اكتب مهمتي الجاية» · accent «مهمتي» · sub —
+- الوجه: happy · levelUp
+
+`)}
+`;
+	const draft = ideasToScriptObject(parseIdeasScript(md), '0009-test');
+	const outro = draft.scenes.find((s) => s.template === 'outro') as {screen: {kicker?: string}; props: Record<string, unknown>};
+	assert.deepEqual(outro.props.skill, {name: '30 صفحة في صفحة', category: 'study', count: 7, total: 100});
+	assert.equal(outro.props.gift, 'whatsapp');
+	assert.equal(outro.screen.kicker, undefined);
+	const step = draft.scenes.find((s) => s.id === 'step-1') as {props: {ui: unknown[]; tap?: unknown}};
+	assert.deepEqual(step.props.ui[1], {type: 'button', label: 'دفتر جديد'});
+	assert.deepEqual(step.props.tap, {target: 1, atSec: 1});
+});
