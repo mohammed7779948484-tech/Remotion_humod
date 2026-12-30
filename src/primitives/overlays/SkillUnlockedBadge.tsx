@@ -55,7 +55,7 @@ export const SkillUnlockedBadge: React.FC<{
 			<div style={{display: 'flex', alignItems: 'center', gap: 12, fontSize: 36, fontWeight: 700, color: COLORS.textMuted}}>
 				<span style={{width: 16, height: 16, borderRadius: 999, background: SKILL_COLORS[category]}} />
 				<span>{name}</span>
-				<span style={{fontSize: 26}}>· {SKILL_LABELS_AR[category]}</span>
+				<span style={{fontSize: 30}}>· {SKILL_LABELS_AR[category]}</span>
 				{stars > 0 ? <span style={{color: COLORS.accent}}>{'★'.repeat(stars)}</span> : null}
 			</div>
 			{requester ? <div style={{fontSize: 30, color: COLORS.textMuted}}>بطلب من {requester}</div> : null}

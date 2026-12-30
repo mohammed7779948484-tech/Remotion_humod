@@ -35,7 +35,7 @@ export default defineScript({
 			voiceover: 'فتحت الصفحات الرسمية. أربع أدوات… فيها اليمن.',
 			screen: {kicker: 'من المصدر الرسمي', headline: 'أربع أدوات', accent: 'أربع', sub: 'قوائم الدول الرسمية'},
 			hamoudi: {expression: 'smug', action: 'point'},
-			props: {look: 'stack', items: [{text: 'ChatGPT'}, {text: 'Gemini'}, {text: 'Notebook', note: 'من Gemini'}, {text: 'Meta AI'}]},
+			props: {look: 'stack', items: [{text: 'ChatGPT'}, {text: 'Gemini'}, {text: 'Notebook', note: 'Gemini'}, {text: 'Meta AI'}]},
 		},
 		{
 			id: 'tool-chatgpt',
@@ -93,7 +93,7 @@ export default defineScript({
 			id: 'outro',
 			template: 'outro',
 			voiceover: 'Skill جديد انفتح… واحد من مية. اكتب مهمتي الجاية.',
-			screen: {kicker: 'Skill جديد انفتح ✓ 1/100', headline: 'اكتب مهمتي الجاية', accent: 'مهمتي', sub: 'الروابط الرسمية على واتساب'},
+			screen: {headline: 'اكتب مهمتي الجاية', accent: 'مهمتي', sub: 'الروابط الرسمية على واتساب'},
 			hamoudi: {expression: 'happy', action: 'levelUp', placement: 'center'},
 			props: {look: 'celebrate', variant: 'next-mission', skill: {name: 'أدوات الذكاء في اليمن', category: 'work', count: 1, total: 100}, gift: 'whatsapp'},
 		},

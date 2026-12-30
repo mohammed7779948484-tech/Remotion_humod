@@ -47,7 +47,7 @@ export default defineTemplate(
 					</div>
 				</Depth>
 				<Depth z={1.05}>
-					<div dir="rtl" style={{position: 'absolute', top: 560, left: SAFE.text.left + 60, width: SAFE.text.right - SAFE.text.left - 60, display: 'flex', flexDirection: 'column', gap: 22}}>
+					<div dir="rtl" style={{position: 'absolute', top: 560, left: SAFE.text.left + 20, width: SAFE.rightRail.left - 20 - (SAFE.text.left + 20), display: 'flex', flexDirection: 'column', gap: 22}}>
 						{items.map((it, i) => {
 							const s = springAt(frame, fps, 'smooth', at(i));
 							const hot = highlight === i;
