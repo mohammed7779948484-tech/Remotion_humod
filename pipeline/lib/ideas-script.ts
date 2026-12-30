@@ -135,7 +135,8 @@ export const autoProps = (x: IdeasShot, c: {id: string; tool?: string; date?: st
 		case 'request':
 			return {request: {text: cut(q[0] ?? x.voiceover, 140), platform: 'web'}, reply: 'أبشر'};
 		case 'tool-showcase': {
-			const name = c.tool ?? 'Tool';
+			const own = LATIN.exec(x.screen.headline ?? '') ?? LATIN.exec(x.voiceover);
+			const name = own ? cut(own[0], 24) : (c.tool ?? 'Tool');
 			const facts = q.filter((s) => s.length <= 28).slice(0, 4).map((label) => ({label, ok: true}));
 			return {name, tagline: cut(x.screen.sub ?? x.screen.headline ?? name, 60), icon: name.replace(/[^A-Za-z0-9]/g, '').slice(0, 2).toUpperCase() || name.trim().slice(0, 1) || 'AI', facts: facts.length ? facts : [{label: x.screen.accent ?? name, ok: true}]};
 		}

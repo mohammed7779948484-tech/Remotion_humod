@@ -1,7 +1,7 @@
 import React from 'react';
 import {interpolate, useCurrentFrame, useVideoConfig} from 'remotion';
 import {BEAT, COLORS, EASE, ease, mix, MOTION, springAt, type KineticStyle} from '../../brand';
-import {bareWord, splitWords} from '../../schema/text';
+import {bareWord, screenWords} from '../../schema/text';
 
 const hasLatin = (w: string) => /[A-Za-z0-9]/.test(w);
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
@@ -28,7 +28,7 @@ export type KineticTextProps = {
 
 /** Frames until the last word has landed, per style. */
 export const kineticFrames = (text: string, style: KineticStyle = 'rise', stagger: number = MOTION.wordStagger) => {
-	const n = splitWords(text).length;
+	const n = screenWords(text).length;
 	if (style === 'slam') return BEAT.base + 2;
 	if (style === 'typewriter') return n * (stagger + 2) + 2;
 	if (style === 'marker') return Math.max(0, n - 1) * stagger + MOTION.wordIn + BEAT.base;
@@ -56,7 +56,7 @@ export const KineticText: React.FC<KineticTextProps> = ({
 }) => {
 	const frame = useCurrentFrame() - startFrame;
 	const {fps} = useVideoConfig();
-	const words = splitWords(text);
+	const words = screenWords(text);
 	const accentWord = accent ? bareWord(accent.trim()) : undefined;
 	const accentColor = failAccent ? COLORS.fail : COLORS.accent;
 	const typeStagger = style === 'typewriter' ? stagger + 2 : stagger;
@@ -77,7 +77,7 @@ export const KineticText: React.FC<KineticTextProps> = ({
 		<span dir="rtl" style={{fontSize, fontWeight, lineHeight, color, ...lineStyle, ...css}}>
 			{words.map((w, i) => {
 				const f = frame - i * typeStagger;
-				const isAccent = accentWord !== undefined && bareWord(w) === accentWord;
+				const isAccent = accentWord !== undefined && w.split(' ').some((part) => bareWord(part) === accentWord);
 				const latin = hasLatin(w);
 				let wordStyle: React.CSSProperties = {display: 'inline-block', unicodeBidi: latin ? 'isolate' : undefined};
 				let inner: React.CSSProperties | null = null;

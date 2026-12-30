@@ -104,3 +104,18 @@ test('comparison sides come from a: «…» · b: «…»; the rows and winner s
 	const p = autoProps({n: 1, template: 'comparison', voiceover: '', screen: {}, expression: 'neutral', action: 'idle', shows: 'a: «Perplexity» · b: «Gemini» · winner: [يُختار بعد التجربة]'}, {id: 'x'});
 	assert.deepEqual(p, {a: {name: 'Perplexity'}, b: {name: 'Gemini'}});
 });
+
+test('each tool-showcase shot names its own tool, not the first one', async () => {
+	const {autoProps} = await import('../pipeline/lib/ideas-script');
+	const shot = {n: 5, template: 'tool-showcase', voiceover: 'اثنين: Gemini.', screen: {headline: 'Gemini يدعم العربي', accent: 'العربي'}, expression: 'happy', action: 'point', shows: 'أيقونة'} as const;
+	assert.equal(autoProps(shot, {id: 'x', tool: 'ChatGPT'}).name, 'Gemini');
+	assert.equal(autoProps({...shot, voiceover: 'ثلاثة', screen: {headline: 'نفس القائمة'}}, {id: 'x', tool: 'ChatGPT'}).name, 'ChatGPT');
+});
+
+test('screen words keep a run of Latin words together, so «Meta AI» never reads «AI Meta» in RTL', async () => {
+	const {screenWords} = await import('../src/schema/text');
+	assert.deepEqual(screenWords('Meta AI في واتساب'), ['Meta AI', 'في', 'واتساب']);
+	assert.deepEqual(screenWords('Gemini Notebook: نفس القائمة'), ['Gemini Notebook:', 'نفس', 'القائمة']);
+	assert.deepEqual(screenWords('ChatGPT في اليمن'), ['ChatGPT', 'في', 'اليمن']);
+	assert.deepEqual(screenWords('30 ← 1'), ['30', '←', '1']);
+});
