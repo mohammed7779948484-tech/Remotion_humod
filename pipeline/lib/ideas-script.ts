@@ -156,23 +156,39 @@ export const autoProps = (x: IdeasShot, c: {id: string; tool?: string; date?: st
 	}
 };
 
-/** The draft script.ts source. Props hold only what the shot settles (look, step n/total); the rest is for the motion agent. */
-export const ideasToScriptTs = (s: IdeasScript, id: string, source: string): string => {
+/** The draft scenes, one per shot: props hold only what the shot settles; the rest is for the motion agent. */
+export const ideasToScenes = (s: IdeasScript, id: string): {scene: Record<string, unknown>; shot: IdeasShot}[] => {
 	const used = new Map<string, number>();
 	const steps = s.shots.filter((x) => x.template === 'walkthrough').length;
 	let step = 0;
-	const failure = s.shots.some((x) => x.template === 'failure');
 	const tool = toolName(s.shots);
-	const scenes = s.shots.map((x) => {
+	return s.shots.map((x) => {
 		const base = SCENE_NAMES[x.template] ?? x.template;
 		const k = (used.get(base) ?? 0) + 1;
 		used.set(base, k);
 		const sceneId = x.template === 'walkthrough' ? `step-${k}` : k > 1 ? `${base}-${k}` : base;
 		const props: Record<string, unknown> = {look: x.look, ...autoProps(x, {id, tool, date: s.date})};
 		if (x.template === 'walkthrough') props.step = {n: ++step, total: steps};
-		const scene = obj({id: sceneId, template: x.template, voiceover: x.voiceover, ...(x.n === 1 && x.template === 'hook' ? {voiceRate: 1.3} : {}), screen: x.screen, hamoudi: {expression: x.expression, action: x.action}, props});
-		return `\t\t// ${x.n} · ${x.template}${x.seconds ? ` (${x.seconds} s)` : ''}: ${x.shows.replace(/\*\//g, '* /')}\n\t\t${scene},`;
+		return {shot: x, scene: {id: sceneId, template: x.template, voiceover: x.voiceover, ...(x.n === 1 && x.template === 'hook' ? {voiceRate: 1.3} : {}), screen: x.screen, hamoudi: {expression: x.expression, action: x.action}, props}};
 	});
+};
+
+const scriptHead = (s: IdeasScript, id: string) => ({
+	meta: {id, title: s.title, kind: 'mission'},
+	voice: {provider: 'auto', rate: 1.15},
+	hamoudi: {stage: 2, skills: []},
+	...(s.skillCount !== undefined ? {skillCounter: {count: s.skillCount, total: 100}} : {}),
+	sound: {music: 'soft-pad', sfx: true},
+});
+
+/** The same draft as a plain object (what `defineScript` receives), for checking without writing a file. */
+export const ideasToScriptObject = (s: IdeasScript, id: string) => ({...scriptHead(s, id), scenes: ideasToScenes(s, id).map((x) => x.scene)});
+
+/** The draft script.ts source. */
+export const ideasToScriptTs = (s: IdeasScript, id: string, source: string): string => {
+	const failure = s.shots.some((x) => x.template === 'failure');
+	const head = scriptHead(s, id);
+	const scenes = ideasToScenes(s, id).map(({shot: x, scene}) => `\t\t// ${x.n} · ${x.template}${x.seconds ? ` (${x.seconds} s)` : ''}: ${x.shows.replace(/\*\//g, '* /')}\n\t\t${obj(scene)},`);
 	return `import {defineScript} from '../../src/schema';
 
 /**
@@ -182,13 +198,15 @@ export const ideasToScriptTs = (s: IdeasScript, id: string, source: string): str
  * Every «[نتيجة حقيقية مطلوبة]» in the source must be a real result before \`final\`.
  */
 export default defineScript({
-	meta: ${obj({id, title: s.title, kind: 'mission'})},
-	voice: {provider: 'auto', rate: 1.15},
-	hamoudi: {stage: 2, skills: []},
-	${s.skillCount !== undefined ? `skillCounter: {count: ${s.skillCount}, total: 100},\n\t` : ''}sound: {music: 'soft-pad', sfx: true},
+${Object.entries(head)
+	.map(([k, v]) => `\t${k}: ${obj(v as Record<string, unknown>)},`)
+	.join('\n')}
 	scenes: [
 ${scenes.join('\n')}
 	],
 });
 ${failure ? '// Failure episode: keep the counter, coral, «المهمة فشلت» (philosophy).\n' : ''}`;
 };
+
+/** What a script still needs from Mohammed: the «[نتيجة حقيقية مطلوبة: …]» items, in order. */
+export const neededResults = (md: string): string[] => [...new Set([...md.matchAll(/\[نتيجة حقيقية مطلوبة:\s*([^\]]+)\]/g)].map((m) => m[1].trim()))];

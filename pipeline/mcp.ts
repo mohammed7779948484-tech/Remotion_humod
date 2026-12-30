@@ -5,7 +5,7 @@
 import {McpServer} from '@modelcontextprotocol/sdk/server/mcp.js';
 import {StdioServerTransport} from '@modelcontextprotocol/sdk/server/stdio.js';
 import {z} from 'zod';
-import {importScript, describeTemplate, listTemplates, newEpisode, newShot, previewScene, render, report, validate, describeComponent, listComponents, listSounds} from './tools';
+import {importScript, readiness, describeTemplate, listTemplates, newEpisode, newShot, previewScene, render, report, validate, describeComponent, listComponents, listSounds} from './tools';
 
 const text = (x: unknown) => ({content: [{type: 'text' as const, text: typeof x === 'string' ? x : JSON.stringify(x, null, 2)}]});
 const guard = async (fn: () => unknown) => {
@@ -33,6 +33,11 @@ server.registerTool(
 	'import_script',
 	{description: 'Draft episodes/<slug>/script.ts from a script written on the ideas branch (03_scripts/output/*.md): one scene per shot with voice-over, screen text, face and look; template props are left to fill.', inputSchema: {file: z.string().describe('path to the ideas-branch script .md'), slug: z.string().describe('NNNN-short-slug')}},
 	({file, slug}) => guard(() => importScript(file, slug)),
+);
+server.registerTool(
+	'readiness',
+	{description: 'Readiness board for a folder of ideas-branch scripts (03_scripts/output): per script, the template props an import-script draft still lacks and how many real results Mohammed must supply.', inputSchema: {dir: z.string().describe('folder of ideas-branch scripts'), out: z.string().optional().describe('write the board as markdown here')}},
+	({dir, out}) => guard(() => readiness(dir, out)),
 );
 server.registerTool('new_shot', {description: 'Create a one-off custom shot folder src/custom-shots/<x-name>/ (schema.ts + index.tsx) that registers itself.', inputSchema: {id: z.string().describe('x-short-name')}}, ({id}) => guard(() => newShot(id)));
 server.registerTool('validate', {description: 'Validate a script file and estimate scene durations. No audio, no render.', inputSchema: {script: z.string().describe('path, e.g. episodes/0002-x/script.ts')}}, ({script}) => guard(() => validate(script)));

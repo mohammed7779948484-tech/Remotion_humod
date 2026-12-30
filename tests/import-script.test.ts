@@ -78,3 +78,15 @@ test('fills the props a shot settles, never a result', () => {
 	assert.match(ts, /id: "step-1".*app: \{name: "Gemini"\}, ui: \[\{type: "appBar", title: "Gemini"\}\]/);
 	assert.match(ts, /image: "episodes\/0009-test\/proof.png", label: "من الملف نفسه"/);
 });
+
+test('readiness inputs: the plain-object draft and the real results a script still needs', async () => {
+	const {ideasToScriptObject, neededResults} = await import('../pipeline/lib/ideas-script');
+	const {ScriptSchema} = await import('../src/schema');
+	const md = `${MD}\n## الملفات المطلوبة من محمد\n- [نتيجة حقيقية مطلوبة: لقطة الملخص]\n- [نتيجة حقيقية مطلوبة: لقطة الملخص]\n- [نتيجة حقيقية مطلوبة: عدد الصفحات]\n`;
+	assert.deepEqual(neededResults(md), ['لقطة الملخص', 'عدد الصفحات']);
+	const draft = ideasToScriptObject(parseIdeasScript(MD), '0009-test');
+	assert.equal(draft.scenes.length, 3);
+	const r = ScriptSchema.safeParse(draft);
+	assert.ok(!r.success, 'a draft without app/ui props is not valid yet');
+	assert.ok(r.error!.issues.every((i) => i.path[0] === 'scenes'), 'only scene props are missing, never the script head');
+});
