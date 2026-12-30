@@ -95,7 +95,7 @@ const Proof = defineTemplate(
 					)}
 				</Depth>
 				<Depth z={1.3}>
-					<div style={{position: 'absolute', top: look === 'face' ? 520 : 470, left: 300, width: 560, display: 'flex', justifyContent: 'center', gap: 12}}>
+					<div style={{position: 'absolute', top: look === 'face' ? 520 : look === 'phone' ? 508 : 528, left: 300, width: 560, display: 'flex', justifyContent: 'center', gap: 12}}>
 						<Tag tone="accent">الدليل</Tag>
 						{placeholder ? <Tag tone="fail">صورة تجريبية</Tag> : null}
 					</div>
