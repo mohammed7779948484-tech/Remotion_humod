@@ -1,0 +1,59 @@
+/** Ideas-branch script (.md) → draft episode script.ts: `npm test`. */
+import assert from 'node:assert/strict';
+import {test} from 'node:test';
+import {ideasToScriptTs, parseIdeasScript} from '../pipeline/lib/ideas-script';
+
+const MD = `---
+title: "30 صفحة في صفحة"
+date: 2027-01-07
+skill_counter: "7/100"
+---
+# 30 صفحة في صفحة
+
+## اللقطات
+### 1 · hook (1.5 ث)
+- يظهر: \`hook\` · look \`slam\` · كومة أوراق تنضغط
+- يقول: «30 صفحة؟… وحدة!»
+- الشاشة: kicker — · headline «30 ← 1» · accent «1» · sub —
+- الوجه: cocky · enter
+
+### 2 · walkthrough (3 ث)
+- يظهر: \`walkthrough\` · look \`phone\` · التطبيق يفتح
+- يقول: «افتح Gemini.»
+- الشاشة: kicker «خطوة 1» · headline «افتح Gemini» · accent «افتح» · sub —
+- الوجه: neutral · point
+
+### 3 · walkthrough (3 ث)
+- يظهر: \`walkthrough\` · look \`nope\` · زر الإضافة
+- يقول: «ارفع الملف.»
+- الشاشة: kicker «خطوة 2» · headline «ارفع الملف» · accent «ارفع» · sub «PDF»
+- الوجه: grin · point
+
+## الهدية (واتساب)
+لا تُقرأ كلقطة
+`;
+
+test('parses shots, screen layers, face, look and the skill counter', () => {
+	const s = parseIdeasScript(MD);
+	assert.equal(s.title, '30 صفحة في صفحة');
+	assert.equal(s.skillCount, 7);
+	assert.equal(s.shots.length, 3);
+	assert.deepEqual(s.shots[0].screen, {headline: '30 ← 1', accent: '1'});
+	assert.equal(s.shots[0].voiceover, '30 صفحة؟… وحدة!');
+	assert.equal(s.shots[0].look, 'slam');
+	assert.equal(s.shots[0].seconds, 1.5);
+	assert.deepEqual([s.shots[1].expression, s.shots[1].action], ['neutral', 'point']);
+	assert.equal(s.shots[2].screen.sub, 'PDF');
+	assert.equal(s.shots[2].look, undefined, 'unknown look is dropped');
+	assert.equal(s.shots[2].expression, 'neutral', 'unknown face falls back');
+	assert.ok(s.notes.some((n) => n.includes('nope')) && s.notes.some((n) => n.includes('grin')));
+});
+
+test('writes a draft script.ts with numbered steps and the hook rate', () => {
+	const ts = ideasToScriptTs(parseIdeasScript(MD), '0009-test', 'x.md');
+	assert.match(ts, /id: "hook", template: "hook", voiceover: "30 صفحة؟… وحدة!", voiceRate: 1.3/);
+	assert.match(ts, /id: "step-1".*step: \{n: 1, total: 2\}/);
+	assert.match(ts, /id: "step-2".*step: \{n: 2, total: 2\}/);
+	assert.match(ts, /skillCounter: \{count: 7, total: 100\}/);
+	assert.doesNotMatch(ts, /الهدية/);
+});

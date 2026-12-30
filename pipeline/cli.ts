@@ -2,12 +2,12 @@
 /**
  * `npx hamoudi <command>`: the motion agent's tool belt (same tools as the MCP server).
  *   list-templates · describe-template <id> · list-components · describe-component <id> · list-sounds
- *   new-episode <NNNN-slug> · new-shot <x-name>
+ *   new-episode <NNNN-slug> · import-script <ideas.md> <NNNN-slug> · new-shot <x-name>
  *   validate <script> · preview-scene <script> <sceneId> [--clip] · qa <script>
  *   draft <script> · final <script> · report <episode>
  */
 import {Command} from 'commander';
-import {describeComponent, describeTemplate, listComponents, listSounds, listTemplates, newEpisode, newShot, previewScene, render, report, validate} from './tools';
+import {describeComponent, importScript, describeTemplate, listComponents, listSounds, listTemplates, newEpisode, newShot, previewScene, render, report, validate} from './tools';
 
 const out = (x: unknown) => console.log(typeof x === 'string' ? x : JSON.stringify(x, null, 2));
 const program = new Command('hamoudi').description('Hamoudi video system: tools for the motion agent').showHelpAfterError();
@@ -39,6 +39,10 @@ program
 	.option('--kind <kind>', 'mission | discovery | diary', 'mission')
 	.option('--title <title>', 'internal title')
 	.action((slug: string, o: {kind: 'mission' | 'discovery' | 'diary'; title?: string}) => out(newEpisode(slug, o)));
+program
+	.command('import-script <file> <slug>')
+	.description('draft episodes/<slug>/script.ts from a script on the ideas branch (03_scripts/output/*.md): scenes, voice-over, screen text, face and look filled; props left to you')
+	.action((f: string, slug: string) => out(importScript(f, slug)));
 program.command('new-shot <id>').description('create a custom shot folder src/custom-shots/<x-name>/ (one-off coded shot)').action((id: string) => out(newShot(id)));
 program
 	.command('validate <script>')

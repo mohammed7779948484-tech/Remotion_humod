@@ -7,6 +7,7 @@ import path from 'node:path';
 import {z} from 'zod';
 import {COMPONENT_SCHEMAS} from '../src/library/_registry/schemas';
 import {buildTimeline, componentMeta, SFX_IDS, TEMPLATE_SCHEMAS, templateMeta, type ComponentSchemaDef, type VideoProps} from '../src/schema';
+import {ideasToScriptTs, parseIdeasScript} from './lib/ideas-script';
 import {loadScript} from './lib/load-script';
 import {ensureDir, OUT, ROOT} from './lib/paths';
 import {makeBundle, openChrome, renderClip, still} from './render';
@@ -72,6 +73,21 @@ export const newEpisode = (slug: string, opts: {kind?: 'mission' | 'discovery' |
 	ensureDir(path.join(ROOT, 'public', 'episodes', slug));
 	fs.writeFileSync(path.join(dir, 'script.ts'), tpl);
 	return {script: `episodes/${slug}/script.ts`, assets: `public/episodes/${slug}/`};
+};
+
+/** Draft episodes/<slug>/script.ts from a script on the ideas branch (03_scripts/output/*.md). Props are left to the agent. */
+export const importScript = (file: string, slug: string) => {
+	if (!/^\d{4}-[a-z0-9][a-z0-9-]*$/.test(slug)) throw new Error('episode id must look like NNNN-short-slug (e.g. 0004-pdf-summary)');
+	const src = path.resolve(file);
+	if (!fs.existsSync(src)) throw new Error(`no such file: ${file}`);
+	const parsed = parseIdeasScript(fs.readFileSync(src, 'utf8'));
+	if (!parsed.shots.length) throw new Error(`${file}: no shots found under «## اللقطات»`);
+	const dir = path.join(ROOT, 'episodes', slug);
+	if (fs.existsSync(dir)) throw new Error(`episodes/${slug} already exists`);
+	ensureDir(dir);
+	ensureDir(path.join(ROOT, 'public', 'episodes', slug));
+	fs.writeFileSync(path.join(dir, 'script.ts'), ideasToScriptTs(parsed, slug, path.basename(src)));
+	return {script: `episodes/${slug}/script.ts`, assets: `public/episodes/${slug}/`, scenes: parsed.shots.length, notes: parsed.notes, next: 'fill template props, then `npx hamoudi validate`'};
 };
 
 export const newShot = (id: string) => {

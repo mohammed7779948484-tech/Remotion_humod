@@ -10,7 +10,7 @@ One job: turn the script Hamoudi wrote into `episodes/<id>/script.ts`, use the t
 Do NOT load: `src/`, `vendor/`, other episodes' outputs.
 
 ## Process (CLI shown; the MCP tools have the same names with underscores)
-1. `npx hamoudi new-episode NNNN-short-slug --kind mission --title "…"`.
+1. `npx hamoudi new-episode NNNN-short-slug --kind mission --title "…"`. If the script is on the ideas branch (`content/hamoudi-ideas`, `03_scripts/output/<date>-<slug>.md`), use `npx hamoudi import-script <that .md> NNNN-short-slug` instead: it fills every scene except the template props.
 2. Put assets in `public/episodes/<id>/` (the proof screenshot as `proof.png`). Reference them as `episodes/<id>/proof.png`.
 3. Fill the script: one shot = one scene. Pick a template and a `look` per [script-format.md](script-format.md); `npx hamoudi describe-template <id>` shows every prop. Keep Hamoudi's words; only fit them to the screen rule.
 4. `npx hamoudi validate <script>` until valid.

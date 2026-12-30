@@ -49,3 +49,4 @@
 | Audio | Huashu Motion mixer (duck, loudness, limiter), Earshot (922 sound designs), Mixkit via Shotcraft | word-level ducking, `pipeline/audio/master.ts`, 73-sound kit | MIT / output free / Mixkit | Remotion still mixes in the browser; the master runs once on the rendered mix |
 | Music | Huashu Motion library | 5 beds | author dedication | — |
 | Lottie | `@remotion/lottie`, Text to Lottie skill | `lottie` layer + skill in agent/08 | Remotion¹ / MIT | — |
+| Ideas-branch import (2026-12-30) | none: the input is our own markdown shot format (`content/hamoudi-ideas`, `_shared/script-rules.md`), no parser exists for it | own: `pipeline/lib/ideas-script.ts` + `import-script` tool | own | small regex parser over a format we defined; validation stays with the existing `validate` |

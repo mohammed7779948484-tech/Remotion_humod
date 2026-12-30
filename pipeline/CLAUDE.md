@@ -11,6 +11,7 @@ Front doors: `tools.ts` (the tool functions) → `cli.ts` (`npx hamoudi …`) an
 | `voice/align.ts` | Whisper word alignment of the script's words (`npm run setup:align` once) |
 | `voice/lexicon.ts` | how TTS pronounces Latin tool names |
 | `voice/index.ts` | cache, silence trim, loudnorm −16 LUFS, mouth envelope, word timings → `public/build/<id>/vo/` |
+| `lib/ideas-script.ts` | parses an ideas-branch script (`03_scripts/output/*.md`, shot format) into a draft `script.ts` for `import-script` |
 | `gen.ts` | registry codegen for templates, the component library and the SFX kit (runs before studio/make/test/typecheck) |
 | `audio/master.ts` | final mix master: BS.1770 loudness → −14 LUFS, look-ahead limiter at −1 dBFS (ported from Huashu Motion), run by `render.ts` before the mux |
 | `catalog.ts`, `schema.ts`, `validate.ts` | `npm run catalog`, `npm run schema`, `npm run validate` |

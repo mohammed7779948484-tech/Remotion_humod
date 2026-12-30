@@ -16,6 +16,7 @@ A Remotion system that turns one typed script into a finished Arabic vertical Re
 | `describe-component <id>` / `describe_component` | props, anchor syntax, default length, sounds, source + licence |
 | `list-sounds` / `list_sounds` | every sound id (7 originals + 73 kit sounds) |
 | `new-episode <NNNN-slug>` / `new_episode` | creates `episodes/<slug>/script.ts` + `public/episodes/<slug>/` |
+| `import-script <ideas.md> <NNNN-slug>` / `import_script` | drafts `episodes/<slug>/script.ts` from a script on the ideas branch `content/hamoudi-ideas` (scenes, voice-over, screen text, face, look); you fill the props |
 | `validate <script>` / `validate` | schema + estimated durations (instant) |
 | `preview-scene <script> <sceneId> [--clip]` / `preview_scene` | one scene as a still or a short draft clip |
 | `qa <script>` / `qa` | voice + all QA + contact sheet + philosophy review, no render |
