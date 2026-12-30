@@ -147,6 +147,11 @@ export const autoProps = (x: IdeasShot, c: {id: string; tool?: string; date?: st
 			return {reason: cut(x.screen.sub ?? x.voiceover, 80)};
 		case 'diary':
 			return {entry: cut(x.screen.kicker ?? c.date ?? 'يومية', 30)};
+		case 'list-ranking': {
+			const after = x.shows.includes(':') ? x.shows.slice(x.shows.lastIndexOf(':') + 1) : '';
+			const parts = q.length >= 2 ? q : after.split('·').map((s) => s.trim()).filter(Boolean);
+			return parts.length >= 2 ? {items: parts.slice(0, 5).map((s) => ({text: cut(s, 40)}))} : {};
+		}
 		case 'stat': {
 			const n = /\d+(?:\.\d+)?/.exec(x.screen.headline ?? '');
 			return n ? {value: Number(n[0])} : {};

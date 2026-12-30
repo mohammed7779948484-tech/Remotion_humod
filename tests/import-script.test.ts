@@ -90,3 +90,11 @@ test('readiness inputs: the plain-object draft and the real results a script sti
 	assert.ok(!r.success, 'a draft without app/ui props is not valid yet');
 	assert.ok(r.error!.issues.every((i) => i.path[0] === 'scenes'), 'only scene props are missing, never the script head');
 });
+
+test('list-ranking items come from the shot: quoted rows, else the · list after the colon', async () => {
+	const {autoProps} = await import('../pipeline/lib/ideas-script');
+	const base = {n: 1, template: 'list-ranking', voiceover: '', screen: {}, expression: 'neutral', action: 'idle'} as const;
+	assert.deepEqual(autoProps({...base, shows: 'أربعة صفوف تنزل: ChatGPT · Gemini · Meta AI'}, {id: 'x'}).items, [{text: 'ChatGPT'}, {text: 'Gemini'}, {text: 'Meta AI'}]);
+	assert.deepEqual(autoProps({...base, shows: 'صفين: «النسخ في جوالك» · «حتى واتساب ما يسمعه»'}, {id: 'x'}).items, [{text: 'النسخ في جوالك'}, {text: 'حتى واتساب ما يسمعه'}]);
+	assert.equal(autoProps({...base, shows: 'قائمة'}, {id: 'x'}).items, undefined);
+});
