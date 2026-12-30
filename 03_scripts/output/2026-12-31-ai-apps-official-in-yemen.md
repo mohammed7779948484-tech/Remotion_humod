@@ -47,13 +47,13 @@ skill_counter: "1/100"
 
 ### 6 · tool-showcase (5 ث)
 - يظهر: `tool-showcase` · look `card` · أيقونة Gemini Notebook وسهم يربطها ببطاقة Gemini من اللقطة اللي قبل
-- يقول: «ثلاثة: Gemini Notebook. يمشي على نفس قائمة Gemini… يعني اليمن معه.»
-- الشاشة: kicker «3» · headline «Gemini Notebook: نفس القائمة» · accent «نفس» · sub «نفس قائمة دول Gemini»
+- يقول: «ثلاثة: Gemini Notebook. نفس قائمة Gemini.»
+- الشاشة: kicker «3» · headline «نفس قائمة Gemini» · accent «نفس» · sub «نفس قائمة دول Gemini»
 - الوجه: think · point
 
 ### 7 · tool-showcase (6 ث)
 - يظهر: `tool-showcase` · look `spotlight` · أيقونة Meta AI في النص، وحولها تدور: واتساب · إنستغرام · فيسبوك · ماسنجر
-- يقول: «أربعة: Meta AI. نزل بالعربي في اليمن… من فبراير 2025. داخل واتساب نفسه.»
+- يقول: «أربعة: Meta AI. بالعربي في اليمن… داخل واتساب نفسه.»
 - الشاشة: kicker «4» · headline «Meta AI في واتساب» · accent «واتساب» · sub «بالعربي من فبراير 2025»
 - الوجه: cocky · point
 
@@ -72,7 +72,7 @@ skill_counter: "1/100"
 
 ### 10 · outro (5.5 ث)
 - يظهر: `outro` · look `celebrate` · شارة «Skill جديد انفتح ✓ 1/100» + بطاقة CTA
-- يقول: «Skill جديد انفتح… واحد من مية. الروابط الرسمية توصلك واتساب. اكتب مهمتي الجاية.»
+- يقول: «Skill جديد انفتح… واحد من مية. اكتب مهمتي الجاية.»
 - الشاشة: kicker «Skill جديد انفتح ✓ 1/100» · headline «اكتب مهمتي الجاية» · accent «مهمتي» · sub «الروابط الرسمية على واتساب»
 - الوجه: happy · levelUp
 
