@@ -1,7 +1,7 @@
 ---
 title: "مو لنا (للحين)"
 description: "ميزة تعلم الإنجليزي في ترجمة جوجل ما تدعم متحدثي العربي — والبديل"
-status: picked
+status: scripted
 day: 2027-01-28
 kind: failure
 tool: "Google Translate Practice → بديل Gemini Live"

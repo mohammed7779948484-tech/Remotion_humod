@@ -16,6 +16,7 @@ Two Gulf-built AI assistants trained for Arabic: HUMAIN Chat (Saudi, on the ALLa
 - Fanar 2.0 (HBKU, 12 Feb 2026): stronger Arabic model with "broad dialect support", Arabic content and poetry, image and video AI; access method and price not stated — [HBKU](https://www.hbku.edu.qa/en/news/hbku-releases-enhanced-flagship-generative-ai-platform) (read 2026-12-30)
 - A "Fanar - فنار" app exists on the App Store — [App Store](https://apps.apple.com/us/app/-/id6741857943) (search result, page not opened; غير مؤكد details)
 - Whether either works from Yemen: غير مؤكد
+- Re-check: Arab News (26 Aug 2025) says HUMAIN Chat is for people "in Saudi Arabia" at launch, on iOS, Android and web, and "will be rolled out soon to other Arabic-speaking countries" with no countries or dates; "capable of dialect comprehension" is the company's claim; price not stated in the article — [Arab News](https://www.arabnews.com/node/2613023) (read 2026-12-30). A search on 2026-12-30 found no news of a rollout outside Saudi Arabia, so access from Yemen stays غير مؤكد (Mohammed tests; no VPN or other way round the region lock).
 
 ## Why it fits حمّودي
 Gulf audience, dialect question ("مين يفهم لهجتنا؟"). One result: the same dialect sentence answered by an Arabic-first bot and a global one.

@@ -32,9 +32,9 @@ One Reel a day. Status: `empty | idea | scripted | filmed | published`. Edit in 
 | 2027-01-25 | الإثنين | مهمة | [002 اقفل محادثاتك في ChatGPT برقم سري](../../02_ideas/output/002-locked-chats-chatgpt.md) | [سكربت](../../03_scripts/output/2027-01-25-locked-chats-chatgpt.md) | scripted |
 | 2027-01-26 | الثلاثاء | فشل | [016 جربت صوت عربي مجاني بـ ElevenLabs من اليمن.. إيش صار؟](../../02_ideas/output/016-failure-free-arabic-voice-from-yemen.md) | [سكربت](../../03_scripts/output/2027-01-26-failure-free-arabic-voice-from-yemen.md) | scripted |
 | 2027-01-27 | الأربعاء | قائمة | [017 3 أشياء صارت مجانية آخر 2026 وأنت ما دريت](../../02_ideas/output/017-list-free-since-late-2026.md) | [سكربت](../../03_scripts/output/2027-01-27-list-free-since-late-2026.md) | scripted |
-| 2027-01-28 | الخميس | فشل | [036 مو لنا (للحين)](../../02_ideas/output/036-translate-practice-not-arabic.md) | — | idea |
-| 2027-01-29 | الجمعة | مقارنة | [013 ذكاء اصطناعي سعودي باللهجة: HUMAIN Chat ضد ChatGPT](../../02_ideas/output/013-humain-chat-vs-chatgpt-gulf-dialect.md) | — | idea |
-| 2027-01-30 | السبت | مهمة | [031 3 ثواني بس](../../02_ideas/output/031-iphone-lift-background.md) | — | idea |
+| 2027-01-28 | الخميس | فشل | [036 مو لنا (للحين)](../../02_ideas/output/036-translate-practice-not-arabic.md) | [سكربت](../../03_scripts/output/2027-01-28-failure-translate-practice-not-arabic.md) | scripted |
+| 2027-01-29 | الجمعة | مقارنة | [013 ذكاء اصطناعي سعودي باللهجة: HUMAIN Chat ضد ChatGPT](../../02_ideas/output/013-humain-chat-vs-chatgpt-gulf-dialect.md) | [سكربت](../../03_scripts/output/2027-01-29-humain-chat-vs-chatgpt-gulf-dialect.md) | scripted |
+| 2027-01-30 | السبت | يوميات | [039 يوميات حمّودي: شهر أول](../../02_ideas/output/039-diary-month-one.md) | [سكربت](../../03_scripts/output/2027-01-30-diary-month-one.md) | scripted |
 
 ## احتياط (لو فكرة سقطت)
 - [003](../../02_ideas/output/003-shelf-inventory-gemini-live.md): ينتظر تجربة محمد على جواله (شرط قبل التصوير في الملف)

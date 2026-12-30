@@ -1,7 +1,7 @@
 ---
 title: "ذكاء اصطناعي سعودي باللهجة: HUMAIN Chat ضد ChatGPT"
 description: "تطبيق عربي من السعودية يقول إنه يفهم اللهجات — هل يفهم الخليجي أحسن؟ وهل يفتح من اليمن؟"
-status: picked
+status: scripted
 day: 2027-01-29
 kind: comparison
 tool: "HUMAIN Chat · ChatGPT"

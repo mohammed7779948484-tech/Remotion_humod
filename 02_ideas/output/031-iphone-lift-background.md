@@ -1,7 +1,7 @@
 ---
 title: "3 ثواني بس"
 description: "شيل خلفية صورة المنتج في الآيفون بدون أي تطبيق"
-status: picked
+status: dropped
 day: 2027-01-30
 kind: mission
 tool: "iPhone Photos (رفع الموضوع)"
@@ -16,3 +16,4 @@ research: ["../../01_research/output/2026-12-30-problem-remove-photo-background.
 - **الجديد في الفيديو:** أداة مخفية في الجوال نفسه؛ أسرع نتيجة بصرية في القناة
 - **مصادر:** [2026-12-30-problem-remove-photo-background](../../01_research/output/2026-12-30-problem-remove-photo-background.md)
 - **ملاحظة صدق/مخاطر:** آيفون iOS 16 وأحدث فقط؛ مستخدمي أندرويد في الفكرة 032.
+- **سبب الإسقاط (2026-12-30):** نفس فكرة مقارنة شيل الخلفية في 2027-01-21 (اللي فيها ميزة الجوال المدمجة أصلاً)، وأغلب جمهورنا على أندرويد؛ يوم 2027-01-30 صار يوميات الشهر ([039](039-diary-month-one.md)).
