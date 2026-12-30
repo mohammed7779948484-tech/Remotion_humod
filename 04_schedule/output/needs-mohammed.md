@@ -1,4 +1,4 @@
-# Needs Mohammed — tests and files before filming (week 1)
+# Needs Mohammed — tests and files before filming (the whole month)
 
 Each script also lists these at its top and under «الملفات المطلوبة من محمد». Tick here when done.
 

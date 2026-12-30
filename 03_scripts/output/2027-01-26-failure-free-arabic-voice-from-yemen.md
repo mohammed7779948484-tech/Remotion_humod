@@ -28,7 +28,7 @@ skill_counter: "21/100"
 - الوجه: cocky · abshir
 
 ### 3 · tool-showcase (4.5 ث)
-- يظهر: `tool-showcase` · look `card` · بطاقة تطبيق ElevenLabs + chips: «10,000 رصيد بالشهر» · «تقريباً 10 دقايق صوت» · «العربي في اللغات»
+- يظهر: `tool-showcase` · look `card` · بطاقة تطبيق ElevenLabs + chips: «10,000 رصيد بالشهر» · «تقريباً 10 دقايق صوت» · «واجهة التطبيق فيها عربي»
 - يقول: «الأداة: ElevenLabs. المجاني فيه… حوالي 10 دقايق صوت بالشهر.»
 - الشاشة: kicker «الأداة» · headline «ElevenLabs المجاني» · accent «المجاني» · sub «حسب صفحة الأسعار»
 - الوجه: smug · point

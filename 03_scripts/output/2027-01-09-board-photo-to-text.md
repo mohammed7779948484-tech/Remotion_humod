@@ -73,11 +73,11 @@ skill_counter: "9/100"
 - الوجه: think · think
 - ملفات: [نتيجة حقيقية مطلوبة: لقطة ورقة بخط يد محمد + لقطة النص اللي طلع منها كما هو]
 
-### 10 · failure (4 ث) — صراحة، مو فشل
-- يظهر: `failure` · look `calm` · tag «بصراحة» · reason «Google نفسها تقول: الحروف اللاتينية أدق» · lesson «المطبوع أضمن، والنور القوي يفرق»
+### 10 · list-ranking (4 ث) — صراحة داخل حلقة ناجحة (مو قالب الفشل)
+- يظهر: `list-ranking` · look `stack` · صفين: «Google: الحروف اللاتينية أدق» · «المطبوع أضمن، والنور القوي يفرق»
 - يقول: «Google نفسها تقول… اللاتيني أدق. فراجع النص.»
 - الشاشة: kicker «بصراحة» · headline «راجع النص» · accent «راجع»
-- الوجه: oops · think
+- الوجه: think · think
 
 ### 11 · outro (5 ث)
 - يظهر: `outro` · look `celebrate` · variant `next-mission` · skill: name «صوّر وانسخ» · category `study` · count 9 · total 100

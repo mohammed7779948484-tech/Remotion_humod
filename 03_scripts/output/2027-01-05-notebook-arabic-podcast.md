@@ -78,11 +78,11 @@ skill_counter: "6/100"
 - الوجه: smug · idle
 - ملفات: [نتيجة حقيقية مطلوبة: لقطة شاشة الملف الصوتي من جوال محمد] · [نتيجة حقيقية مطلوبة: ملف الصوت نفسه، نقص منه 3 ثواني واضحة]
 
-### 10 · failure (4 ث) — صراحة، مو فشل
-- يظهر: `failure` · look `calm` · tag «انتبه» · reason «الصوت فصحى أو مصري بس» · lesson «لهجتنا لسا ما وصلت»
+### 10 · list-ranking (4 ث) — صراحة داخل حلقة ناجحة (مو قالب الفشل)
+- يظهر: `list-ranking` · look `stack` · صفين: «الصوت فصحى أو مصري بس» · «لهجتنا لسا ما وصلت»
 - يقول: «بس… الصوت فصحى أو مصري. لهجتنا لسا.»
 - الشاشة: kicker «بصراحة» · headline «فصحى أو مصري» · accent «فصحى»
-- الوجه: oops · think
+- الوجه: think · think
 
 ### 11 · outro (5 ث)
 - يظهر: `outro` · look `celebrate` · variant `next-mission` · skill: name «الملزمة صوت» · category `study` · count 6 · total 100
