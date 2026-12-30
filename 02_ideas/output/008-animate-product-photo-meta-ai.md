@@ -2,7 +2,7 @@
 title: "خلّ صورة منتجك تتحرك في الحالة — Meta AI داخل واتساب"
 description: "صورة ثابتة تتحول لمقطع قصير متحرك من داخل واتساب، بالعربي"
 status: scripted
-day: 2027-01-24
+day: 2027-01-23
 kind: mission
 tool: "Meta AI في واتساب"
 research: ["../../01_research/output/2026-12-30-meta-ai-whatsapp-yemen.md"]

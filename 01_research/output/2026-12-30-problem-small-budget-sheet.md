@@ -21,6 +21,6 @@ Free, Arabic, one result: a photo of a handwritten list → a sheet with a total
 ## Risks
 Mobile export unconfirmed; numbers must be checked by hand on screen. No advice on saving/investing.
 
-## Re-check (read 2026-12-30, for script 2027-01-23)
+## Re-check (read 2026-12-30, for script 2027-01-24)
 - Gemini's export help page still describes Export to Sheets only for the computer: "At the bottom right of the table, click Export to Sheets"; tables with images can't be exported; you must be signed in — [Gemini help: export responses](https://support.google.com/gemini/answer/14184041?hl=en) (read 2026-12-30). Mobile export stays غير مؤكد; the script copies the table into the Sheets app instead.
 - Gemini inside the Google Sheets Android app (rolled out from 9 Sep 2026) is for Business/Enterprise, Google AI Pro for Education and Google AI Pro/Ultra; free personal accounts are not listed, and mobile is limited to analysis, not formulas — [Google Workspace Updates](https://workspaceupdates.googleblog.com/2026/08/gemini-in-google-sheets-is-now-available-on-Android-devices.html) (read 2026-12-30). So the free route is: Gemini app → copy the table → Sheets app → type the SUM formula by hand.

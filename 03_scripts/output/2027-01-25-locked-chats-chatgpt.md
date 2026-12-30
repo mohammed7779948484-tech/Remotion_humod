@@ -80,7 +80,7 @@ skill_counter: "21/100"
 - الوجه: think · think
 
 ### 11 · outro (5 ث)
-- يظهر: `outro` · look `celebrate` · variant `next-mission` · skill: name «محادثة مقفولة» · category `code` · count 21 · total 100
+- يظهر: `outro` · look `celebrate` · variant `next-mission` · skill: name «محادثة مقفولة» · category `work` · count 21 · total 100
 - يقول: «Skill جديد انفتح… واحد وعشرين من مية. البرومبت على واتساب. اكتب مهمتي الجاية.»
 - الشاشة: kicker «Skill جديد انفتح ✓ 21/100» · headline «اكتب مهمتي الجاية» · accent «مهمتي» · sub «البرومبت على واتساب»
 - الوجه: happy · levelUp

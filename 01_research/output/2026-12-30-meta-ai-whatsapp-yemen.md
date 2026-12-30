@@ -23,6 +23,6 @@ Free, phone, already installed, Arabic, works on slow internet better than heavy
 ## Risks
 Whether Muse reached Yemen or the Gulf: غير مؤكد. Image editing was English-only at first (2024 post). Never show contacts or chat names.
 
-## Re-check (read 2026-12-30, for script 2027-01-24)
+## Re-check (read 2026-12-30, for script 2027-01-23)
 - WhatsApp's FAQ on animated images with Meta AI: open the Meta AI chat, type "imagine" + a prompt, then "Animate it"; available in limited countries ("might not be available to you yet") and "only English is supported" — [WhatsApp FAQ: animate images](https://faq.whatsapp.com/418602803970921/?cms_platform=web) (read 2026-12-30; page date unknown, stored copy). It covers generated images, not your own uploaded photo.
-- Meta's help page "Edit images or animate images with Meta AI and Vibes" says you edit an image "by uploading it in your prompt"; its steps could not be read — [Meta help](https://www.meta.com/help/artificial-intelligence/517678174532704/) (read 2026-12-30). Animating Mohammed's own uploaded photo in WhatsApp, and an Arabic request, stay غير مؤكد: script 2027-01-24 has an English fallback prompt.
+- Meta's help page "Edit images or animate images with Meta AI and Vibes" says you edit an image "by uploading it in your prompt"; its steps could not be read — [Meta help](https://www.meta.com/help/artificial-intelligence/517678174532704/) (read 2026-12-30). Animating Mohammed's own uploaded photo in WhatsApp, and an Arabic request, stay غير مؤكد: script 2027-01-23 has an English fallback prompt.
