@@ -4,13 +4,13 @@ One Reel a day. Status: `empty | idea | scripted | filmed | published`. Edit in 
 
 | التاريخ | اليوم | النوع | الفكرة | السكربت | الحالة |
 |---|---|---|---|---|---|
-| 2026-12-31 | الخميس | قائمة | [034 شغال في اليمن؟](../../02_ideas/output/034-ai-apps-official-in-yemen.md) | — | idea |
-| 2027-01-01 | الجمعة | مهمة | [021 ملزمتك تصير اختبار](../../02_ideas/output/021-exam-notes-to-quiz.md) | — | idea |
-| 2027-01-02 | السبت | مهمة | [024 الفويس صار كلام](../../02_ideas/output/024-voice-note-to-text.md) | — | idea |
-| 2027-01-03 | الأحد | مهمة | [037 جدولك جاهز](../../02_ideas/output/037-exam-timetable-to-plan.md) | — | idea |
-| 2027-01-04 | الإثنين | مقارنة | [010 مين يفهم لهجتنا؟ ChatGPT ضد Gemini ضد Meta AI](../../02_ideas/output/010-dialect-test-three-ais.md) | — | idea |
-| 2027-01-05 | الثلاثاء | مهمة | [006 ملزمتك صارت بودكاست عربي في دقيقتين](../../02_ideas/output/006-notebook-arabic-podcast.md) | — | idea |
-| 2027-01-06 | الأربعاء | فشل | [009 المهمة فشلت: كلّمت ChatGPT في واتساب وما رد](../../02_ideas/output/009-failure-chatgpt-left-whatsapp.md) | — | idea |
+| 2026-12-31 | الخميس | قائمة | [034 شغال في اليمن؟](../../02_ideas/output/034-ai-apps-official-in-yemen.md) | [سكربت](../../03_scripts/output/2026-12-31-ai-apps-official-in-yemen.md) | scripted |
+| 2027-01-01 | الجمعة | مهمة | [021 ملزمتك تصير اختبار](../../02_ideas/output/021-exam-notes-to-quiz.md) | [سكربت](../../03_scripts/output/2027-01-01-exam-notes-to-quiz.md) | scripted |
+| 2027-01-02 | السبت | مهمة | [024 الفويس صار كلام](../../02_ideas/output/024-voice-note-to-text.md) | [سكربت](../../03_scripts/output/2027-01-02-voice-note-to-text.md) | scripted |
+| 2027-01-03 | الأحد | مهمة | [037 جدولك جاهز](../../02_ideas/output/037-exam-timetable-to-plan.md) | [سكربت](../../03_scripts/output/2027-01-03-exam-timetable-to-plan.md) | scripted |
+| 2027-01-04 | الإثنين | مقارنة | [010 مين يفهم لهجتنا؟ ChatGPT ضد Gemini ضد Meta AI](../../02_ideas/output/010-dialect-test-three-ais.md) | [سكربت](../../03_scripts/output/2027-01-04-dialect-test-three-ais.md) | scripted |
+| 2027-01-05 | الثلاثاء | مهمة | [006 ملزمتك صارت بودكاست عربي في دقيقتين](../../02_ideas/output/006-notebook-arabic-podcast.md) | [سكربت](../../03_scripts/output/2027-01-05-notebook-arabic-podcast.md) | scripted |
+| 2027-01-06 | الأربعاء | فشل | [009 المهمة فشلت: كلّمت ChatGPT في واتساب وما رد](../../02_ideas/output/009-failure-chatgpt-left-whatsapp.md) | [سكربت](../../03_scripts/output/2027-01-06-failure-chatgpt-left-whatsapp.md) | scripted |
 | 2027-01-07 | الخميس | مهمة | [022 30 صفحة في صفحة](../../02_ideas/output/022-pdf-one-page-summary.md) | — | idea |
 | 2027-01-08 | الجمعة | مهمة | [028 رد على الإعلان](../../02_ideas/output/028-job-ad-to-email.md) | — | idea |
 | 2027-01-09 | السبت | مهمة | [023 صوّر وانسخ](../../02_ideas/output/023-board-photo-to-text.md) | — | idea |

@@ -1,7 +1,7 @@
 ---
 title: "ملزمتك تصير اختبار"
 description: "حمّودي يحوّل ملزمة PDF إلى 10 أسئلة اختبار بإجاباتها"
-status: picked
+status: scripted
 day: 2027-01-01
 kind: mission
 tool: "Gemini Notebook (NotebookLM)"

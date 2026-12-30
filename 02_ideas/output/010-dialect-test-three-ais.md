@@ -1,7 +1,7 @@
 ---
 title: "مين يفهم لهجتنا؟ ChatGPT ضد Gemini ضد Meta AI"
 description: "نفس الجملة باللهجة اليمنية/الخليجية لثلاث أدوات مجانية تشتغل في اليمن، ونشوف مين فهم"
-status: picked
+status: scripted
 day: 2027-01-04
 kind: comparison
 tool: "ChatGPT · Gemini · Meta AI"

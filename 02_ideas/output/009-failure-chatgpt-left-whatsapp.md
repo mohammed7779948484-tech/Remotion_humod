@@ -1,7 +1,7 @@
 ---
 title: "المهمة فشلت: كلّمت ChatGPT في واتساب وما رد"
 description: "ChatGPT وCopilot وPerplexity طلعوا من واتساب في يناير 2026؛ إيش البديل اللي جوّا واتساب اليوم"
-status: picked
+status: scripted
 day: 2027-01-06
 kind: failure
 tool: "واتساب (ChatGPT سابقاً → Meta AI)"

@@ -1,7 +1,7 @@
 ---
 title: "جدولك جاهز"
 description: "صورة جدول الامتحانات تتحول خطة مذاكرة يوم بيوم"
-status: picked
+status: scripted
 day: 2027-01-03
 kind: mission
 tool: "Gemini app (رفع صورة)"

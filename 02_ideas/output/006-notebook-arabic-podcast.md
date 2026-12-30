@@ -1,7 +1,7 @@
 ---
 title: "ملزمتك صارت بودكاست عربي في دقيقتين"
 description: "Gemini Notebook يحوّل ملف الدرس لملخص صوتي بالعربي الفصحى تسمعه وأنت في الباص"
-status: picked
+status: scripted
 day: 2027-01-05
 kind: mission
 tool: "Gemini Notebook (NotebookLM سابقاً) — Audio Overview"

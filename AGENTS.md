@@ -22,7 +22,7 @@ Content only (no engine code): research, ideas, full scripts and the posting cal
 | turn research into ideas | [02_ideas](02_ideas/CONTEXT.md) | idea passes its check |
 | write the next scripts | [03_scripts](03_scripts/CONTEXT.md) | script passes its check |
 | place or move a video in the month | [04_schedule](04_schedule/CONTEXT.md) | `check_calendar.py` passes |
-| status | `04_schedule/output/calendar.md` (status column) | — |
+| status | `04_schedule/output/calendar.md` (status column), [needs-mohammed](04_schedule/output/needs-mohammed.md) | — |
 | an hourly run | [CONTEXT.md](CONTEXT.md) → "Hourly run" | log line written |
 
 ## The one rule

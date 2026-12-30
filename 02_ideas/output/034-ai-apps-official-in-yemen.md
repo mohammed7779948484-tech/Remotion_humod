@@ -1,7 +1,7 @@
 ---
 title: "شغال في اليمن؟"
 description: "قائمة: 4 أدوات ذكاء اصطناعي تقول رسميًا إنها تدعم اليمن"
-status: picked
+status: scripted
 day: 2026-12-31
 kind: list
 tool: "ChatGPT · Gemini · Gemini Notebook · Meta AI"

@@ -1,7 +1,7 @@
 ---
 title: "الفويس صار كلام"
 description: "تحويل فويس طويل في الواتساب إلى نص بدون أي تطبيق جديد"
-status: picked
+status: scripted
 day: 2027-01-02
 kind: mission
 tool: "WhatsApp (نسخ الرسائل الصوتية)"
