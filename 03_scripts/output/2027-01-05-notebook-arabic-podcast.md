@@ -34,7 +34,7 @@ skill_counter: "6/100"
   - «الملخص الصوتي بدون اشتراك»
 - يقول: «Gemini Notebook. كان اسمه NotebookLM. وصار داخل تطبيق Gemini.»
 - الشاشة: kicker «الأداة» · headline «Gemini Notebook» · accent «Notebook» · sub «كان اسمه NotebookLM»
-- الوجه: point · point
+- الوجه: smug · point
 - مصدر كل chip: [Gemini Notebook وصوت عربي](../../01_research/output/2026-12-30-gemini-notebook-audio-arabic.md)
 
 ### 4 · walkthrough (4 ث)
@@ -54,7 +54,7 @@ skill_counter: "6/100"
 - يظهر: `walkthrough` · look `phone` · ينضغط Audio Overview، بعدها يتختار Brief من ثلاث خيارات (Deep Dive · Brief · Immersive)
 - يقول: «اختار Audio Overview. وبعدين Brief.»
 - الشاشة: kicker «الخطوة 3» · headline «Audio Overview ← Brief» · accent «Brief» · sub «صوت واحد، أقل من دقيقتين»
-- الوجه: point · point
+- الوجه: neutral · point
 - ملفات: [نتيجة حقيقية مطلوبة: لقطة شاشة خيارات Audio Overview كما تطلع في تطبيق Gemini، عشان نتأكد إن Brief موجود على الجوال]
 
 ### 7 · walkthrough (4 ث)
@@ -75,7 +75,7 @@ skill_counter: "6/100"
 - يظهر: `proof` · look `phone` · لقطة الملف الصوتي الحقيقية ~1 ث، ومعها 3 ثواني من الصوت الحقيقي · label «Audio Overview · Brief · عربي» · holdSec 1
 - يقول: «وهذا هو. اسمعوا.» ثم 3 ثواني من الصوت الحقيقي
 - الشاشة: headline «النتيجة الحقيقية» · accent «الحقيقية»
-- الوجه: smug · neutral
+- الوجه: smug · idle
 - ملفات: [نتيجة حقيقية مطلوبة: لقطة شاشة الملف الصوتي من جوال محمد] · [نتيجة حقيقية مطلوبة: ملف الصوت نفسه، نقص منه 3 ثواني واضحة]
 
 ### 10 · failure (4 ث) — صراحة، مو فشل
@@ -86,8 +86,8 @@ skill_counter: "6/100"
 
 ### 11 · outro (5 ث)
 - يظهر: `outro` · look `celebrate` · variant `next-mission` · skill: name «الملزمة صوت» · category `study` · count 6 · total 100
-- يقول: «Skill جديد انفتح. اكتب مهمتي الجاية.»
-- الشاشة: kicker «Skill جديد انفتح ✓ 6/100» · headline «اكتب مهمتي الجاية» · accent «مهمتي»
+- يقول: «Skill جديد انفتح… ستة من مية. البرومبت على واتساب. اكتب مهمتي الجاية.»
+- الشاشة: kicker «Skill جديد انفتح ✓ 6/100» · headline «اكتب مهمتي الجاية» · accent «مهمتي» · sub «البرومبت على واتساب»
 - الوجه: happy · celebrate
 
 ## الملفات المطلوبة من محمد

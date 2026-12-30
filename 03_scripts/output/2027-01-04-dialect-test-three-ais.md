@@ -34,7 +34,7 @@ skill_counter: "5/100"
   - Meta AI: «جوّا واتساب، بالعربي» ([مصدر](../../01_research/output/2026-12-30-meta-ai-whatsapp-yemen.md))
 - يقول: «ثلاثة مجانيين. نفس الطلب. ونشوف.»
 - الشاشة: kicker «الاختبار» · headline «ثلاثة مجانيين» · accent «مجانيين»
-- الوجه: point · point
+- الوجه: smug · point
 
 ### 4 · walkthrough (4.5 ث)
 - يظهر: `walkthrough` · look `focus` · فقاعة رسالة تنكتب حرف حرف: «أشتي رسالة للمؤجر أقول له بتأخر الإيجار أسبوع، بس بأسلوب محترم»
@@ -93,8 +93,8 @@ skill_counter: "5/100"
 
 ### 12 · outro (5 ث)
 - يظهر: `outro` · look `celebrate` · variant `next-mission` · skill: name «يفهم اللهجة» · category `work` · count 5 · total 100
-- يقول: «Skill جديد انفتح. اكتب مهمتي الجاية.»
-- الشاشة: kicker «Skill جديد انفتح ✓ 5/100» · headline «اكتب مهمتي الجاية» · accent «مهمتي»
+- يقول: «Skill جديد انفتح… خمسة من مية. البرومبت على واتساب. اكتب مهمتي الجاية.»
+- الشاشة: kicker «Skill جديد انفتح ✓ 5/100» · headline «اكتب مهمتي الجاية» · accent «مهمتي» · sub «البرومبت على واتساب»
 - الوجه: happy · celebrate
 
 ## الملفات المطلوبة من محمد

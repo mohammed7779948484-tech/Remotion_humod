@@ -15,11 +15,11 @@ OpenAI removed the message cap on text chats for free accounts in August 2026 an
 - Free accounts get one reasoning mode via a "Think" button; image generation, voice mode and file uploads are "included, but usage is limited"; free Library cap 500 MB; one weekly limit visible in Settings > Usage — [Engadget](https://engadget.com/2234173/chatgpt-free-features-2026) (read 2026-12-30)
 - MacRumors (6 Aug 2026): text chats have no rate limits for Free and Go; limits remain on file uploads and images — [MacRumors](https://macrumors.com/2026/08/06/chatgpt-free-unlimited-text-chats) (read 2026-12-30)
 - Release notes, 7 Oct 2026: Free and Go users get GPT-6 Luna starting 8 Oct — [ChatGPT release notes](https://help-lb.openai.com/en/articles/6825453-chatgpt-release-notes) (read 2026-12-30)
-- Yemen, Saudi Arabia and the UAE appear on OpenAI's supported-countries list; access from outside listed countries can lead to blocking — [OpenAI supported countries](https://developers.openai.com/api/docs/supported-countries) (read 2026-12-30). Note: this is the API docs list; the ChatGPT-specific help page did not load (غير مؤكد for ChatGPT app specifically).
+- Yemen, Saudi Arabia and the UAE appear on OpenAI's supported-countries list; access from outside listed countries can lead to blocking — [OpenAI supported countries](https://developers.openai.com/api/docs/supported-countries) (read 2026-12-30). The ChatGPT help page lists Yemen too and says the list covers ChatGPT on web and mobile as well as the API — [ChatGPT and OpenAI API supported countries and territories](https://help.openai.com/en/articles/7947663-chatgpt-supported-countries) (read 2026-12-30, page said updated 2 days earlier).
 - The release-notes page I read had no November or December 2026 entries; latest was 30 Oct — [ChatGPT release notes](https://help-lb.openai.com/en/articles/6825453-chatgpt-release-notes) (read 2026-12-30)
 
 ## Why it fits حمّودي
 Free, phone, works in Arabic, no card. Unlimited text makes long tasks possible for free (CV, letters, study plans). One result: a finished document written on Mohammed's phone.
 
 ## Risks
-Exact weekly limit not published. Model name may change again. ChatGPT app availability in Yemen: confirmed only by the API list (غير مؤكد for the app store).
+Exact weekly limit not published. Model name may change again. ChatGPT in Yemen: confirmed by OpenAI's help page (web and mobile); whether the app shows in Google Play from Yemen is still غير مؤكد.

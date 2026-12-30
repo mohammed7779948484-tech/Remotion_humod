@@ -2,6 +2,7 @@
 """Check 03_scripts/output/*.md against the rules the engine enforces. Exit 1 on any problem. Stdlib only.
     python -I _tools/check_scripts.py [file ...]
 - accent is ONE word that appears in the headline (the engine's validate refuses anything else)
+- the face is one of the engine's expressions and actions
 - shot 1 is a hook of at most 1.5 s; total estimated seconds 40-55
 Writes 03_scripts/output/check.md (first line pass or fail: why).
 """
@@ -11,6 +12,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "03_scripts/output"
+FACES = {"neutral", "cocky", "think", "oops", "happy", "smug"}
+ACTIONS = {"idle", "enter", "abshir", "think", "oops", "celebrate", "point", "levelUp"}
 
 
 def check(p):
@@ -25,6 +28,12 @@ def check(p):
         total += sec
         if i == 1 and ("hook" not in head or sec > 1.5):
             probs.append(f"shot 1 must be a hook of at most 1.5 s ({head.strip()})")
+        face = next((l for l in b.splitlines() if l.startswith("- الوجه:")), "")
+        parts = [x.strip().split(" ")[0] for x in face.split(":", 1)[-1].split("·")] if face else []
+        if parts and parts[0] not in FACES and not parts[0].startswith("["):
+            probs.append(f"shot {i}: face «{parts[0]}» is not one of {sorted(FACES)}")
+        if len(parts) > 1 and parts[1] not in ACTIONS and not parts[1].startswith("["):
+            probs.append(f"shot {i}: action «{parts[1]}» is not one of {sorted(ACTIONS)}")
         line = next((l for l in b.splitlines() if l.startswith("- الشاشة:")), "")
         h = re.search(r"headline\s*«([^»]*)»", line)
         a = re.search(r"accent\s*«([^»]*)»", line)
