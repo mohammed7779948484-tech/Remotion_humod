@@ -4,6 +4,17 @@ import {BEAT, COLORS, EASE, ease, mix, MOTION, springAt, type KineticStyle} from
 import {bareWord, screenWords} from '../../schema/text';
 
 const hasLatin = (w: string) => /[A-Za-z0-9]/.test(w);
+/** A Latin unit keeps its own order (isolated, LTR), but trailing punctuation («Gemini:») belongs to the RTL line. */
+const LatinWord: React.FC<{w: string}> = ({w}) => {
+	const m = /^(.*?)([:،؛,.!?؟…]+)$/.exec(w);
+	if (!m || !m[1]) return <>{w}</>;
+	return (
+		<>
+			<bdi dir="ltr">{m[1]}</bdi>
+			<span dir="rtl">{m[2]}</span>
+		</>
+	);
+};
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 
 export type KineticTextProps = {
@@ -139,9 +150,9 @@ export const KineticText: React.FC<KineticTextProps> = ({
 				}
 				return (
 					<React.Fragment key={`${i}-${w}`}>
-						<span dir={latin ? 'auto' : undefined} style={wordStyle}>
+						<span dir={latin ? (/[:،؛,.!?؟…]$/.test(w) ? 'rtl' : 'auto') : undefined} style={wordStyle}>
 							{accentNode}
-							{inner ? <span style={inner}>{w}</span> : w}
+							{inner ? <span style={inner}>{w}</span> : latin ? <LatinWord w={w} /> : w}
 						</span>
 						{i < words.length - 1 ? ' ' : null}
 					</React.Fragment>

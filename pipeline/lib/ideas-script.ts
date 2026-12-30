@@ -165,6 +165,13 @@ export const autoProps = (x: IdeasShot, c: {id: string; tool?: string; date?: st
 			const parts = q.length >= 2 ? q : after.split('·').map((s) => s.trim()).filter(Boolean);
 			return parts.length >= 2 ? {items: parts.slice(0, 5).map((s) => ({text: cut(s, 40)}))} : {};
 		}
+		case 'before-after': {
+			// both sides are real-result slots: qa fails until before.png / after.png exist
+			return {
+				before: {label: 'قبل', image: `episodes/${c.id}/before.png`},
+				after: {label: 'بعد', image: `episodes/${c.id}/after.png`},
+			};
+		}
 		case 'comparison': {
 			const a = /\ba:\s*«([^»]+)»/.exec(x.shows)?.[1];
 			const b = /\bb:\s*«([^»]+)»/.exec(x.shows)?.[1];

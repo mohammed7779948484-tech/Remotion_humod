@@ -152,3 +152,9 @@ test('outro gets the Skill badge from its kicker (no duplicate kicker) and the W
 	assert.deepEqual(step.props.ui[1], {type: 'button', label: 'دفتر جديد'});
 	assert.deepEqual(step.props.tap, {target: 1, atSec: 1});
 });
+
+test('before-after gets labelled real-result slots', async () => {
+	const {autoProps} = await import('../pipeline/lib/ideas-script');
+	const p = autoProps({n: 1, template: 'before-after', voiceover: '', screen: {}, expression: 'neutral', action: 'idle', shows: 'قبل: صورة الجدول · بعد: الخطة'}, {id: '0009-x'});
+	assert.deepEqual(p, {before: {label: 'قبل', image: 'episodes/0009-x/before.png'}, after: {label: 'بعد', image: 'episodes/0009-x/after.png'}});
+});
